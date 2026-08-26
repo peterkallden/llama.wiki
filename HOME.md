@@ -74,6 +74,8 @@ phases, tool semantics, events and bounded continuation.
 [Agent releases](https://github.com/peterkallden/llama/releases) contain
 versioned packages when the corresponding release workflow has completed.
 
+For running a release, see [Deployment](Deployment).
+
 Detailed implementation notes, build commands and assurance history remain in
 the code repository's [`docs/agent`](https://github.com/peterkallden/llama/tree/master/docs/agent).
 
