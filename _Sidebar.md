@@ -18,17 +18,24 @@
 #### Runtime and execution
 
 - [Runtime](Runtime)
+- [Runtime Phases and Drivers](Runtime-Phases-and-Drivers)
 - [Sessions and Turns](Sessions-and-Turns)
 - [Thinking Modes](Thinking-Modes)
 - [Planning](Planning)
 - [Inference and Scheduling](Inference-and-Scheduling)
+- [Context Budgets and Compaction](Context-Budgets-and-Compaction)
+- [Continuation and Checkpoints](Continuation-and-Checkpoints)
+- [Structured Generation and Repair](Structured-Generation-and-Repair)
 
 #### Tools and state
 
 - [Tools and Capabilities](Tools-and-Capabilities)
 - [Configuration and Capabilities](Configuration-and-Capabilities)
 - [Resources and Artifacts](Resources-and-Artifacts)
+- [Chunking and Resource Processing](Chunking-and-Resource-Processing)
 - [Persistence](Persistence)
+- [State Ownership and Lifetimes](State-Ownership-and-Lifetimes)
+- [Research and Evidence](Research-and-Evidence)
 
 #### Integration surfaces
 
@@ -42,6 +49,12 @@
 #### Architecture reference
 
 - [Design Decisions and Constraints](Design-Decisions-and-Constraints)
+
+#### Model and tool boundary
+
+- [Compact Contracts and Model Projections](Compact-Contracts-and-Model-Projections)
+- [Tool Catalog and Navigation](Tool-Catalog-and-Navigation)
+- [Typed Bindings and Observations](Typed-Bindings-and-Observations)
 
 ### Development
 

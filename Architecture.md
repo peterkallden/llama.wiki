@@ -23,12 +23,15 @@ domain model to execution and then to integration surfaces:
 System Overview
 ├─ Concepts / Architecture / Principles
 ├─ Runtime and execution
-│  ├─ Sessions and Turns / Thinking Modes / Planning
+│  ├─ Phases / Sessions / Thinking Modes / Planning
+│  ├─ Context / Chunking / Continuation / Repair
 │  └─ Inference and Scheduling
 ├─ Tools and state
-│  ├─ Tools / Configuration / Resources / Persistence
+│  ├─ Tools / Configuration / Model Projections
+│  ├─ Bindings / Observations / Resources / Chunking
+│  └─ Persistence / State Ownership / Research
 └─ Integration surfaces
-   ├─ Protocols / MCP / Multimodal
+   ├─ Protocols / Events / MCP / Multimodal
    └─ Hosts / Sandbox
 ```
 
