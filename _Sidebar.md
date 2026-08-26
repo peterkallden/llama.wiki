@@ -1,6 +1,6 @@
 ## llama-agent
 
-- [Home](Home)
+- [Home](HOME)
 
 ### Main areas
 
