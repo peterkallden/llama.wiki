@@ -1,23 +1,31 @@
 # llama-agent
 
+[![Agent verification (Linux)](https://github.com/peterkallden/llama/actions/workflows/agent-ci.yml/badge.svg?branch=feature%2Fllama-agent)](https://github.com/peterkallden/llama/actions/workflows/agent-ci.yml)
+[![Agent verification (Android)](https://github.com/peterkallden/llama/actions/workflows/agent-ci-android.yml/badge.svg?branch=feature%2Fllama-agent)](https://github.com/peterkallden/llama/actions/workflows/agent-ci-android.yml)
+[![Agent verification (sanitizers)](https://github.com/peterkallden/llama/actions/workflows/agent-analysis.yml/badge.svg?branch=feature%2Fllama-agent)](https://github.com/peterkallden/llama/actions/workflows/agent-analysis.yml)
+
 `llama-agent` is a resident, host-controlled agent runtime built on
 llama.cpp. It combines local inference with bounded planning, reflection and
 research, persistent memory and plans, resource processing, developer tools,
 sandbox workspaces, daemon transports and MCP integration.
 
-This wiki is the project map. It is intentionally shorter and more navigable
-than the detailed engineering notes in the [code repository's `docs/agent`](https://github.com/peterkallden/llama/tree/master/docs/agent).
+## Current status
+
+**Conditional beta.** Core runtime, tools, daemon, MCP and storage contracts
+have substantial verification. Broader Linux, model-backed, multimodal and
+long-running coverage remains environment-dependent.
+
+See [Verification and Limitations](Verification-and-Limitations) for the
+current evidence and qualifications.
 
 ## What it provides
 
-- Local model inference through the llama.cpp runtime.
+- Local inference through llama.cpp.
 - Reflective, deliberate and research-oriented turns.
-- Host-owned tools, capabilities and policy snapshots.
-- Persistent memory, plans, datasets and resources.
-- JSONL daemon control, TCP/Unix transports, HTTP/SSE web adaptation and MCP.
-- Optional SQLite storage; Cozo-backed memory and planning on supported hosts.
-- Docker/Podman, Kubernetes and optional LXC sandbox workspaces.
-- Native Linux and Windows hosts, an Android example and a web example client.
+- Host-controlled tools, capabilities and policy.
+- Persistent memory, plans, resources and generated artifacts.
+- Daemon protocols, MCP integration and web/Android clients.
+- Optional storage, multimodal processing and sandbox execution.
 
 ## Architecture in one picture
 
@@ -48,7 +56,6 @@ phases, tool semantics, events and bounded continuation.
 - [Development](Development) — build, test and extend the project.
 - [System overview](System-Overview) — understand the runtime and
   its boundaries.
-- [Concepts & glossary](Concepts) — learn the vocabulary used by the design.
 - [Security](Security) — authority, credentials, network and
   sandbox considerations.
 - [Roadmap](Roadmap) — current maturity, limitations and next work.
@@ -61,20 +68,14 @@ phases, tool semantics, events and bounded continuation.
 | Windows | Supported development host | Debug and package workflows exist. |
 | Android | Development example | arm64 native build, SQLite profile and emulator smoke. |
 | Web | Example client/adapter | Vue/TypeScript client over daemon HTTP/SSE; daemon remains authoritative. |
-| CUDA/Vulkan | Optional backends | Selected by build/package configuration. |
 
-## Source documentation
+## Releases
 
-The detailed source documents remain authoritative for implementation history,
-commands and assurance evidence:
+[Agent releases](https://github.com/peterkallden/llama/releases) contain
+versioned packages when the corresponding release workflow has completed.
 
-- [`docs/agent/README.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/README.md)
-- [`Agent Runtime`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-runtime.md)
-- [`Agent Build`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-build.md)
-- [`Agent Daemon Usage`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md)
-- [`Agent Assurance`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-assurance.md)
-- [`Agent Sandbox Workspaces`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-sandbox-workspaces.md)
+Detailed implementation notes, build commands and assurance history remain in
+the code repository's [`docs/agent`](https://github.com/peterkallden/llama/tree/master/docs/agent).
 
-Wiki status: initial map generated from the checked-out repository. Update the
-short wiki pages when a public boundary or developer workflow changes; keep
-long-running verification records in the code repository's `docs/agent/agent-assurance.md`.
+This page is intentionally an orientation page; use the sidebar for the
+architecture and development details.
