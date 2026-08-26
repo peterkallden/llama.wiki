@@ -4,6 +4,14 @@
 [![Agent verification (Android)](https://github.com/peterkallden/llama/actions/workflows/agent-ci-android.yml/badge.svg?branch=feature%2Fllama-agent)](https://github.com/peterkallden/llama/actions/workflows/agent-ci-android.yml)
 [![Agent verification (sanitizers)](https://github.com/peterkallden/llama/actions/workflows/agent-analysis.yml/badge.svg?branch=feature%2Fllama-agent)](https://github.com/peterkallden/llama/actions/workflows/agent-analysis.yml)
 
+`llama-agent` is a foundation for building AI assistants that can work with you
+over time. It can run models locally, remember conversations and tasks, make
+plans, perform research, and use tools and resources you choose to allow.
+
+You remain in control of what the assistant can access and where your data is
+stored. `llama-agent` is the engine behind an assistant, rather than a finished
+chat application.
+
 `llama-agent` is a resident, host-controlled agent runtime built on
 llama.cpp. It combines local inference with bounded planning, reflection and
 research, persistent memory and plans, resource processing, developer tools,
