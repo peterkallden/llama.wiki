@@ -8,6 +8,11 @@ contracts:
 - HTTP commands/uploads with fetch-based SSE events;
 - MCP stdio and HTTP surfaces.
 
+For developer-facing wire details, see:
+
+- [JSONL Protocol and Daemon API](JSONL-Protocol-and-Daemon-API)
+- [HTTP/SSE API](HTTP-SSE-API)
+
 Events describe transitions; they are not the authoritative state store. Stable
 event types are supplemented by categories such as `turn`, `inference`,
 `tool`, `plan`, `resource`, `session`, `daemon` and `mcp`. Terminal results are

@@ -41,6 +41,8 @@
 
 - [Daemon and Protocols](Daemon-and-Protocols)
 - [Protocols and Events](Protocols-and-Events)
+- [JSONL Protocol and Daemon API](JSONL-Protocol-and-Daemon-API)
+- [HTTP/SSE API](HTTP-SSE-API)
 - [MCP](MCP)
 - [Multimodal](Multimodal)
 - [Platforms and Clients](Platforms-and-Clients)

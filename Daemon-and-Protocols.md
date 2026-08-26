@@ -4,6 +4,10 @@ The daemon is a host adapter around the same runtime. It provides lifecycle,
 configuration discovery, readiness/status, sessions and operations, logging,
 authentication and protocol adapters.
 
+The concrete interfaces are documented in [JSONL Protocol and Daemon API](JSONL-Protocol-and-Daemon-API)
+and [HTTP/SSE API](HTTP-SSE-API). This page remains the deployment and
+architecture overview.
+
 Supported or documented surfaces include:
 
 - foreground stdio JSONL;
