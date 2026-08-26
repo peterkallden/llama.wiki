@@ -1,21 +1,19 @@
-# Adding tools, hosts and transports
+# Extending the Agent
+
+Choose the guide that matches the boundary you are changing:
+
+- [Adding a Tool](Adding-a-Tool) — semantic contract, host adapter, authority,
+  model projection and tests.
+- [Adding a Host or Client](#adding-a-host-or-client)
+- [Adding a Transport](#adding-a-transport)
+
+The central rule is: share semantics, separate mechanics. Platform-specific
+behavior belongs in a host adapter; the common runtime should expose the
+portable contract.
 
 ## Adding a tool
 
-The intended flow is:
-
-```text
-semantic contract
-   -> host implementation
-   -> capability and policy gate
-   -> tool registry/catalog
-   -> compact model projection
-   -> validated execution
-```
-
-Keep model-facing schemas compact. The host validates authority, scope,
-references and arguments; model input must never be treated as authority.
-Tool execution belongs to the resolved host tool view, not to the transport.
+For the complete workflow, see [Adding a Tool](Adding-a-Tool).
 
 ## Adding a host or client
 

@@ -65,6 +65,7 @@
 #### Developer workflow
 
 - [Development Environment](Development-Environment)
+- [Adding a Tool](Adding-a-Tool)
 - [Extending the Agent](Extending)
 - [Debugging](Debugging)
 - [CI and Packaging](CI-and-Packaging)
