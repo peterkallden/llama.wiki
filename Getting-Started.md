@@ -23,7 +23,7 @@ ctest --test-dir build-agent-linux -L agent --output-on-failure
 ```
 
 To run the daemon, first create a host configuration from the bootstrap
-helper, then follow [Daemon usage](../system-overview/daemon.md).
+helper, then follow [Daemon usage](Daemon-and-Protocols).
 
 ```bash
 ./scripts/agent-config-bootstrap.sh \

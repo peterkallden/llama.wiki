@@ -45,12 +45,12 @@ phases, tool semantics, events and bounded continuation.
 
 ## Start here
 
-- [Development](development/README.md) — build, test and extend the project.
-- [System overview](system-overview/README.md) — understand the runtime and
+- [Development](Development) — build, test and extend the project.
+- [System overview](System-Overview) — understand the runtime and
   its boundaries.
-- [Security](security/README.md) — authority, credentials, network and
+- [Security](Security) — authority, credentials, network and
   sandbox considerations.
-- [Roadmap](roadmap/README.md) — current maturity, limitations and next work.
+- [Roadmap](Roadmap) — current maturity, limitations and next work.
 
 ## Current platform view
 

@@ -2,11 +2,11 @@
 
 ## Guides
 
-- [Getting started](getting-started.md)
-- [Repository structure](repository-structure.md)
-- [Build and test](build-and-test.md)
-- [Adding tools, hosts and transports](extending.md)
-- [Debugging and diagnostics](debugging.md)
+- [Getting started](Getting-Started)
+- [Repository structure](Repository-Structure)
+- [Build and test](Build-and-Test)
+- [Adding tools, hosts and transports](Extending)
+- [Debugging and diagnostics](Debugging)
 
 ## Development principles
 
