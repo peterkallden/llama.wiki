@@ -3,6 +3,9 @@
 This is a living summary of work explicitly identified by the current design
 and assurance documents. It is not a promise of release dates.
 
+- [Current State](Current-State)
+- [Near Term](Near-Term)
+
 ## Current maturity
 
 - Runtime, thinking modes, tools, sessions, persistence, resources, daemon and

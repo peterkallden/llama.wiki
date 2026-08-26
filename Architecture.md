@@ -16,6 +16,22 @@ common agent runtime
 llama.cpp inference
 ```
 
+The system overview is grouped into families so readers can move from the
+domain model to execution and then to integration surfaces:
+
+```text
+System Overview
+├─ Concepts / Architecture / Principles
+├─ Runtime and execution
+│  ├─ Sessions and Turns / Thinking Modes / Planning
+│  └─ Inference and Scheduling
+├─ Tools and state
+│  ├─ Tools / Configuration / Resources / Persistence
+└─ Integration surfaces
+   ├─ Protocols / MCP / Multimodal
+   └─ Hosts / Sandbox
+```
+
 ## Main boundaries
 
 | Boundary | Owner | Rule |

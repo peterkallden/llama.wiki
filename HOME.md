@@ -48,6 +48,7 @@ phases, tool semantics, events and bounded continuation.
 - [Development](Development) — build, test and extend the project.
 - [System overview](System-Overview) — understand the runtime and
   its boundaries.
+- [Concepts & glossary](Concepts) — learn the vocabulary used by the design.
 - [Security](Security) — authority, credentials, network and
   sandbox considerations.
 - [Roadmap](Roadmap) — current maturity, limitations and next work.

@@ -5,8 +5,10 @@
 - [Getting started](Getting-Started)
 - [Repository structure](Repository-Structure)
 - [Build and test](Build-and-Test)
+- [Development environment](Development-Environment)
 - [Adding tools, hosts and transports](Extending)
 - [Debugging and diagnostics](Debugging)
+- [CI and packaging](CI-and-Packaging)
 
 ## Development principles
 
