@@ -13,6 +13,8 @@
 
 - [Concepts](Concepts)
 - [Architecture](Architecture)
+- [Model Roles and Topology](Model-Roles-and-Topology)
+- [Runtime State and Model Lifetimes](Runtime-State-and-Model-Lifetimes)
 - [Principles](Principles)
 
 #### Runtime and execution
@@ -26,6 +28,7 @@
 - [Context Budgets and Compaction](Context-Budgets-and-Compaction)
 - [Continuation and Checkpoints](Continuation-and-Checkpoints)
 - [Structured Generation and Repair](Structured-Generation-and-Repair)
+- [Failure Model and Recovery](Failure-Model-and-Recovery)
 
 #### Tools and state
 
@@ -34,14 +37,21 @@
 - [Resources and Artifacts](Resources-and-Artifacts)
 - [Chunking and Resource Processing](Chunking-and-Resource-Processing)
 - [Persistence](Persistence)
+- [Storage Backends and Capabilities](Storage-Backends-and-Capabilities)
+- [Schema Evolution and Migrations](Schema-Evolution-and-Migrations)
 - [State Ownership and Lifetimes](State-Ownership-and-Lifetimes)
 - [Research and Evidence](Research-and-Evidence)
+- [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
+- [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 
 #### Integration surfaces
 
 - [Daemon and Protocols](Daemon-and-Protocols)
+- [Configuration Lifecycle and Reload](Configuration-Lifecycle-and-Reload)
 - [Protocols and Events](Protocols-and-Events)
 - [JSONL Protocol and Daemon API](JSONL-Protocol-and-Daemon-API)
+- [Request Delivery and Retries](Request-Delivery-and-Retries)
+- [Event Delivery and Backpressure](Event-Delivery-and-Backpressure)
 - [HTTP/SSE API](HTTP-SSE-API)
 - [MCP](MCP)
 - [Multimodal](Multimodal)
@@ -63,6 +73,7 @@
 - [Getting Started](Getting-Started)
 - [Build and Test](Build-and-Test)
 - [Repository Structure](Repository-Structure)
+- [Library Architecture](Library-Architecture)
 
 #### Developer workflow
 

@@ -13,3 +13,9 @@ host-owned resource authority.
 
 The resource boundary is implemented across `common/agent/`,
 `tools/agent/resource/` and the resource examples in `docs/examples/`.
+
+## Source home
+
+- [Scope and resource runtime contracts](https://github.com/peterkallden/llama/tree/master/common/agent)
+- [Resource storage and processing](https://github.com/peterkallden/llama/tree/master/tools/agent/resource)
+- [Copyable host and resource examples](https://github.com/peterkallden/llama/tree/master/docs/examples)

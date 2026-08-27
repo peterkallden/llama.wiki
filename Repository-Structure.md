@@ -22,3 +22,6 @@ the existing inference library and applications.
 
 Avoid treating generated `build-*`, Android build output or web
 `node_modules` as source architecture.
+
+For the actual CMake libraries, their dependency direction and the decisions
+behind their boundaries, see [Library Architecture](Library-Architecture).

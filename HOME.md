@@ -37,22 +37,16 @@ current evidence and qualifications.
 
 ## Architecture in one picture
 
-```text
-client / host
-     |
-     v
-daemon or embedded host
-     |
-     v
-llama-agent runtime
-  |       |        |
-  v       v        v
-thinking tools   state/resources
-  |       |        |
-  +-------+--------+
-          |
-          v
-   llama.cpp inference
+```mermaid
+flowchart TD
+    A[Client or host] --> B[Daemon or embedded host]
+    B --> C[llama-agent runtime]
+    C --> D[Thinking and planning]
+    C --> E[Approved tools]
+    C --> F[Scoped state and resources]
+    D --> G[llama.cpp inference]
+    E --> G
+    F --> C
 ```
 
 The host owns lifecycle, credentials, resource authority, transport and

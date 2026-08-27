@@ -1,29 +1,65 @@
 # System Overview
 
-This is the conceptual entry point for how llama-agent is shaped.
+This is the conceptual entry point for how `llama-agent` works. The project is
+an agent runtime: an application or daemon hosts it, gives it an explicitly
+bounded set of capabilities, and receives events plus a terminal result.
 
-```text
-System Overview
-├─ Concepts
-├─ Architecture
-├─ Principles
-├─ Runtime
-├─ Runtime Phases and Drivers
-├─ Context Budgets and Compaction
-├─ Continuation and Checkpoints
-├─ Structured Generation and Repair
-├─ Tools and Capabilities
-├─ Compact Contracts and Model Projections
-├─ State and Resources
-├─ Chunking and Resource Processing
-├─ State Ownership and Lifetimes
-├─ Research and Evidence
-├─ Daemon and Protocols
-└─ Platforms and Clients
+## The system in one flow
+
+```mermaid
+flowchart LR
+    A[Client or host] --> B[Daemon or embedded adapter]
+    B --> C[Resolved policy, scope and tools]
+    C --> D[Agent runtime]
+    D --> E[Planning, thinking and validated tools]
+    E --> F[llama.cpp inference]
+    E --> G[Scoped stores, resources and sandbox]
+    D --> H[Events and terminal result]
+    H --> A
+```
+
+The host owns lifecycle, credentials, transport, resource authority and the
+effective tool view. The common runtime owns turns, thinking phases, planning,
+continuation, events and the meaning of tool results. This distinction is the
+key to the whole architecture: model output can propose an action, but only the
+resolved host policy can authorize it.
+
+## How to use this section
+
+Read the pages in the order that matches your question:
+
+- **What is a turn and how does it progress?** Start with Runtime, Sessions and
+  Turns, Thinking Modes and Planning.
+- **How does the runtime stay bounded?** Read Context Budgets, Continuation,
+  Structured Generation and Inference.
+- **What can the model see or do?** Read Tools, Configuration, Model
+  Projections, Bindings and Resources.
+- **Where does state live?** Read Persistence, State Ownership and Research.
+- **How does an application connect?** Read Daemon and Protocols, JSONL,
+  HTTP/SSE, MCP, Platforms and Sandbox.
+
+```mermaid
+flowchart TD
+    A[System overview] --> B[Foundations]
+    A --> C[Runtime and bounded work]
+    A --> D[Tools, resources and durable state]
+    A --> E[Integration and deployment]
+    B --> B1[Concepts, architecture and principles]
+    C --> C1[Runtime phases, sessions, thinking and planning]
+    C --> C2[Budgets, continuation, repair and failure recovery]
+    D --> D1[Capabilities, model projections and bindings]
+    D --> D2[Resources, chunking, research and learning]
+    D --> D3[Persistence, packages and schema evolution]
+    E --> E1[Daemon, protocols, delivery and event flow]
+    E --> E2[MCP, multimodal, sandbox and platforms]
 ```
 
 - [Concepts](Concepts) — shared vocabulary.
 - [Architecture](Architecture) — components and ownership boundaries.
+- [Model Roles and Topology](Model-Roles-and-Topology) — primary generation,
+  optional embeddings, multimodal components and delegated agent boundaries.
+- [Runtime State and Model Lifetimes](Runtime-State-and-Model-Lifetimes) —
+  model, inference context, session and turn ownership.
 - [Principles](Principles) — rules for extending the system.
 - [Runtime](Runtime) — turn execution and thinking modes.
 - [Runtime Phases and Drivers](Runtime-Phases-and-Drivers)
@@ -33,6 +69,7 @@ System Overview
 - [Context Budgets and Compaction](Context-Budgets-and-Compaction)
 - [Continuation and Checkpoints](Continuation-and-Checkpoints)
 - [Structured Generation and Repair](Structured-Generation-and-Repair)
+- [Failure Model and Recovery](Failure-Model-and-Recovery)
 - [Tools and Capabilities](Tools-and-Capabilities)
 - [Compact Contracts and Model Projections](Compact-Contracts-and-Model-Projections)
 - [Tool Catalog and Navigation](Tool-Catalog-and-Navigation)
@@ -42,9 +79,17 @@ System Overview
 - [State Ownership and Lifetimes](State-Ownership-and-Lifetimes)
 - [Research and Evidence](Research-and-Evidence)
 - [Persistence](Persistence)
+- [Schema Evolution and Migrations](Schema-Evolution-and-Migrations)
+- [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
+- [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 - [Inference and Scheduling](Inference-and-Scheduling)
+- [Runtime State and Model Lifetimes](Runtime-State-and-Model-Lifetimes)
 - [Protocols and Events](Protocols-and-Events)
 - [Daemon and Protocols](Daemon-and-Protocols)
+- [Configuration Lifecycle and Reload](Configuration-Lifecycle-and-Reload)
+- [JSONL Protocol and Daemon API](JSONL-Protocol-and-Daemon-API)
+- [Request Delivery and Retries](Request-Delivery-and-Retries)
+- [Event Delivery and Backpressure](Event-Delivery-and-Backpressure)
 - [MCP](MCP)
 - [Multimodal](Multimodal)
 - [Sandbox and Execution](Sandbox-and-Execution)

@@ -9,18 +9,13 @@ transport changes connection and authentication, not command semantics.
 
 ## Connection sequence
 
-```text
-start or connect
-      ↓
-ready response
-      ↓
-status request
-      ↓
-wait for operational readiness
-      ↓
-send commands / receive events
-      ↓
-drain or shutdown
+```mermaid
+flowchart TD
+    A[Start or connect] --> B[Ready response]
+    B --> C[Status request]
+    C --> D[Wait for operational readiness]
+    D --> E[Send commands and receive events]
+    E --> F[Drain or shutdown]
 ```
 
 The first daemon response is a `ready` event. It confirms protocol
@@ -76,6 +71,11 @@ Use stable identifiers when a command participates in a turn or scope:
 
 Authenticated TCP callers receive namespace/project binding from host policy;
 sending different values does not widen that authority.
+
+These identities carry both authority and lifecycle context, but they are not
+interchangeable scopes. Memory and plans can also be turn-, session-, project-
+or namespace-global; resources support turn, session and project scope. See
+[Sessions and Turns](Sessions-and-Turns) for the full scope and lifetime map.
 
 ## Core requests
 
@@ -165,15 +165,25 @@ An event delivery is shaped like:
 Typical events are conditional and bounded, but a client can expect the
 following shape of lifecycle:
 
-```text
-command.queued
-  -> command.started
-  -> turn.accepted
-  -> turn.started
-  -> [turn.waiting_for_inference]
-  -> [inference.queued -> inference.capacity_granted]
-  -> [tool.queued -> tool.started -> tool.completed | tool.failed]
-  -> turn.completed | turn.failed | turn.cancelled
+```mermaid
+stateDiagram-v2
+    [*] --> command_queued
+    command_queued --> command_started
+    command_started --> turn_accepted
+    turn_accepted --> turn_started
+    turn_started --> turn_waiting_for_inference
+    turn_waiting_for_inference --> inference_queued
+    inference_queued --> inference_capacity_granted
+    inference_capacity_granted --> tool_queued
+    tool_queued --> tool_started
+    tool_started --> tool_completed
+    tool_started --> tool_failed
+    tool_completed --> turn_completed
+    tool_failed --> turn_failed
+    turn_started --> turn_cancelled
+    turn_completed --> [*]
+    turn_failed --> [*]
+    turn_cancelled --> [*]
 ```
 
 Continuation uses `turn.resumed`; queued inference cancellation removes the
@@ -192,9 +202,14 @@ warnings.
 
 The service lifecycle is:
 
-```text
-starting -> ready -> draining -> stopping -> stopped
-                         \-> failed
+```mermaid
+stateDiagram-v2
+    [*] --> starting
+    starting --> ready
+    ready --> draining
+    draining --> stopping
+    stopping --> stopped
+    draining --> failed
 ```
 
 Clients should stop submitting work during `draining` and treat `failed` as a
@@ -203,11 +218,18 @@ terminal service condition.
 ## Transport and authentication notes
 
 - stdio is the simplest local administration/test transport.
-- TCP uses the same JSONL commands after connection authentication; admin
-  commands require the authenticated policy to allow them.
-- Unix sockets add an OS file-mode boundary on POSIX hosts.
+- TCP uses the same JSONL commands after connection authentication. The first
+  client object carries `authorization`; the daemon turns that handshake into
+  a `status` response before accepting commands. Admin commands require the
+  authenticated policy to allow them.
+- Unix sockets use the same authenticated handshake and add an OS file-mode
+  boundary on POSIX hosts. TCP and Unix-socket mode cannot both be enabled for
+  one JSONL host.
 - The current TCP adapter does not provide TLS; use a TLS sidecar or private
   network for deployments that need it.
+- The web adapter uses TCP JSONL as its daemon bridge. It does not connect to
+  the Unix-socket adapter and it does not expose arbitrary JSONL commands as
+  browser routes.
 - Readiness, scope binding, policy and result limits remain daemon concerns for
   every transport.
 
@@ -217,3 +239,11 @@ The implementation source is
 [`agent-daemon-jsonl-protocol`](https://github.com/peterkallden/llama/tree/master/tools/agent/daemon)
 and the detailed operational guide is
 [`agent-daemon-usage.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md).
+
+## Source home
+
+- [Transport-neutral JSONL envelope](https://github.com/peterkallden/llama/blob/master/common/agent/protocol/agent-jsonl.h)
+- [Daemon JSONL command protocol](https://github.com/peterkallden/llama/blob/master/tools/agent/daemon/agent-daemon-jsonl-protocol.h)
+- [TCP JSONL adapter](https://github.com/peterkallden/llama/blob/master/tools/agent/daemon/agent-daemon-tcp.cpp)
+- [Unix-socket JSONL adapter](https://github.com/peterkallden/llama/blob/master/tools/agent/daemon/agent-daemon-unix.cpp)
+- [Daemon dispatcher and service](https://github.com/peterkallden/llama/tree/master/tools/agent/daemon)

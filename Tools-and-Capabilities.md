@@ -9,6 +9,81 @@ data and datasets, memory and plans, resources and document processing, plus
 optional MCP providers. Schema normalization and argument validation happen
 before dispatch, including on MCP paths.
 
-Relevant code is under `common/agent/tooling/` and `tools/agent/tooling/`.
 The host can intentionally expose no tool, a restricted profile or a broader
 configured profile; absence is safer than an implicit fallback.
+
+## How a tool call works
+
+```mermaid
+flowchart LR
+    A[Model proposes semantic tool call] --> B[Schema and reference validation]
+    B --> C{In effective tool view?}
+    C -- no --> D[Policy failure]
+    C -- yes --> E[Host adapter and backend check]
+    E --> F[Bounded execution]
+    F --> G[Typed result and observation]
+```
+
+The model does not execute shell commands or provider calls directly. It emits
+a structured proposal against the compact tool contract. The runtime validates
+the shape; the host validates authority, scope and backend availability; the
+adapter performs the mechanics only after those checks succeed.
+
+## What does a tool result mean?
+
+Results are typed observations with bounded summaries, identifiers and
+provenance. A successful call can inform a later plan step, but raw provider or
+process output is not automatically trusted evidence and is not copied without
+limits into the next prompt. Failure, timeout and cancellation are also typed
+outcomes that planning or reflection may consider.
+
+## Synchronous by default; async by explicit capability
+
+Most tool calls are synchronous from the turn's point of view: the runtime
+validates a proposal, calls the selected tool and only then advances the plan.
+That makes the resulting observation, plan state and event order easy to
+reason about.
+
+The tool runtime also has an opt-in async contract for a specifically exposed
+tool: `begin`, `poll` and `cancel`. Native and MCP tool views can use it to
+run a bounded call in a separate future and return a stable operation id. This
+does not make every tool async, and it does not make an MCP provider's own
+protocol inherently asynchronous.
+
+```mermaid
+flowchart TD
+    A[Approved tool proposal] --> B{Named for async execution?}
+    B -- no: normal case --> C[Execute inside current turn]
+    C --> D[Typed terminal observation]
+    B -- yes: explicit host setup --> E[Begin operation with id and deadline]
+    E --> F[Poll pending operation]
+    F --> G{Ready, cancelled or timed out?}
+    G -- ready --> D
+    G -- pending --> F
+    G -- cancelled/failed --> H[Typed terminal failure]
+```
+
+At present the ordinary daemon and CLI tool contexts do not enable named tools
+for that async path, and the main agent loop uses its synchronous execution
+method. Async support should therefore be understood as a tested provider and
+runtime seam, plus a design direction for long-running or remote work, rather
+than a blanket promise that tools never occupy a turn worker.
+
+Cancellation is cooperative: the runtime propagates the request and deadline,
+but a native implementation, subprocess or remote provider must observe them.
+Tool authors should make that behavior explicit, especially for network calls
+and operations with side effects.
+
+## Adding or exposing a tool
+
+A new tool needs a semantic contract, explicit capability, bounded input/output
+rules, authority and scope checks, cancellation/deadline behavior, and tests
+for both successful and denied execution. See [Adding a Tool](Adding-a-Tool).
+
+## Source home
+
+- [Portable tooling contracts and catalog](https://github.com/peterkallden/llama/tree/master/common/agent/tooling)
+- [Host tool-runtime adapter](https://github.com/peterkallden/llama/tree/master/tools/agent/tooling)
+- [Host profile and capability configuration](https://github.com/peterkallden/llama/tree/master/tools/agent/host)
+- [Portable tool runtime contract](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/agent-tool-runtime.h)
+- [Native and MCP tool provider implementation](https://github.com/peterkallden/llama/blob/master/tools/agent/tooling/agent-tool-provider.cpp)

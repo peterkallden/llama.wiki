@@ -10,6 +10,122 @@ event contracts. It does not grant authority, create a parallel runtime or
 replace the daemon's session and lifecycle model. Provider selection,
 authentication, result limits, timeouts and delegation are host policy.
 
+An external `llama-agent` may be reached through this surface for bounded
+agent-to-agent delegation, including across hosts. That is a separate agent
+runtime returning tool data, not a remotely selected internal planning or
+research model. See [Model Roles and Topology](Model-Roles-and-Topology).
+
+## Supported transport families
+
+MCP uses JSON-RPC 2.0. The current implementation supports:
+
+| Transport | Direction | What the code does |
+| --- | --- | --- |
+| `stdio` | Host to an outbound MCP provider, or standalone MCP server over process pipes. | Starts or serves a subprocess and exchanges `Content-Length` framed JSON-RPC messages. It is not newline-delimited JSONL. |
+| Streamable HTTP | Host to a remote provider, or MCP client to the inbound daemon endpoint. | Uses HTTP `POST` for JSON-RPC requests. The inbound server also supports `GET` with `Accept: text/event-stream` for session notifications and `DELETE` to close a session. |
+
+Provider configuration accepts `stdio`, `http`, `https` and
+`streamable_http`; the HTTP labels select the same HTTP transport family. The
+current implementation has no WebSocket MCP transport and does not provide a
+legacy SSE-only provider adapter.
+
+## Inbound daemon endpoint
+
+When enabled, the daemon exposes a host-owned MCP endpoint, normally
+`http://127.0.0.1:<port>/mcp`:
+
+```mermaid
+sequenceDiagram
+    participant C as MCP client
+    participant H as llama-agent MCP HTTP server
+    participant D as Daemon dispatcher
+    participant R as Shared runtime
+    C->>H: POST /mcp initialize
+    H-->>C: JSON-RPC result + Mcp-Session-Id
+    C->>H: POST /mcp tools/list or tools/call
+    H->>D: validate session, caller policy and arguments
+    D->>R: execute approved tool/resource operation
+    R-->>D: result and daemon events
+    D-->>H: MCP result
+    H-->>C: JSON-RPC response
+    C->>H: GET /mcp with session + SSE Accept
+    H-->>C: notifications/message with event data
+```
+
+`POST /mcp` performs `initialize`, `tools/list`, `tools/call`,
+`resources/list` and `resources/read`. `initialize` negotiates a protocol
+version and creates a session. Later POST requests must send both
+`Mcp-Session-Id` and the negotiated `MCP-Protocol-Version`. `GET /mcp` is the
+event subscription for that session, and `DELETE /mcp` terminates it.
+
+The inbound endpoint normally requires a bearer token or the configured JWT
+authenticator. The resulting caller policy binds namespace/project/tool
+profile and write/admin permissions before a tool reaches the daemon. Enabling
+agent tools additionally enables the bounded MCP Tasks path for the
+`2025-11-25` protocol version.
+
+## Outbound provider lifecycle
+
+For an external provider, the host starts a stdio server or connects to the
+configured HTTP URL, sends `initialize`, sends
+`notifications/initialized`, discovers tools/resources, and then forwards
+approved calls. The discovered tools are represented in a resolved provider
+view; they are not native catalog definitions and do not become a second model
+host. Provider failures are mapped back into bounded tool failures and do not
+bypass the host's policy.
+
+## External tool names and family routing
+
+The MCP server's original tool name is preserved for the provider call, but
+the host gives the model an exposed name. It is formed as
+`<prefix>_<remote_tool_name>`. If no prefix is configured, the provider's
+stable `id` is used. For example, remote `search` from provider `web` becomes
+`web_search`; the family index then places it in family `web` using its
+underscore compatibility rule.
+
+This naming is a llama-agent host convention, not an MCP requirement. Remote
+servers do not have to name tools with a family prefix. A provider prefix is
+therefore the practical way to choose the family shown in the model's initial
+family menu. Use a simple stable prefix without dots or underscores. A remote
+name such as `data.query` does not create a `data` family when prefixed: with
+provider `analytics` it becomes `analytics_data.query` and is grouped as
+`analytics_data`. One provider cannot reliably express several semantic
+families through the current naming rule.
+
+External MCP tools are discovered independently of native catalog profile
+membership. They are still constrained by the configured provider's
+`allowed_tools` list, optional request-level exposed-name allowlist, provider
+credentials, and the resolved host network/write/confirmation policy. The
+provider list matches original remote names; the request allowlist matches the
+final exposed names.
+
+The shared implementation recognizes MCP protocol versions `2024-11-05`,
+`2025-06-18` and `2025-11-25`. The common default is `2025-06-18`; individual
+stdio server options may advertise their configured version.
+
 Stdio and HTTP transports are supported in the current agent tooling. The
 remote MCP scheduler remains bounded and its future work includes broader
 capability parity and lane-aware inference scheduling.
+
+## Current provider boundaries and limitations
+
+Provider configuration is host-owned and reload compares providers by stable
+ID. A changed provider can become the configuration for new operations, but
+the reload path does not rebuild an already-running provider client or alter an
+active turn's resolved tool view. See [Configuration Lifecycle and Reload](Configuration-Lifecycle-and-Reload).
+
+The current host-config path does not yet support multiple enabled outbound
+stdio MCP providers at the same time. Use one stdio provider or choose an HTTP
+provider where the deployment requires several independent integrations. This
+is a current implementation limitation, not an MCP protocol restriction.
+
+## Source home
+
+- [MCP clients, servers and protocol adapters](https://github.com/peterkallden/llama/tree/master/tools/agent/mcp)
+- [MCP protocol version negotiation](https://github.com/peterkallden/llama/blob/master/tools/agent/mcp/agent-mcp-protocol.cpp)
+- [Inbound MCP HTTP routes and session handling](https://github.com/peterkallden/llama/blob/master/tools/agent/mcp/agent-mcp-http-server.cpp)
+- [Outbound MCP HTTP client](https://github.com/peterkallden/llama/blob/master/tools/agent/mcp/agent-mcp-http-client.cpp)
+- [MCP stdio framing](https://github.com/peterkallden/llama/blob/master/tools/agent/mcp/agent-mcp-stdio-client.cpp)
+- [Host MCP provider configuration](https://github.com/peterkallden/llama/tree/master/tools/agent/host)
+- [External MCP tool exposure and names](https://github.com/peterkallden/llama/blob/master/tools/agent/tooling/agent-tool-provider.cpp)
+- [Tool authority and runtime adapter](https://github.com/peterkallden/llama/tree/master/tools/agent/tooling)

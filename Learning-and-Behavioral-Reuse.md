@@ -1,0 +1,67 @@
+# Learning and Behavioral Reuse
+
+`llama-agent` can turn useful outcomes from a turn into durable, reusable
+knowledge. This is deliberately a controlled learning path, not an instruction
+to save everything the model says.
+
+## What can be learned?
+
+The runtime can propose a memory candidate from a completed turn, or accept an
+explicit candidate supplied by the user or host. Candidates may describe facts,
+preferences, decisions, constraints or procedures. A procedure is a reusable
+way of accomplishing a task; it is not executable code and it does not grant
+new capabilities.
+
+## How does learning work?
+
+The host-owned learning path answers the following questions in order:
+
+1. Is there a candidate at all?
+2. Is its shape, confidence and expected reuse within the configured bounds?
+3. Does it have valid evidence, provenance and scope?
+4. Does the memory policy accept it, identify it as a duplicate, or find a
+   conflict?
+5. If it is accepted, where should it be stored?
+
+An explicit memory capture requires confirmation before persistence. A model
+proposal cannot claim user provenance by itself. Learning failures are reported
+as a safe learning outcome and do not turn an unsuccessful extraction into
+durable knowledge.
+
+## Scope and lifecycle
+
+Learned memory is never global by default. It is session-scoped when no project
+is present and project-scoped when a project is bound. The stored record keeps
+the originating turn, plan, evidence and learning signal where available.
+
+Procedure memories begin as candidates. After a bounded number of verified
+uses, a sanitized procedure may be promoted to a reusable blueprint. The
+blueprint is still filtered by scope, assumptions, constraints and available
+capabilities before it can be selected for a later turn.
+
+## What should clients expect?
+
+Learning is asynchronous from the user's point of view: a completed answer
+does not necessarily mean that new durable knowledge was created. Clients
+should display the learning decision when they expose learning controls, and
+should distinguish `accepted`, `duplicate`, `conflict`, `rejected` and
+`awaiting_confirmation`.
+
+Learning never expands the active tool profile or authority. A remembered
+procedure can influence planning, but the host still validates every resulting
+plan and tool call.
+
+## Remaining policy decisions
+
+The runtime provides the learning and validation seams, while the host or
+application still needs to define the user experience for reviewing, revoking,
+deleting and exporting learned knowledge. Those operations must preserve
+scope, provenance and auditability.
+
+Related pages: [Persistence](Persistence), [Compact Contracts and Model Projections](Compact-Contracts-and-Model-Projections), and [Security Model](Security-Model).
+
+## Source home
+
+- [Learning and blueprint-selection implementation](https://github.com/peterkallden/llama/tree/master/common/agent/learning)
+- [Learning-signal contract](https://github.com/peterkallden/llama/blob/master/common/agent/contracts/agent-learning.h)
+- [Memory policy and durable stores](https://github.com/peterkallden/llama/tree/master/common/memory)
