@@ -58,6 +58,7 @@ Treat the following as untrusted input, even when it looks well formed:
 - model files and model output;
 - user prompts and uploaded resources;
 - remote MCP providers and their returned content;
+- configured OpenAPI endpoints and their returned API content;
 - network peers and browser clients;
 - workspace commands and generated artifacts.
 
@@ -75,9 +76,9 @@ particular:
   control restricts it.
 - A reverse proxy can terminate TLS and limit network access, but it does not
   replace daemon authentication, caller scope binding or tool policy.
-- Remote MCP output, retrieved web content and generated artifacts remain
-  untrusted data. Bounded transport does not make their claims correct or safe
-  to execute.
+- Remote MCP output, OpenAPI responses, retrieved web content and generated
+  artifacts remain untrusted data. Bounded transport does not make their claims
+  correct or safe to execute.
 - An unauthenticated listener, a broad writable mount, a permissive tool
   profile or an unrestricted external provider deliberately widens the trust
   boundary. The framework cannot make such a choice safe by itself.
@@ -149,7 +150,9 @@ the change or risk under review:
    backend does and does not enforce;
 5. [MCP Security](MCP-Security) and [Network Security](Network-Security) — how
    external callers and providers cross the daemon boundary;
-6. [Threat Model](Threat-Model) and
+6. [OpenAPI Providers](OpenAPI-Providers) — how configured APIs become bounded
+   tools and scoped data;
+7. [Threat Model](Threat-Model) and
    [Verification and Limitations](Verification-and-Limitations) — remaining
    threats and the current evidence level.
 

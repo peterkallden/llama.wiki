@@ -47,6 +47,13 @@ caller scope, session, resources, tool profile and runtime policy. There is no
 parallel public socket where a client can bypass that resolution and call the
 model directly.
 
+OpenAPI is intentionally absent from the entry-surface table: it is an
+outbound tool provider behind the shared runtime, not a client protocol into
+the daemon. Its HTTP request is created only after an OpenAPI operation has
+passed the same tool-view, scope, network and authority checks as a native or
+MCP-backed tool. The API response returns through the ordinary tool result,
+observation and event projections.
+
 ### Which MCP transports are supported?
 
 MCP is JSON-RPC 2.0 carried over a transport. The current implementation

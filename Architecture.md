@@ -45,6 +45,9 @@ flowchart TD
 
 The implementation is primarily split between `common/agent/` for portable
 contracts and runtime behavior and `tools/agent/` for host-facing adapters.
+The detailed ownership seams — including where dataset references, provider
+adapters, projections and materialization helpers belong — are captured in the
+[runtime seams and ownership guide](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-runtime-seams.md).
 The model-role boundary and the current non-goal of phase-specific or
 distributed model routing are described in [Model Roles and Topology](Model-Roles-and-Topology).
 The complementary ownership split between model, inference context, session and

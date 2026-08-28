@@ -6,11 +6,48 @@ daemon instance. Client requests cannot select or widen that authority.
 
 Tool families currently cover runtime actions, workspace/developer operations,
 data and datasets, memory and plans, resources and document processing, plus
-optional MCP providers. Schema normalization and argument validation happen
-before dispatch, including on MCP paths.
+configured external providers. Schema normalization and argument validation
+happen before dispatch, including on provider paths.
 
 The host can intentionally expose no tool, a restricted profile or a broader
 configured profile; absence is safer than an implicit fallback.
+
+## Tool providers
+
+The provider is the boundary that supplies tool definitions and knows how to
+reach their executor. All providers resolve into the same host-owned tool view;
+the model and planner do not need a different contract for each provider.
+
+| Provider | Where definitions come from | Where execution goes | Main design property |
+| --- | --- | --- | --- |
+| Native | Built-in catalog definitions and host adapter bindings | In-process agent adapters with injected host services | The normal path for portable agent semantics and local capabilities. |
+| MCP | Discovery from an enabled external MCP server over stdio or Streamable HTTP | The configured remote server through the MCP client | Remote tools remain provider-owned and are filtered by provider and host policy. |
+| OpenAPI | Host-selected OpenAPI specification and filtered HTTP operations | Host-owned bounded HTTP executor | API operations become ordinary tools; URL, method, headers, credentials and limits remain host-owned. |
+
+The providers are composable, not interchangeable. Native tools need catalog
+membership, an executor binding and an allowed profile. MCP tools are
+discovered at provider startup and exposed under a host-generated name.
+OpenAPI operations are derived from a host-selected specification and exposed
+only after method/access classification and schema validation. All three pass
+through the same authority, scope, family-routing, compact-projection and
+dispatch checks.
+
+```mermaid
+flowchart TD
+    N["Native provider\ncatalog + adapter bindings"] --> V["Resolved host tool view"]
+    M["MCP provider\ndiscovery + remote client"] --> V
+    O["OpenAPI provider\nspec + HTTP executor"] --> V
+    V --> P["Profile, capability and caller policy"]
+    P --> F["Family routing and compact model projection"]
+    F --> X["One validated runtime dispatch path"]
+```
+
+Provider-specific pages describe the details: [MCP](MCP) covers inbound and
+outbound MCP, and [OpenAPI Providers](OpenAPI-Providers) covers API operation
+classification, authentication, network policy and result materialization.
+Provider availability is reported by host readiness; an optional provider can
+be degraded without making unrelated native tools unavailable, while a
+required provider can block readiness.
 
 ## How a tool call works
 
@@ -87,3 +124,4 @@ for both successful and denied execution. See [Adding a Tool](Adding-a-Tool).
 - [Host profile and capability configuration](https://github.com/peterkallden/llama/tree/master/tools/agent/host)
 - [Portable tool runtime contract](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/agent-tool-runtime.h)
 - [Native and MCP tool provider implementation](https://github.com/peterkallden/llama/blob/master/tools/agent/tooling/agent-tool-provider.cpp)
+- [OpenAPI tool provider implementation](https://github.com/peterkallden/llama/blob/master/tools/agent/openapi/agent-openapi-provider.cpp)

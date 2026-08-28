@@ -8,6 +8,8 @@ Evidence is still qualified by environment:
 
 - Linux and model-backed Qwen/Nomic coverage require their own environments.
 - Docker tests are skipped when the daemon is unavailable.
+- OpenAPI live integration coverage is opt-in and depends on external network
+  access; local contract/catalog/HTTP tests are the deterministic evidence.
 - Model-backed, multimodal, semantic-indexing and long-running stability work
   are separate from deterministic contract assurance.
 - A built target is not evidence that its executable test passed.

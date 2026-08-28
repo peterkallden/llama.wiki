@@ -6,7 +6,9 @@
 | Reflective mode | Implemented and model-free contract coverage exists |
 | Deliberate mode | Implemented with plan and review contracts |
 | Research | Implemented bounded slice; broader model-backed assurance remains partial |
-| MCP | Functional stdio/HTTP integration with host policy |
+| Tool providers | Native provider plus functional MCP stdio/HTTP and bounded OpenAPI provider paths with host policy |
+| OpenAPI | Functional filtered-operation provider with bounded HTTP execution; optional response-to-resource/dataset materialization and opt-in live smoke coverage |
+| Dataset dataflow | Scoped dataset inventory, canonical `dataset://` references and provenance-preserving results/checkpoints are implemented; broader backend parity remains open |
 | SQLite | Functional optional storage profile; used by Android example |
 | Cozo | Functional optional memory/planning/data profile |
 | Android | Functional development example, not a versioned release surface |

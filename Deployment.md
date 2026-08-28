@@ -209,7 +209,7 @@ flowchart LR
     U[Client or reverse proxy] --> C
     C --> M[Model files]
     C --> S[Persistent stores and resources]
-    C --> X[Authorized tool sandbox or MCP provider]
+    C --> X[Authorized sandbox, MCP provider or OpenAPI endpoint]
     C --> L[Logs and readiness status]
 ```
 

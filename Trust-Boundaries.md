@@ -12,7 +12,9 @@ flowchart LR
     R --> T[Validated tool boundary]
     T --> S[Store or sandbox]
     T --> P[External MCP provider]
+    T --> A[Configured OpenAPI endpoint]
     P --> T
+    A --> T
 ```
 
 ## What changes at each boundary?
@@ -27,8 +29,12 @@ flowchart LR
   validated before dispatch.
 - **Tool to store or sandbox:** the backend receives only the scoped authority
   and workspace/execution policy it needs.
-- **External provider back to runtime:** returned content is treated as data;
-  it is not trusted evidence or a new permission.
+- **External MCP provider back to runtime:** returned content is treated as
+  data; it is not trusted evidence or a new permission.
+- **OpenAPI endpoint back to runtime:** the response is bounded and classified
+  as an API result. If it becomes a resource or dataset, the host attaches
+  scope and provenance; the response cannot choose a new URL, credential or
+  follow-up request.
 
 ## What must never cross implicitly?
 
@@ -37,4 +43,4 @@ unbound network destination and unredacted host diagnostics must not become
 model-visible merely because a request crossed a boundary. The receiving layer
 must create a bounded projection instead.
 
-Related pages: [Security Model](Security-Model), [Tool Authority](Tool-Authority), [Resource Security](Resource-Security), and [MCP Security](MCP-Security).
+Related pages: [Security Model](Security-Model), [Tool Authority](Tool-Authority), [Resource Security](Resource-Security), [MCP Security](MCP-Security), and [OpenAPI Providers](OpenAPI-Providers).
