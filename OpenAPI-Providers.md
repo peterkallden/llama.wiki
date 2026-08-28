@@ -1,0 +1,154 @@
+# OpenAPI providers
+
+An OpenAPI provider makes approved operations from an HTTP API available as
+ordinary `llama-agent` tools. It is a host-owned integration beside native
+tools and MCP providers — not another planner, model runtime, or MCP server
+hidden inside the host.
+
+```mermaid
+flowchart LR
+    C["Host configuration\nand provider policy"] --> O["OpenAPI catalog\nfiltered operations"]
+    N["Native tools"] --> V["Resolved tool view"]
+    M["MCP provider tools"] --> V
+    O --> V
+    V --> F["Family menu and compact\nmodel contracts"]
+    F --> R["Shared agent runtime"]
+    R --> E["Fixed HTTP operation\nthrough host executor"]
+    E --> X["Bounded API response"]
+    X --> P["Optional resource or\ndataset materialization"]
+```
+
+The model can choose from already exposed operations and provide their bounded
+arguments. It cannot choose an OpenAPI document, base URL, method, arbitrary
+headers, credential, network target, response size, or storage scope.
+
+## Configure a provider
+
+OpenAPI entries live in `tools.providers`, alongside MCP entries. The host owns
+the local specification and the base URL; secrets are environment references,
+never values in configuration or in a model-facing contract.
+
+```json
+{
+  "type": "openapi",
+  "id": "sales-api",
+  "enabled": true,
+  "required": false,
+  "spec_path": "configs/sales.openapi.json",
+  "base_url": "https://api.example.test",
+  "prefix": "sales",
+  "allow_private_network": false,
+  "policy": {"access": "read_only", "exposure": "auto"},
+  "auth": {"type": "bearer", "scheme": "bearerAuth", "token_env": "SALES_API_TOKEN"},
+  "limits": {"connect_timeout_ms": 5000, "request_timeout_ms": 30000, "max_result_bytes": 1048576}
+}
+```
+
+`required: true` makes an invalid or unavailable provider a readiness/startup
+failure. An optional provider is omitted with a host diagnostic while the
+remaining host remains usable. Provider definitions may be placed one per file
+in `tools.include_dir`; the main configuration and all fragments are validated
+as one candidate before a reload can apply them. See [Configuration and
+Capabilities](Configuration-and-Capabilities) and [Configuration Lifecycle and
+Reload](Configuration-Lifecycle-and-Reload).
+
+The provider bootstrap helper can create a provider fragment and preserve
+credentials as environment references. It may discover a specification only
+from the fixed candidate paths `/openapi.json`, `/swagger.json` and
+`/api-docs`; discovery never follows redirects. See the source
+[configuration-fragment guide](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-config-fragments.md).
+
+## Exposure, names and family routing
+
+The provider classifies methods conservatively: `GET`/`HEAD` are reads,
+`PUT`/`PATCH` writes, `DELETE` destructive, and `POST` writes unless the host
+explicitly classifies that operation as read. The global access policy is an
+upper bound; an operation override can narrow or safely classify an operation,
+but cannot escalate a read-only provider. `auto`, `include` and `exclude`
+control which eligible operations enter the catalog.
+
+An exposed name is normally `<prefix>.<operationId>`: `sales.listSales` or
+`sales.getSale`. The dot intentionally makes the prefix the first-level tool
+family, unlike outbound MCP's underscore convention. The model supplies a
+flat object containing the declared path/query fields and, where relevant,
+`body`. A parameter can participate in existing autowiring only when the API
+contract explicitly marks it `x-agent-inferable: true`.
+
+The configured prefix therefore describes both collision avoidance and the
+family shown during preflight. Give it a useful family description in
+`tools.families` in the main configuration; it changes navigation text only,
+not authority or the operation contract. See [Tool Catalog and
+Navigation](Tool-Catalog-and-Navigation).
+
+## Ordered API dataflow
+
+The catalog can recognize one deliberately narrow collection/item relation:
+
+```text
+GET /sales        -> sales.listSales
+GET /sales/{id}   -> sales.getSale
+```
+
+This is a planning hint, not an automatic follow-up request. A deliberate plan
+may list or search, select/bind an identifier, then read the item. The host
+rejects a dynamic item binding such as `$previous.id` unless the matching
+collection operation precedes it; an explicit literal ID is still valid. The
+relation is not used to create hidden calls in research, whose acquisition and
+task dependencies have their own controller. See [Planning](Planning) and
+[Research and Evidence](Research-and-Evidence).
+
+## Results, resources and datasets
+
+An API response first remains a bounded, ephemeral tool result. When useful,
+the host may create a second representation without another model call:
+
+| API response | Host-owned result | Why |
+| --- | --- | --- |
+| Bounded shallow JSON collection | Temporary dataset plus `dataset_refs` | Supports later analysis tools. |
+| CSV, Excel or a file body | Resource for the existing importer/processor | Preserves the ordinary resource path. |
+| JSON object, nested/heterogeneous or unsuitable collection | Bounded JSON resource or inline result | Avoids pretending it is a reliable table. |
+
+The raw bounded response is registered as a turn-scoped resource. A dataset
+derived from an eligible collection retains a `source_resource_uri` and records
+provider, operation, canonical request parameters, retrieval time, content
+hash and source representation. `dataset_refs` are generated by the host,
+carried through observations and continuation checkpoints, and cannot be
+invented by a model or accepted merely because an external MCP tool returns a
+similarly shaped object. Pagination is explicit: a next/cursor URL requires a
+later validated plan step.
+
+This gives data tools a real, scoped input while keeping raw network data,
+secrets and unbounded payloads out of the model context. See [Resources and
+Artifacts](Resources-and-Artifacts), [State Ownership and
+Lifetimes](State-Ownership-and-Lifetimes), and [Storage Backends and
+Capabilities](Storage-Backends-and-Capabilities).
+
+## Security boundary
+
+OpenAPI is intentionally stricter than “let the model call a URL”:
+
+- the specification is local and the base URL is explicit host configuration;
+- HTTPS is the default, with narrowly scoped localhost HTTP only for development;
+- private/local targets need `allow_private_network: true`; validated DNS
+  addresses are pinned for the request and redirects are not followed;
+- timeouts, response bytes and accepted headers are bounded;
+- bearer credentials and OAuth client-credentials tokens are host-owned,
+  kept in memory, and never placed in events or model context; and
+- writes/destructive methods stay hidden or confirmation-gated until policy
+  explicitly permits them.
+
+OAuth client credentials take the token endpoint from the selected OpenAPI
+`securitySchemes` flow unless the host explicitly supplies `token_url`. The
+token request follows the same HTTPS, private-network and no-redirect rules as
+the API call. This authentication mechanism belongs to OpenAPI; it must not be
+copied to an MCP provider configuration.
+
+See [Network Security](Network-Security), [Credentials and
+Secrets](Credentials-and-Secrets), and [Tool Authority](Tool-Authority).
+
+## Source home
+
+- [OpenAPI provider implementation](https://github.com/peterkallden/llama/tree/master/tools/agent/openapi)
+- [Host provider configuration](https://github.com/peterkallden/llama/tree/master/tools/agent/host)
+- [Provider/tool-view composition](https://github.com/peterkallden/llama/tree/master/tools/agent/tooling)
+- [OpenAPI provider documentation and examples](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-openapi-tool-provider.md)

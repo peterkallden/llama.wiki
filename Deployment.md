@@ -40,6 +40,12 @@ Available release forms are:
   responsibilities even when their user-space runtime is included in the
   image.
 
+The CUDA Debian package declares the matching CUDA runtime dependency
+(`cuda-cudart-13-3` in the current release line), but it cannot provide an
+NVIDIA driver or GPU. Select the CUDA artifact only for hosts with a compatible
+driver and device; CI's CUDA stub is a package/test accommodation, not evidence
+of usable GPU inference.
+
 Start from [Agent releases](https://github.com/peterkallden/llama/releases).
 The authoritative agent distribution overview, artifact naming and backend
 labels are maintained in
@@ -80,6 +86,15 @@ The source helpers are:
 
 - [Linux/macOS Bash helper](https://github.com/peterkallden/llama/blob/master/scripts/agent-config-bootstrap.sh)
 - [Windows PowerShell helper](https://github.com/peterkallden/llama/blob/master/scripts/agent-config-bootstrap.ps1)
+
+For external integrations, keep provider entries in a reviewed `tools.include_dir`
+and use the provider bootstrap helper to create a single MCP or OpenAPI fragment
+without placing a secret in JSON. The helper can create an OpenAPI fragment
+from a local specification or discover one from a small fixed set of common
+paths; discovery never follows redirects. Family descriptions belong in the
+main configuration because one family can span providers. See [OpenAPI
+Providers](OpenAPI-Providers) and the
+[configuration-fragment guide](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-config-fragments.md).
 
 Release packages install the helper with the agent binaries. On Debian/Ubuntu
 it is installed under `/usr/sbin`; on Windows the package contains the

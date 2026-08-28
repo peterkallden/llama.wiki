@@ -39,6 +39,13 @@ If the behavior is platform-independent, start with a common semantic contract.
 If it touches the OS, credentials, filesystem, network or sandbox, keep that
 implementation in a host adapter.
 
+If the behavior already exists as an approved HTTP API, do not add a parallel
+native catalog definition merely to call it. Configure an OpenAPI provider so
+the host can derive filtered operation tools into the same resolved view as
+native and MCP tools. The API contract, base URL, credential placement and
+network policy remain host-owned; the operation becomes model-visible only
+after policy filtering. See [OpenAPI Providers](OpenAPI-Providers).
+
 ## The tool path
 
 ```mermaid

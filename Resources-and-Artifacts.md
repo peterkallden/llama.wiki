@@ -39,6 +39,39 @@ An artifact is not automatically durable or public. Retention, download access
 and cleanup follow the host's resource policy and the selected execution
 backend.
 
+## Datasets are scoped analytical views
+
+A dataset is not a filename or a model-chosen table name. It is a host-owned
+structured view identified by a canonical `dataset://` URI and authorized in a
+namespace/project/session/turn scope. The runtime presents a bounded inventory
+of usable descriptors; a model can select from that inventory or bind the
+result of an earlier completed step, but cannot invent a dataset URI.
+
+```mermaid
+flowchart LR
+    A["Authorized source resource"] --> B["Host processor, importer\nor API materializer"]
+    B --> C["Dataset descriptor\nURI, schema, scope"]
+    C --> D["Bounded runtime\ndataset inventory"]
+    D --> E["Validated data tool"]
+    E --> F["Derived dataset or\nbounded observation"]
+    B --> G["Provenance: source URI,\ncontent hash and lineage"]
+    F --> G
+```
+
+An OpenAPI collection can become a temporary dataset only when it is bounded,
+shallow and tabular enough for a trustworthy projection. Its raw response is
+first recorded as a turn-scoped resource, and the derived dataset points back
+to that resource through `source_resource_uri`. Nested, heterogeneous or
+oversized results stay resources rather than being misrepresented as tables.
+Native and MCP results may also carry `dataset_refs`, but their shape and
+authority are validated before the host admits them as local data inputs.
+
+Dataset references travel in tool results, observations, working state and
+continuation checkpoints so later steps retain provenance. Derived datasets
+default to turn scope; retention requires an explicit host-controlled
+promotion rather than an accidental durable table. See [OpenAPI
+Providers](OpenAPI-Providers) and [Sessions and Turns](Sessions-and-Turns).
+
 ## How resource storage is divided
 
 Each resource has two persistent concerns that are deliberately kept separate:

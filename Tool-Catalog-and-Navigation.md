@@ -33,12 +33,20 @@ tools' compact contracts. A tool-required family selection therefore cannot
 silently fall back to an ungrounded answer.
 
 Adding `observability.trace` creates the `observability` family by convention.
-Add its description to `family_description_for_id()` in
-`common/agent/tool-family-index.cpp` if the fallback wording (“Operations
-provided by the observability tool family”) is not enough, and review the
-first-level routing menu, prompt budget and which tools will be exposed together
-after selection. It still must be separately registered and placed in a
-permitted profile.
+For a deployment-specific or provider family, configure its bounded
+single-line description in the main configuration under `tools.families`; a
+family can contain tools from several providers, so descriptions do not belong
+in a provider fragment. The bootstrap helper accepts repeated
+`--family-description ID=TEXT` options. Built-in fallback wording remains in
+`family_description_for_id()` in `common/agent/tool-family-index.cpp`.
+
+Family text changes only the compact preflight menu: it does not create tools,
+grant capability or replace an operation contract. It is limited to 240
+characters and changing it is restart-required so an active instance keeps one
+model-facing tooling snapshot. Review the first-level routing menu, prompt
+budget and which tools will be exposed together after selection. The tools
+still must be separately registered and placed in a permitted profile. See
+[Configuration and Capabilities](Configuration-and-Capabilities).
 
 ## External MCP names are not native family names
 

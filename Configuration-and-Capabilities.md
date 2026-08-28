@@ -39,6 +39,14 @@ exposed-name allowlist and the same resolved host network/write policy. Their
 family is derived from the MCP exposed name. See [MCP](MCP) for the naming
 convention.
 
+OpenAPI providers use the same host-owned `tools.providers` path, but are
+filtered OpenAPI operations rather than discovered MCP definitions. Their
+`policy.access` is an upper bound, `policy.exposure` selects eligible
+operations, and their credentials remain provider-scoped environment
+references. An OpenAPI prefix produces dotted model names such as
+`sales.listSales`, so it also becomes a family id. See [OpenAPI
+Providers](OpenAPI-Providers).
+
 Built-in profiles live in the catalog and use explicit tool membership. Typical
 examples are `minimal`, `analysis`, `research`, `developer-read` and
 `all-configured`. They are useful reference designs, but `all-configured` is
@@ -83,6 +91,15 @@ first sees only family descriptions and selects one or more families; the host
 then presents the individual contracts from those selected, already-authorized
 families. A family never grants access and a profile never force-selects a
 family. See [Tool Catalog and Navigation](Tool-Catalog-and-Navigation).
+
+Family descriptions can be configured in the main file under `tools.families`.
+They are bounded explanatory labels for this first routing step, not provider
+metadata or a permission system. Provider definitions can be split into
+one-file JSON fragments via `tools.include_dir`; fragments are expanded then
+validated with the complete candidate configuration. The directory is not
+watched: publish a coherent snapshot and use the administrative reload path.
+Changing family descriptions changes the model-facing snapshot and therefore
+requires a restart. See [Configuration Lifecycle and Reload](Configuration-Lifecycle-and-Reload).
 
 ## What happens when something is unavailable?
 

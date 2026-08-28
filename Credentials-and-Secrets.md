@@ -1,5 +1,21 @@
 # Credentials and Secrets
 
+## Provider credentials
+
+Provider configuration names secret environment variables; it never contains
+the secret itself and the model never receives a credential, authorization
+header or token endpoint. This applies to both outbound MCP and OpenAPI, but
+their authentication contracts are distinct. HTTP-MCP currently uses the
+provider's bearer configuration and does not follow redirects. OpenAPI can use
+bearer credentials or OAuth client credentials selected from the approved
+OpenAPI `securitySchemes` entry.
+
+For OAuth client credentials, the host obtains and caches a bounded token in
+memory, applies the same HTTPS/private-network/no-redirect policy as the API
+request, and keeps client credentials, tokens and token responses out of events,
+logs and model context. Do not copy OpenAPI OAuth fields into MCP configuration.
+See [OpenAPI Providers](OpenAPI-Providers) and [MCP Security](MCP-Security).
+
 Portable configuration should carry credential references, not secret values:
 
 ```mermaid

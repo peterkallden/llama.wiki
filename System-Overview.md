@@ -51,7 +51,7 @@ flowchart TD
     D --> D2[Resources, chunking, research and learning]
     D --> D3[Persistence, packages and schema evolution]
     E --> E1[Daemon, protocols, delivery and event flow]
-    E --> E2[MCP, multimodal, sandbox and platforms]
+    E --> E2[MCP, OpenAPI, multimodal, sandbox and platforms]
 ```
 
 - [Concepts](Concepts) — shared vocabulary.
@@ -87,6 +87,7 @@ flowchart TD
 - [Protocols and Events](Protocols-and-Events)
 - [Daemon and Protocols](Daemon-and-Protocols)
 - [Configuration Lifecycle and Reload](Configuration-Lifecycle-and-Reload)
+- [OpenAPI Providers](OpenAPI-Providers)
 - [JSONL Protocol and Daemon API](JSONL-Protocol-and-Daemon-API)
 - [Request Delivery and Retries](Request-Delivery-and-Retries)
 - [Event Delivery and Backpressure](Event-Delivery-and-Backpressure)

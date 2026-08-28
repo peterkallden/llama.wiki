@@ -1,5 +1,22 @@
 # Planning
 
+## Provider dataflow stays explicit
+
+An integration can describe a useful relationship without becoming a hidden
+workflow. For example, an OpenAPI collection operation may advertise a matching
+item operation. A deliberate plan must still show the ordered dataflow:
+`list/search -> choose or bind identifier -> get item`. The host validates that
+a dynamic identifier binding is produced by a preceding compatible step; it
+does not derive URLs or issue a second request because an API relation looked
+plausible.
+
+This matters for reproducibility, authority and user review. API pagination,
+collection-to-item traversal and dataset materialization remain bounded
+host-side consequences of named plan steps. Research has a separate acquisition
+controller and does not silently execute these relations; it needs an explicit
+research adapter or a handoff to the deliberate plan. See [OpenAPI
+Providers](OpenAPI-Providers) and [Research and Evidence](Research-and-Evidence).
+
 Planning concepts are related but not interchangeable:
 
 | Concept | Purpose | Execution identity |

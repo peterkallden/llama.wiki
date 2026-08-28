@@ -54,6 +54,7 @@
 - [Event Delivery and Backpressure](Event-Delivery-and-Backpressure)
 - [HTTP/SSE API](HTTP-SSE-API)
 - [MCP](MCP)
+- [OpenAPI Providers](OpenAPI-Providers)
 - [Multimodal](Multimodal)
 - [Platforms and Clients](Platforms-and-Clients)
 - [Sandbox and Execution](Sandbox-and-Execution)
