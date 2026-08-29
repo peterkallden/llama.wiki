@@ -59,6 +59,19 @@ planner model, a separate research model or a different final-answer model.
 Such a choice is not hidden configuration; it would require an explicit new
 architecture.
 
+## Profiles and catalog: identity contract, not serving routing
+
+The host can now parse a catalog of named generation and embedding bases and
+resolve named generation profiles. A profile specifies the base, context and
+ordered adapter overlays; the matching cache contract makes those values part
+of the loaded-instance identity and protects active turns from eviction.
+
+This establishes the rules that a future multi-model topology must obey. It
+does **not** yet cause the serving loader to load a selected profile, apply an
+adapter or route planning/research phases to different models. Current serving
+behaviour remains one configured primary generation model plus an optional
+embedding model. See [Model profiles and catalog](Model-Profiles-and-Catalog).
+
 ## What agent-to-agent MCP is — and is not
 
 An MCP-connected `llama-agent` can be a useful specialist on another host. A
@@ -78,10 +91,12 @@ timeouts, retries, cost/latency budgets and failure behavior. See [MCP](MCP),
 
 ## What is not implemented today
 
-The following are future design space, not current host configuration:
+The following future serving behaviour should not be implied by the catalog
+and profile contracts:
 
 - a mapping from runtime phase (`planning`, `research`, `reflection`, final
   response) to distinct model IDs;
+- applying a resolved profile or adapter overlay in the live loader;
 - remote inference endpoints or model hosts as direct phase backends;
 - a router that selects a model by task, capability, cost, latency or privacy;
 - shared distributed session state, KV cache or inference scheduling across

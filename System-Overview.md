@@ -58,6 +58,8 @@ flowchart TD
 - [Architecture](Architecture) — components and ownership boundaries.
 - [Model Roles and Topology](Model-Roles-and-Topology) — primary generation,
   optional embeddings, multimodal components and delegated agent boundaries.
+- [Model Profiles and Catalog](Model-Profiles-and-Catalog) — named model
+  identity and cache rules for a future routing capability.
 - [Runtime State and Model Lifetimes](Runtime-State-and-Model-Lifetimes) —
   model, inference context, session and turn ownership.
 - [Principles](Principles) — rules for extending the system.
@@ -81,6 +83,7 @@ flowchart TD
 - [Persistence](Persistence)
 - [Schema Evolution and Migrations](Schema-Evolution-and-Migrations)
 - [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
+- [Model Adaptation](Model-Adaptation)
 - [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 - [Inference and Scheduling](Inference-and-Scheduling)
 - [Runtime State and Model Lifetimes](Runtime-State-and-Model-Lifetimes)

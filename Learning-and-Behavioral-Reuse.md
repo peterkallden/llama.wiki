@@ -51,6 +51,19 @@ Learning never expands the active tool profile or authority. A remembered
 procedure can influence planning, but the host still validates every resulting
 plan and tool call.
 
+## When reuse is not enough: offline model adaptation
+
+Memory and reusable procedures are the default answers to a missing fact or a
+repeatable method. A repeated, verified model-behaviour problem can instead
+become a host-controlled adaptation candidate. That path is explicitly
+offline: bounded evidence is qualified and redacted, an external worker may
+train an artifact, evaluation gates it, and an operator must explicitly
+activate any resulting adapter.
+
+The daemon never lets a model choose its own training data, start training or
+promote an artifact during a turn. See [Model adaptation](Model-Adaptation)
+for the evidence, privacy and promotion rules.
+
 ## Remaining policy decisions
 
 The runtime provides the learning and validation seams, while the host or

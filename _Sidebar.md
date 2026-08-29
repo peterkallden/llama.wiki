@@ -14,6 +14,7 @@
 - [Concepts](Concepts)
 - [Architecture](Architecture)
 - [Model Roles and Topology](Model-Roles-and-Topology)
+- [Model Profiles and Catalog](Model-Profiles-and-Catalog)
 - [Runtime State and Model Lifetimes](Runtime-State-and-Model-Lifetimes)
 - [Principles](Principles)
 
@@ -42,6 +43,7 @@
 - [State Ownership and Lifetimes](State-Ownership-and-Lifetimes)
 - [Research and Evidence](Research-and-Evidence)
 - [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
+- [Model Adaptation](Model-Adaptation)
 - [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 
 #### Integration surfaces
