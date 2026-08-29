@@ -1,5 +1,9 @@
 # Deployment
 
+For task-oriented starting points, use [Operating and Configuring
+llama-agent](Operating-and-Configuring-llama-agent), [Provider Quick
+Guide](Provider-Quick-Guide), and [Tuning and Troubleshooting](Tuning-and-Troubleshooting).
+
 This page explains how to run `llama-agent` outside a source checkout. It
 separates versioned releases from development artifacts because they have
 different stability, configuration and support expectations.

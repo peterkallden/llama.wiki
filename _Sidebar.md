@@ -90,6 +90,9 @@
 ### Deployment
 
 - [Deployment](Deployment)
+- [Operating and Configuring llama-agent](Operating-and-Configuring-llama-agent)
+- [Provider Quick Guide](Provider-Quick-Guide)
+- [Tuning and Troubleshooting](Tuning-and-Troubleshooting)
 
 ### Security
 
