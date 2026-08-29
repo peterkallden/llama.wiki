@@ -3,9 +3,9 @@
 > **Status:** contracts for the evidence ledger, candidate qualification,
 > deterministic corpus building, worker queue, artifact verification and
 > evaluation are implemented or actively being assembled. This is not in-turn
-> training and it does not yet provide a real PEFT/QLoRA trainer or automatic
-> promotion. Approved active overlays can now be applied by the CLI serving
-> backend; server-context explicitly does not support overlays yet.
+> training and it does not automatically promote or activate an adapter. The
+> repository now supplies an external QLoRA-SFT reference trainer; production
+> capacity, corpus review and evaluation remain operator responsibilities.
 
 Model adaptation is the deliberately slow escalation path for a repeated,
 verified model-behaviour problem. It lets the host collect bounded evidence,
@@ -92,10 +92,14 @@ through an atomic file queue with `pending`, `running`, `succeeded`,
 `failed` and `cancelled` states. Lease recovery and bounded job metadata
 make an interrupted worker visible rather than ambiguous.
 
-The current worker is a deterministic `fake-sft` implementation used to prove
-the lifecycle. It advertises no CUDA capability and is not a substitute for an
-actual fine-tuning backend. A production PEFT/QLoRA trainer, semantic selection
-of examples and remote training/export policy are still future work.
+The built-in `fake-sft` worker remains a deterministic lifecycle test and does
+not produce a loadable adapter. A separately configured external trainer can
+now run the supplied QLoRA-SFT helper: it uses a local Hugging Face checkpoint,
+CUDA, Transformers, PEFT and bitsandbytes to train a LoRA adapter, then
+converts it to an F16 GGUF overlay. The worker still runs outside the daemon,
+uses a bounded atomic queue and never receives raw corpus text on its command
+line. See [Training model adapters](Training-Model-Adapters) for prerequisites,
+commands and the complete review/activation sequence.
 
 ## Evaluation and promotion are gated
 
@@ -153,7 +157,8 @@ than silently dropping it. See [Model profiles and catalog](Model-Profiles-and-C
 ## What this does not promise yet
 
 - No online or in-turn training, self-authorization or automatic activation.
-- No real fine-tuning backend, PEFT/QLoRA implementation or CUDA worker.
+- No guarantee that a configured external trainer has CUDA, compatible
+  checkpoints, Python dependencies, GPU capacity or an evaluation environment.
 - No adapter overlays through the server-context backend.
 - No host policy yet mapping separate planning, research and final-answer
   phases to distinct profiles.

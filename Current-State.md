@@ -12,7 +12,7 @@
 | SQLite | Functional optional storage profile; used by Android example |
 | Cozo | Functional optional memory/planning/data profile |
 | Model residency and profiles | Functional bounded multi-model residency, daemon profile binding, session-safe contexts and CLI adapter overlays; server-context overlays and phase routing remain open. |
-| Offline model adaptation | In progress: evidence, corpus/replay inspection, evaluation-runner seam and manual promotion exist; real fine-tuning and automatic activation do not. |
+| Offline model adaptation | In progress: evidence, corpus/replay inspection, worker queue, reference QLoRA-SFT trainer, evaluation seam and manual promotion exist; automatic activation and production trainer operations do not. |
 | Android | Functional development example, not a versioned release surface |
 | Web | Functional example client/adapter over daemon HTTP/SSE |
 | Sandbox | Local plus Docker/Podman, Kubernetes and optional LXC paths |

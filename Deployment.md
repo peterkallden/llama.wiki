@@ -185,6 +185,21 @@ operation. Select and authorize the tool sandbox backend separately. See
 [Sandbox and Execution](Sandbox-and-Execution) and
 [Sandbox and Deployment](Sandbox-and-Deployment).
 
+## Optional adaptation worker deployment
+
+The offline adaptation worker is packaged with the agent runtime, but it is not
+started by the daemon, systemd unit or container entrypoint. Run it as a
+separate, trusted service or one-shot job with its own queue mount, GPU/CPU,
+disk and environment policy. This keeps inference capacity and conversation
+state separate from training work.
+
+The packaged worker can safely exercise the queue with `fake-sft` alone. To
+enable the reference QLoRA-SFT path, an operator must provide a compatible
+CUDA/PyTorch Python environment and local Hugging Face checkpoint directories.
+The package does not install those heavy dependencies or download a model.
+See [Training model adapters](Training-Model-Adapters) for the required
+artifacts, worker configuration and promotion sequence.
+
 ## Before starting any deployment
 
 - Choose the artifact and backend explicitly; do not rely on a builder's

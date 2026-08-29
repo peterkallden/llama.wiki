@@ -105,6 +105,10 @@ evidence through evaluation to an explicitly activated overlay, and [Model
 roles and topology](Model-Roles-and-Topology) for the larger architectural
 direction.
 
+For a combined operator example covering catalog, selected profile, adaptation
+collection policy and the adapted-profile boundary, see [Training model
+adapters](Training-Model-Adapters).
+
 ## Source anchors
 
 - [`common/agent/runtime/model-catalog.h`](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/model-catalog.h)

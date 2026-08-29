@@ -84,6 +84,7 @@ flowchart TD
 - [Schema Evolution and Migrations](Schema-Evolution-and-Migrations)
 - [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
 - [Model Adaptation](Model-Adaptation)
+- [Training Model Adapters](Training-Model-Adapters)
 - [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 - [Inference and Scheduling](Inference-and-Scheduling)
 - [Runtime State and Model Lifetimes](Runtime-State-and-Model-Lifetimes)

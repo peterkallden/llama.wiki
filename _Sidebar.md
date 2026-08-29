@@ -44,6 +44,7 @@
 - [Research and Evidence](Research-and-Evidence)
 - [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
 - [Model Adaptation](Model-Adaptation)
+  - [Training Model Adapters](Training-Model-Adapters)
 - [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 
 #### Integration surfaces
