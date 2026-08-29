@@ -8,8 +8,9 @@ the standard daemon turn is not yet a fully non-blocking actor runtime.
 flowchart TD
     A[Transport adapters] --> B[Bounded command queue]
     B --> C[Session dispatcher and lanes]
-    C --> D[Inference admission gate]
-    D --> E[Model and context execution]
+    C --> R[Residency admission and profile pin]
+    R --> D[Inference admission gate]
+    D --> E[Session-owned model/context execution]
     C --> F[Tool execution]
 ```
 
@@ -19,11 +20,13 @@ model work, queues named waiters and preserves priority-aware FIFO ordering
 with bounded aging. Cancellation and deadlines apply to queued and active
 operations through request, turn and session identity.
 
-The gate currently governs one primary generative inference role, not a router
-between separate planner, research or final-answer models. The optional
-embedding model is a retrieval provider outside this generation gate. See
-[Model Roles and Topology](Model-Roles-and-Topology) for the role boundary and
-the future multi-model design constraints.
+The inference gate governs executable generation work. Before reaching it, a
+separate residency manager resolves the host-selected profile, pins a resident
+model or waits for an evictable slot, then releases that pin after the complete
+turn. This is not phase routing: planning, research and final answer still use
+the same selected profile for a turn. The optional embedding model remains a
+retrieval provider outside the generation gate. See [Model Profiles and
+Catalog](Model-Profiles-and-Catalog).
 
 ## Current async boundary
 

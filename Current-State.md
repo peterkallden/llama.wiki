@@ -7,12 +7,12 @@
 | Deliberate mode | Implemented with plan and review contracts |
 | Research | Implemented bounded slice; broader model-backed assurance remains partial |
 | Tool providers | Native provider plus functional MCP stdio/HTTP and bounded OpenAPI provider paths with host policy |
-| OpenAPI | Functional filtered-operation provider with bounded HTTP execution; optional response-to-resource/dataset materialization and opt-in live smoke coverage |
+| OpenAPI | Functional filtered-operation provider with bounded HTTP execution, response-to-resource/dataset materialization, and opt-in Eurostat/OpenAlex live smoke coverage |
 | Dataset dataflow | Scoped dataset inventory, canonical `dataset://` references and provenance-preserving results/checkpoints are implemented; broader backend parity remains open |
 | SQLite | Functional optional storage profile; used by Android example |
 | Cozo | Functional optional memory/planning/data profile |
-| Model catalog and profiles | In progress: named bases, profile resolution and cache-admission identity exist; live profile loading, adapter application and phase routing do not yet. |
-| Offline model adaptation | In progress: evidence, corpus, worker queue, artifact checks and evaluation contracts exist; real fine-tuning and automatic or live activation do not. |
+| Model residency and profiles | Functional bounded multi-model residency, daemon profile binding, session-safe contexts and CLI adapter overlays; server-context overlays and phase routing remain open. |
+| Offline model adaptation | In progress: evidence, corpus/replay inspection, evaluation-runner seam and manual promotion exist; real fine-tuning and automatic activation do not. |
 | Android | Functional development example, not a versioned release surface |
 | Web | Functional example client/adapter over daemon HTTP/SSE |
 | Sandbox | Local plus Docker/Podman, Kubernetes and optional LXC paths |

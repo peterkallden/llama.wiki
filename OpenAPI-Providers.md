@@ -58,6 +58,22 @@ from the fixed candidate paths `/openapi.json`, `/swagger.json` and
 `/api-docs`; discovery never follows redirects. See the source
 [configuration-fragment guide](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-config-fragments.md).
 
+## Reference providers and opt-in verification
+
+The repository includes small public-provider contracts for Eurostat and
+OpenAlex. They demonstrate reviewable operations rather than granting broad
+web access. Eurostat uses a deliberately small local OpenAPI adapter because
+the upstream Statistics API documents WADL; OpenAlex keeps its public API base
+URL separate from the upstream OpenAPI document URL.
+
+Their live smoke tests are opt-in: they use a real network request and are not
+default CTest targets. The OpenAlex model-backed smoke additionally requires a
+local model and verifies an actual recorded `openalex.listWorks` execution,
+not merely a plan mention or textual answer. Public OpenAlex operations in the
+checked-in minimal contract explicitly have no authentication; deployments
+using an API key should instead configure the downloaded upstream specification
+and host-owned credential reference.
+
 ## Exposure, names and family routing
 
 The provider classifies methods conservatively: `GET`/`HEAD` are reads,

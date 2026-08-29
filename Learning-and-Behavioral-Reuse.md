@@ -39,6 +39,12 @@ uses, a sanitized procedure may be promoted to a reusable blueprint. The
 blueprint is still filtered by scope, assumptions, constraints and available
 capabilities before it can be selected for a later turn.
 
+An imported or bootstrapped blueprint also carries an immutable source revision.
+Bootstrap normally derives it from the package name and version. Selection or
+resume can require the expected revision, declining a stale blueprint before
+the model is asked to choose it. This binds the reusable structure to the
+package it came from; a separate tool-catalog revision remains future work.
+
 ## What should clients expect?
 
 Learning is asynchronous from the user's point of view: a completed answer

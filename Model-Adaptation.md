@@ -3,8 +3,9 @@
 > **Status:** contracts for the evidence ledger, candidate qualification,
 > deterministic corpus building, worker queue, artifact verification and
 > evaluation are implemented or actively being assembled. This is not in-turn
-> training and it does not yet provide a real PEFT/QLoRA trainer, automatic
-> promotion, or live adapter loading.
+> training and it does not yet provide a real PEFT/QLoRA trainer or automatic
+> promotion. Approved active overlays can now be applied by the CLI serving
+> backend; server-context explicitly does not support overlays yet.
 
 Model adaptation is the deliberately slow escalation path for a repeated,
 verified model-behaviour problem. It lets the host collect bounded evidence,
@@ -79,9 +80,10 @@ that content was redacted is recorded as provenance, not treated as a PII
 detector.
 
 Corpus construction is deterministic. A revision records candidate IDs,
-evidence and policy identities, redaction attestation, hashes and held-out
-exclusions. That allows a later evaluation to state exactly what material was
-used without asking the serving runtime to replay a past conversation.
+evidence and policy identities, redaction attestation, hashes, held-out
+exclusions, deterministic splits and bounded host-selected replay. Its
+inspection and JSONL export paths are byte-bounded, so a curator can review a
+revision without asking the serving runtime to replay a past conversation.
 
 ## Training is outside the daemon and request lane
 
@@ -113,10 +115,16 @@ stateDiagram-v2
     canary --> retired: decision not to serve
 ```
 
-The gates cover intended behaviour, retention of existing behaviour, and
-agent-level regression. Tool interventions are diagnostic evidence, not a
-promotion shortcut. There is deliberately no automatic promotion from a
-training result to an active adapter.
+The host-owned evaluation runner executes the same immutable fixture against
+both baseline and candidate profiles. It checks that their turn counts are
+comparable and records intervention counts for both. The gates cover intended
+behaviour, retention of existing behaviour, and agent-level regression; tool
+interventions remain diagnostic evidence, not a promotion shortcut. A real
+held-out/replay/agent suite still needs to be connected to that runner.
+
+There is deliberately no automatic promotion from a training result to an
+active adapter. An explicit candidate-promotion decision, canary staging and
+manual activation remain required.
 
 ## Privacy, authority and persistence
 
@@ -137,15 +145,18 @@ for the broader backend trade-offs.
 An active adapter is an overlay selected through a model profile; it is not a
 mutation of the base model's files. The profile and cache identity include the
 ordered overlays and their scales so a turn cannot accidentally reuse a model
-instance prepared for another adapter set. Profile resolution exists as a
-configuration contract today; applying the chosen profile and adapter in a live
-multi-model loader is still pending. See [Model profiles and catalog](Model-Profiles-and-Catalog).
+instance prepared for another adapter set. The CLI loader resolves only active
+verified manifests under the configured adapter root and applies them to each
+generation context. Server-context rejects a non-empty overlay list rather
+than silently dropping it. See [Model profiles and catalog](Model-Profiles-and-Catalog).
 
 ## What this does not promise yet
 
 - No online or in-turn training, self-authorization or automatic activation.
 - No real fine-tuning backend, PEFT/QLoRA implementation or CUDA worker.
-- No live multi-model/profile routing or adapter application in the serving loader.
+- No adapter overlays through the server-context backend.
+- No host policy yet mapping separate planning, research and final-answer
+  phases to distinct profiles.
 - No semantic replay selection of past conversations.
 - No implicit export of evidence to a remote trainer.
 

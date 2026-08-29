@@ -1,9 +1,10 @@
 # Model profiles and catalog
 
-> **Status:** catalog parsing, validation, profile resolution and a
-> host-neutral cache-admission contract are implemented. They establish the
-> identity and safety rules for future routing; the serving loader still uses
-> the configured primary generation model and optional embedding model.
+> **Status:** catalog resolution, bounded multi-model residency and daemon
+> binding are implemented for generation profiles. The CLI backend can apply
+> approved adapter overlays; server-context currently rejects them explicitly.
+> Phase-specific policy routing and production adapter training remain future
+> work.
 
 The catalog gives names to model bases and profiles. A profile turns one of
 those names into a complete, cache-safe model selection: a generation base,
@@ -17,8 +18,10 @@ flowchart LR
     C --> B[Named model bases]
     C --> P[Named profiles]
     P --> S[Resolved selection]
-    S --> K[Profile cache key]
-    K --> L[Future serving loader]
+    S --> R[Process-wide residency manager]
+    R --> K[Profile cache key and pin]
+    R --> L[CLI or server-context loader]
+    L --> T[Session-owned context and KV state]
 ```
 
 ## What a profile owns
@@ -38,17 +41,42 @@ This is important because adapter order, tokenizer, chat template, multimodal
 projector and context size all affect what a loaded model instance means. A
 profile is therefore an identity, not merely a convenient label.
 
-## Cache isolation and turn pinning
+## Residency, cache isolation and turn pinning
 
 The cache key contains the base model, tokenizer, chat template, projector,
-context window, and every overlay identity and scale. Cache admission tracks
-active turns and LRU eligibility, and tells the loader which inactive entries
-may be evicted. It never owns a raw model pointer itself.
+context window, load settings, and every overlay identity and scale. The
+process-wide residency manager owns the loaded backend handles, tracks active
+turns and LRU eligibility, and performs load/eviction outside its scheduler
+lock. A failed load releases its reservation and leaves the previous active
+profile unchanged.
 
-The intended runtime rule is to resolve and pin a session's profile for the
-duration of a turn. An eviction cannot remove an entry with active turns, and
-two profiles that differ in any model-shaping value cannot share a cache key.
-This avoids accidental cross-session reuse when profiles or adapters differ.
+The daemon resolves the host-selected profile, acquires and pins it for the
+whole turn, acquires inference capacity, then creates or reuses that session's
+compatible inference context. It releases inference capacity before unpinning
+the resident profile. An eviction cannot remove an active, loading or
+cleanup-pending profile; if every profile is pinned, the turn waits or gets an
+observable capacity error.
+
+Loaded model state may be shared for a compatible load identity. Inference
+contexts, conversation state and KV cache are never shared across sessions or
+profile identities. Changing a profile, adapter set, tokenizer, template or
+context size recreates the context rather than reusing KV state.
+
+`resident` and `lazy` are host policy labels: both load on first use under the
+current hard profile-count limit, while `resident` expresses the intention to
+keep the model warm between turns. The initial limit is
+`max_loaded_generation_models` with LRU eviction; byte and GPU-memory budgets
+remain later work.
+
+## Backends and adapter overlays
+
+| Backend | Resident resource | Current adapter rule |
+| --- | --- | --- |
+| `cli` | `llama_model`, templates and approved overlays | Active manifests are verified below the host adapter root, loaded as llama.cpp LoRA objects and applied to each generation context. |
+| `server-context` | One server-context host per load identity | Adapter overlays are rejected until the backend has an equivalent hook. |
+
+The host never falls back silently to an adapter-free profile or another
+backend. A model cannot name a profile, model path, adapter or residency limit.
 
 ## Relation to the current model topology
 
@@ -56,16 +84,20 @@ This avoids accidental cross-session reuse when profiles or adapters differ.
 | --- | --- |
 | One primary generation model plus optional embedding model | Available |
 | Named bases, profiles and defaults | Parsed and validated |
-| Resolve `model.profile` into a selection | Available as a host configuration contract |
-| Cache identity/admission for profile-shaped models | Contract available |
-| Load the resolved profile in the live serving loader | Not yet wired |
-| Route phases or sessions to different resident/lazy models | Future work |
-| Apply an active adaptation adapter as a serving overlay | Future work |
+| Resolve and bind a host-selected profile to a daemon turn | Available |
+| Multiple loaded profiles with pinning and LRU eviction | Available |
+| CLI model loader and session-context binding | Available |
+| Active adaptation adapter as a CLI serving overlay | Available |
+| Adapter overlays through server-context | Explicitly unsupported |
+| Host policy that maps planning/research/final phases differently | Future work |
 
-The result is intentionally conservative: configuration can describe the
-future topology now, but it must not make a reader believe that a profile name
-already starts another model or changes a live session. The current host
-remains the authority that chooses any future routing policy.
+The result remains intentionally conservative: a profile is chosen by host
+configuration and authenticated/session context, not by a client-supplied
+path or model output. Legacy `model.path` is still the explicit single-model
+fallback when no catalog profiles are configured; it is not consulted after a
+catalog profile has been selected. Catalog, profile, model-path and loader
+setting changes require a restart because resident handles and session
+contexts cannot be swapped beneath an active daemon.
 
 Model adaptation uses profiles as the activation boundary for verified
 adapters. See [Model adaptation](Model-Adaptation) for the lifecycle from
@@ -78,4 +110,6 @@ direction.
 - [`common/agent/runtime/model-catalog.h`](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/model-catalog.h)
 - [`common/agent/runtime/model-profile.h`](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/model-profile.h)
 - [`common/agent/runtime/model-profile-cache.h`](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/model-profile-cache.h)
+- [`tools/agent/runtime/agent-model-residency.h`](https://github.com/peterkallden/llama/blob/master/tools/agent/runtime/agent-model-residency.h)
+- [`docs/agent/agent-model-residency.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-model-residency.md)
 - [`docs/examples/agent-host-config-model-catalog.json`](https://github.com/peterkallden/llama/blob/master/docs/examples/agent-host-config-model-catalog.json)

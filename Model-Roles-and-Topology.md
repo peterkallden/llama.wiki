@@ -1,10 +1,10 @@
 # Model Roles and Topology
 
-`llama-agent` currently uses one primary generative model for a resident agent
-runtime, plus an optional embedding model for semantic retrieval. This is a
-deliberate simple topology: planning, reflection, research synthesis and final
-answer generation share one authoritative generation/inference session rather
-than being routed to separate specialist models.
+`llama-agent` keeps one host-selected generative profile for a complete turn,
+plus an optional embedding model for semantic retrieval. Several generation
+profiles may now be resident in one daemon process, but planning, reflection,
+research synthesis and final answer generation still share the selected
+profile rather than being routed to separate specialist models.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ internal phase of the caller's runtime.
 
 | Role | Current configuration and implementation | Used for | Not used for |
 | --- | --- | --- | --- |
-| **Primary generative model** | `model.path`; a primary resident inference session/context selected by host configuration. | Chat, planning, reflection, research synthesis, structured regeneration and final responses. | Per-phase model selection or distributed generation routing. |
+| **Primary generative profile** | Legacy `model.path`, or a host-selected catalog profile pinned by the residency manager. | Chat, planning, reflection, research synthesis, structured regeneration and final responses for that turn. | Per-phase model selection or distributed generation routing. |
 | **Embedding model** | Optional `model.embedding_model`; when absent, the primary model is reused for embeddings. | Semantic memory and resource retrieval/indexing. | Producing plans, tool calls or user-facing answers. |
 | **Multimodal encoder/projector** | Optional model-side media component used by the server-context path. | Converting supported image/audio input into a form the primary model can consume. | A separate planner, second agent or general model router. |
 | **External agent** | Explicit inbound/outbound MCP configuration and bounded agent-to-agent tools. | Delegated `delegate_task`, `summarize` or `review_plan` work under the remote agent's own host policy. | Sharing a caller's credentials, stores, session lane, KV cache or unrestricted authority. |
@@ -46,8 +46,8 @@ the memory candidate extractor. Research composes plans, resources and tools
 under that same turn contract, then asks the same primary inference path for
 its bounded synthesis.
 
-This gives the current runtime one model-facing context policy, one inference
-admission gate, one cancellation/deadline model, one event/trace flow and one
+This gives each turn one model-facing context policy, one inference admission
+gate, one cancellation/deadline model, one event/trace flow and one
 authoritative plan/tool vocabulary. It also avoids having to transfer partial
 reasoning, tool authority or conversational state between model hosts.
 
@@ -66,11 +66,12 @@ resolve named generation profiles. A profile specifies the base, context and
 ordered adapter overlays; the matching cache contract makes those values part
 of the loaded-instance identity and protects active turns from eviction.
 
-This establishes the rules that a future multi-model topology must obey. It
-does **not** yet cause the serving loader to load a selected profile, apply an
-adapter or route planning/research phases to different models. Current serving
-behaviour remains one configured primary generation model plus an optional
-embedding model. See [Model profiles and catalog](Model-Profiles-and-Catalog).
+The residency manager and concrete loaders now load selected profiles, pin them
+for turns and provide LRU eviction under a configured bound. The CLI backend
+can apply active verified adapter overlays; server-context rejects overlays
+until it has an equivalent hook. The system still does **not** route
+planning/research/final phases to different profiles. See [Model profiles and
+catalog](Model-Profiles-and-Catalog).
 
 ## What agent-to-agent MCP is — and is not
 

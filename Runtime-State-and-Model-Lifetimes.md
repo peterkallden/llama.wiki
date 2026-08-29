@@ -7,8 +7,9 @@ and safe cleanup boundaries.
 
 ```mermaid
 flowchart TB
-    H["Host configuration"] --> M["Loaded model state"]
-    M --> I["Active inference context"]
+    H["Host configuration"] --> R["Process-wide residency manager"]
+    R --> M["Pinned loaded profile/model state"]
+    M --> I["Session-owned inference context"]
     N["Namespace + session"] --> S["Resident session lane"]
     S --> T["Turn"]
     T --> O["Tool or inference operation"]
@@ -24,8 +25,8 @@ turn owns its bounded work; durable stores own memory, plans and resources.
 
 | Layer | Identity and owner | Reused for | Ends or changes when |
 | --- | --- | --- | --- |
-| **Loaded model** | Host-selected model load key: model path, media projector, GPU-layer and fitting choices. | Compatible inference contexts. | Model/backend identity changes or the host stops. |
-| **Inference context** | Backend/context key and active inference session. | Inference within the compatible resident runtime. | The context must be rebuilt or the resident runtime stops. |
+| **Loaded model/profile** | Process-wide residency manager; host-selected load key: base, backend, projector, load settings and active overlays. | Compatible sessions and turns while the profile is resident. | LRU eviction after unpinning, model/backend identity changes or host stop. |
+| **Inference context** | Session host, keyed by profile/cache identity. | Inference within one compatible session/profile. | Profile/context identity changes, session reset or resident runtime stop. |
 | **Session lane** | Namespace plus session ID, with an optional project association. | Ordered conversation state and sequential turn ownership. | Reset, close, eviction or process exit. |
 | **Turn and operation** | Request/turn/operation IDs, cancellation and deadline. | Nothing beyond the bounded unit; a continuation is tied back to the same identity. | Terminal result, cancellation, timeout or bounded checkpoint continuation. |
 
@@ -46,10 +47,16 @@ the layers distinct provides:
 - explicit cleanup and retry behavior for pending operations;
 - clear ownership when configuration reload or deployment restart occurs.
 
-The current `server-context` backend still has a coarser concrete boundary
-between loaded model and inference context than the ideal architecture. The
-contracts already represent the split, but further backend refinement remains
-future work rather than a promise of hot model/context replacement today.
+The residency manager pins a selected profile for the complete turn, then the
+existing inference gate admits execution. These are separate limits: residency
+decides which profiles can remain loaded; inference admission decides which
+queued turn can execute now. Model loading/file I/O happens outside the global
+scheduler lock, and all-pinned residency returns a visible capacity outcome.
+
+The `server-context` backend still has a coarser concrete boundary between
+loaded model and inference context than the ideal architecture, and it does
+not support adapter overlays. Further backend refinement remains future work,
+rather than a promise of hot model/context replacement.
 
 ## Relation to model roles and scope
 

@@ -37,7 +37,7 @@ flowchart TD
 | --- | --- | --- |
 | Inference | llama.cpp/runtime driver | Model generation is bounded and observable. |
 | Thinking | Common agent runtime | Reflection, deliberate planning and research share turn/session contracts. |
-| Model roles | Host/runtime inference assembly | One primary generative model serves runtime phases; an optional embedding model serves retrieval. External MCP agents are delegated runtimes, not internal model phases. |
+| Model roles | Host/runtime inference assembly | One host-selected generation profile serves all runtime phases for a turn; bounded multi-model residency may keep several profiles loaded. An optional embedding model serves retrieval. External MCP agents are delegated runtimes, not internal model phases. |
 | Tools | Host-resolved runtime view | Capabilities and policy are resolved before model projection. |
 | State | Scoped stores and host authority | Memory, plans and resources retain scope and provenance. |
 | Execution | Host adapters | OS commands, credentials, network and sandboxes never become implicit model authority. |
