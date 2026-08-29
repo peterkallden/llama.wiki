@@ -58,6 +58,7 @@ phases, tool semantics, events and bounded continuation.
 - [Development](Development) — build, test and extend the project.
 - [System overview](System-Overview) — understand the runtime and
   its boundaries.
+- [Deployment](Deployment) — install, configure and operate the daemon.
 - [Security](Security) — authority, credentials, network and
   sandbox considerations.
 - [Roadmap](Roadmap) — current maturity, limitations and next work.
