@@ -3,6 +3,8 @@
 [![Agent verification (Linux)](https://github.com/peterkallden/llama/actions/workflows/agent-ci.yml/badge.svg?branch=feature%2Fllama-agent)](https://github.com/peterkallden/llama/actions/workflows/agent-ci.yml)
 [![Agent verification (Android)](https://github.com/peterkallden/llama/actions/workflows/agent-ci-android.yml/badge.svg?branch=feature%2Fllama-agent)](https://github.com/peterkallden/llama/actions/workflows/agent-ci-android.yml)
 [![Agent verification (sanitizers)](https://github.com/peterkallden/llama/actions/workflows/agent-analysis.yml/badge.svg?branch=feature%2Fllama-agent)](https://github.com/peterkallden/llama/actions/workflows/agent-analysis.yml)
+[![Agent development package (Windows)](https://github.com/peterkallden/llama/actions/workflows/agent-package-windows.yml/badge.svg)](https://github.com/peterkallden/llama/actions/workflows/agent-package-windows.yml)
+[![Latest agent tag](https://img.shields.io/github/v/tag/peterkallden/llama?filter=llama-agent-v*&sort=semver)](https://github.com/peterkallden/llama/tags)
 
 `llama-agent` is a foundation for building AI assistants that can work with you
 over time. It can run models locally, remember conversations and tasks, make
