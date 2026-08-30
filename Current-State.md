@@ -13,7 +13,7 @@
 | Cozo | Functional optional memory/planning/data profile |
 | Model residency and profiles | Functional bounded multi-model residency, daemon profile binding, session-safe contexts and CLI adapter overlays; server-context overlays and phase routing remain open. |
 | Offline model adaptation | In progress: evidence, corpus/replay inspection, worker queue, reference QLoRA-SFT trainer, evaluation seam and manual promotion exist; automatic activation and production trainer operations do not. |
-| Android | Functional development example, not a versioned release surface |
+| Android | Functional embedded daemon development host: one local model, SQLite memory/plans, ordered events, cancellation, resource import and HTTPS MCP; no standalone daemon transports/admin API, multi-model residency, sandbox or versioned release surface |
 | Web | Functional example client/adapter over daemon HTTP/SSE |
 | Sandbox | Local plus Docker/Podman, Kubernetes and optional LXC paths |
 | Multimodal | In progress and capability-gated |

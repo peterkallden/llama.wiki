@@ -15,6 +15,7 @@ different stability, configuration and support expectations.
 | Versioned service on Linux | Release tarball, Debian package or release container | A reproducible agent build with recorded backend and build metadata |
 | Versioned service on Windows | Release ZIP or MSI | Native Windows binaries for CPU, CUDA or Vulkan |
 | Local development and integration testing | Source build or development package | Debugging, CTest, model-free smokes and package validation |
+| Embedded local Android application | Android example and its development CI artifact | One app-owned embedded daemon runtime, SQLite state and optional Vulkan; not a standalone daemon deployment or release APK |
 | Isolated tool execution | A configured Docker/Podman, Kubernetes or LXC backend | A tool-operation boundary, separate from where the daemon runs |
 
 The agent can run embedded in another host or as a foreground daemon. For a
@@ -22,6 +23,12 @@ long-running service, the daemon is normally supervised by systemd, a
 container runtime or another process supervisor. The daemon remains the
 authority for configuration, authentication, capabilities and tool execution;
 the web adapter and reverse proxy do not replace it.
+
+Android is the current embedded-host example. Its application-owned
+`AgentRuntimeService` is the embedded daemon profile and uses JNI rather than
+installing or supervising the standalone daemon. See
+[Android Integration](Android-Integration) for its build profile, capabilities
+and deliberate exclusions.
 
 ## Versioned releases
 

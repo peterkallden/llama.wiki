@@ -60,6 +60,7 @@
 - [OpenAPI Providers](OpenAPI-Providers)
 - [Multimodal](Multimodal)
 - [Platforms and Clients](Platforms-and-Clients)
+  - [Android Integration](Android-Integration)
 - [Sandbox and Execution](Sandbox-and-Execution)
 
 #### Architecture reference

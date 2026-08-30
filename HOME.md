@@ -69,7 +69,7 @@ phases, tool semantics, events and bounded continuation.
 | --- | --- | --- |
 | Linux | Supported development host | CI and package workflows exist. |
 | Windows | Supported development host | Debug and package workflows exist. |
-| Android | Development example | arm64 native build, SQLite profile and emulator smoke. |
+| Android | Development example | Embedded daemon Service with one local model, SQLite state, HTTPS MCP, arm64 CPU/optional Vulkan and emulator smoke; not a standalone daemon or release package. |
 | Web | Example client/adapter | Vue/TypeScript client over daemon HTTP/SSE; daemon remains authoritative. |
 
 ## Releases
