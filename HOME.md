@@ -21,6 +21,13 @@ You remain in control of what the assistant can access and where your data is
 stored. `llama-agent` is the engine behind an assistant, rather than a finished
 chat application.
 
+## Experimental research
+
+[ASTC-backed Vulkan weights](ASTC-Vulkan) is a separate research track for
+standard-ASTC neural-weight storage and Vulkan execution. It is not part of
+the supported llama-agent runtime surface or ordinary llama.cpp quantization
+formats.
+
 `llama-agent` is a resident, host-controlled agent runtime built on
 llama.cpp. It combines local inference with bounded planning, reflection and
 research, persistent memory and plans, resource processing, developer tools,
