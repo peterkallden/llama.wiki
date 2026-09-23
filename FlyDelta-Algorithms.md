@@ -1,0 +1,151 @@
+# FlyDelta algorithms
+
+This page describes the algorithms used by the bounded FlyDelta phases. It is
+an experimental search system, not gradient training: each algorithm proposes
+or evaluates a small intervention, while the host owns model execution,
+verification, budget and state transitions.
+
+Let `h_l` denote the hidden representation at layer `l`, `d` a candidate
+direction, and `alpha` its dose. A sparse sideband applies:
+
+$$h'_l = h_l + alpha_l d_l$$
+
+where the selected layer set and all coefficients are bounded by the current
+phase. A model result supplies a host verifier outcome and compact diagnostics:
+cosine, progress, leakage, shift norm and, when available, the
+teacher-forced decision-margin delta.
+
+## 1. Whirlpool: WHERE search
+
+Whirlpool is the normal bounded region search. It probes candidate layer
+regions and doses, ranks their safety and utility, then recentres later rounds
+on a promising local region. It answers WHERE; it does not create a
+multidimensional direction basis or promotion evidence.
+
+For a region `R` and arm `a`, the host returns a compact score based on
+verifier margin where available, otherwise safe geometry. The policy retains
+only a safe, promising continuation. A `HELPED` arm is preferred, but a safe
+diagnostic `UNKNOWN` arm can continue search without becoming learning credit.
+
+## 2. Bootstrap and BootstrapZoom: rank-one surface
+
+Bootstrap tests the first rank-one surface. BootstrapZoom then persists the
+best local profile, arm diagnostics and remaining budget, so the next worker
+slice resumes rather than replays completed work.
+
+The normalized layer profile `p` has unit L2 energy:
+
+$$\lVert p \rVert_2 = 1$$
+
+This makes different layer masks comparable. BootstrapZoom changes a local
+profile and scale under the same bounded rank-one direction; it does not open
+a new worker lane or claim a new evidence axis.
+
+## 3. AdaptiveAlpha: HOW-MUCH search
+
+AdaptiveAlpha continues a promising rank-one BootstrapZoom state. It first
+expands geometrically, then performs golden-section refinement within observed
+safe bounds, followed by an optional minimum-effective bracket after a
+verified improvement.
+
+~~~text
+seed alpha
+  -> geometric expansion
+  -> safe bracket
+  -> golden-section zoom
+  -> optional minimum-effective HELPED bracket
+~~~
+
+Each golden-section iteration counts actual new model evaluations; reused
+bracket points are not disguised as extra work. A rising response stopped by
+budget is `range_not_exhausted`, not plateau evidence. This algorithm changes
+only search utility and the next bounded action, never evidence rank.
+
+## 4. Natural-basis controls: Shallow, Deep and TFO-lite
+
+Compatible host-certified samples form a natural evidence matrix `D`. Effective
+rank, alignment stability and condition bounds decide the maximum depth:
+
+| Depth | Gate | Work |
+| --- | --- | --- |
+| Bootstrap | rank-one evidence | local region and dose work |
+| Shallow | at least two compatible samples and effective rank at least two | small rank-two controls |
+| Deep | at least six compatible samples, stable geometry and valid condition | broader basis and controls |
+
+Shallow and Deep first evaluate a small rank-two control set. For a
+two-direction basis, the standard controls include:
+
+$$[1,0],\quad [0,1],\quad [1,1]/\sqrt{2},\quad [1,-1]/\sqrt{2}$$
+
+The `1/sqrt(2)` normalization keeps combined controls comparable to singleton
+energy. Only after positive Deep utility may TFO-lite perform bounded
+coefficient proposals over the basis:
+
+$$h'_l = h_l + \sum_i c_i d_{i,l}$$
+
+TFO-lite is a bounded coordinate/control-plane search; it is not a GPU
+optimizer and not an activation decision.
+
+## 5. Rank-one plateau and orthogonal residual search
+
+When BootstrapZoom remains safe and locally useful but shows diminishing gain,
+Rank1PlateauGate can request one experimental second axis. The residual is fit
+from the actual intervention descriptors, not merely different alpha values.
+Alpha-only probes remain collinear and cannot manufacture a new dimension.
+
+Decision-margin response is preferred. When it is absent, the search may use
+the documented geometry fallback:
+
+$$g = \sqrt{progress^2 + leakage^2}$$
+
+Safe `UNKNOWN` and `NEUTRAL` arms may contribute a search response; `HARMED`
+arms are excluded. The fit yields one residual direction and positive/negative
+probes. A resulting rank-two surface is `search_derived`: it may improve
+search_rank, but never evidence_rank or promotion eligibility.
+
+## 6. Representation augmentation
+
+Augmentation is the fallback when no useful residual axis is found. The host
+qualifies a donor context, captures both target and target-plus-donor at the
+same compatible location, and forms:
+
+$$c = h(target + donor) - h(target)$$
+
+It then removes the component already represented by the permitted natural
+evidence surface `Q`:
+
+$$c_\perp = (I - P_Q)c$$
+
+The V0 controls test the existing surface, `c_perp`, and normalized positive
+and negative combinations. A failed orthogonal axis is deliberately not folded
+into this residual. Augmentation can add at most one experimental search axis;
+it cannot claim new natural evidence or learning credit.
+
+## 7. Concept synthesis
+
+Concept synthesis uses host-verified matched baseline, conditioned and control
+trajectories at a persisted local anchor layer. It control-residualises those
+trajectories and builds a raw, trimmed or diagonal-whitened rank-one candidate:
+
+$$d_{concept} = whiten(trim(residualised\ contrast))$$
+
+This notation describes the builder family, not a claim that every configured
+run uses every transformation. The persisted result is an
+`experimental_only` graft direction. It replaces WHAT, preserves the existing
+WHERE anchor and BootstrapZoom HOW-MUCH resume state, then re-enters ordinary
+Bootstrap for normal controls and verification.
+
+## Algorithm boundaries
+
+~~~text
+evidence depth  -> search capacity
+search utility  -> permitted expenditure
+host outcome    -> learning and promotion credit
+~~~
+
+No equation above bypasses this separation. The model backend may batch
+independent arms, but the CPU/host remains responsible for proposing arms,
+forming brackets, enforcing budgets, applying UtilityGate and advancing the
+lifecycle.
+
+Source: [FlyDelta design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-flydelta.md).

@@ -45,6 +45,10 @@
 - [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
 - [Model Adaptation](Model-Adaptation)
   - [Training Model Adapters](Training-Model-Adapters)
+  - [FlyDelta Sideband Learning](FlyDelta-Sideband-Learning)
+    - [Algorithms](FlyDelta-Algorithms)
+    - [Concepts and Synthesis](FlyDelta-Concepts-and-Synthesis)
+    - [Configuration](FlyDelta-Configuration)
 - [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 
 #### Integration surfaces

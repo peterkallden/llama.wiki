@@ -101,6 +101,18 @@ uses a bounded atomic queue and never receives raw corpus text on its command
 line. See [Training model adapters](Training-Model-Adapters) for prerequisites,
 commands and the complete review/activation sequence.
 
+## FlyDelta is a separate nearline experiment path
+
+FlyDelta shares host-owned evidence and review principles, but does not build a
+training corpus or update adapter weights. It searches bounded, reversible
+activation-steering directions and keeps only an experimental sideband artifact
+for repeatability and review. Its daemon chain is asynchronous and
+callback-gated; automatic promotion and activation remain disabled.
+
+Use FlyDelta for a narrow, host-verifiable behavioural contrast. Use the
+offline QLoRA/LoRA path when the problem is broad, repeated and warrants a
+curated corpus plus external training. See [FlyDelta sideband learning](FlyDelta-Sideband-Learning).
+
 ## Evaluation and promotion are gated
 
 An artifact first enters the registry only with a verified manifest. Paths are
