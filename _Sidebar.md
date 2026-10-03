@@ -48,6 +48,7 @@
   - [FlyDelta Sideband Learning](FlyDelta-Sideband-Learning)
     - [Algorithms](FlyDelta-Algorithms)
     - [Concepts and Synthesis](FlyDelta-Concepts-and-Synthesis)
+    - [Reuse and Canary](FlyDelta-Reuse-and-Canary)
     - [Configuration](FlyDelta-Configuration)
 - [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 

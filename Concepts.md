@@ -21,7 +21,8 @@ only the host-resolved tool view can authorize and execute it.
 ## Learning and adaptation vocabulary
 
 These concepts describe the host-controlled path from bounded turn evidence to
-an optional adapter. They are separate from ordinary memory and procedure
+either an optional offline adapter or a bounded experimental FlyDelta
+sideband. They are separate from ordinary memory and procedure
 reuse; none of them lets a model train or activate itself during a turn.
 
 | Concept | Meaning |

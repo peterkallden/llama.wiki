@@ -68,6 +68,12 @@ It performs one slice, persists its state, returns a typed next action and
 stops. The daemon scheduler may later enqueue the next reference-only job; it
 does not recursively run the next phase in the same evaluation.
 
+The daemon now uses a reuse-first observer. A host-approved relation first
+looks for a project-compatible candidate family; a hit reuses the previous
+WHAT direction as a bounded challenger, while WHERE and HOW-MUCH are searched
+locally again. A miss follows the ordinary capture/synthesis path. See
+[Reuse and canary](FlyDelta-Reuse-and-Canary).
+
 ## Evidence and material state
 
 The host classifies a relation by behaviour, source, scope, baseline,
@@ -103,6 +109,12 @@ host. They remain conditional on the required host callbacks, durable state
 resolvers and material references being available. A configured but incomplete
 host reports an unavailable or idle capability; it does not invent captures,
 directions or outcomes.
+
+The execution boundary is diagnostics-first. Arms initially use prompt
+evaluation, capture and teacher-forced scoring; only the small ranked frontier
+is re-run with fresh full generation and host verification. Geometry, margin
+and semantic progress are useful for ranking, but only the full-generation
+counterfactual pair can produce `HELPED`, `HARMED`, `NEUTRAL` or `UNKNOWN`.
 
 ~~~mermaid
 stateDiagram-v2
@@ -155,6 +167,7 @@ rank at least two opens Shallow; it clears a stale rank-one escape intent.
 | TFO-lite | Bounded coefficient proposals over the Deep basis, after positive Deep utility. | A tested mixture, not automatic activation. |
 | Orthogonal residual search | At a rank-one plateau, fit a residual from actual bounded intervention descriptors and probe positive/negative residual arms. Decision margin is preferred; geometry is a fallback. | At most one experimental second search axis. |
 | Representation augmentation | Qualify host-owned donor context, capture target and target-plus-donor, form the residualised latent delta, then run V0 controls. | A local experimental surface; it never raises natural evidence rank. |
+| Causal residual patch | An isolated request-scoped layer-input experiment used by a smoke. | Diagnostic causal evidence only; it is not FlyDelta activation or lifecycle. |
 
 Bootstrap, Shallow and Deep have different ceilings, not different authorities:
 
@@ -217,6 +230,13 @@ ordinary Bootstrap, so it still faces normal layer, dose, margin, verifier and
 lifecycle gates. The graft itself adds no evidence rank, learning credit or
 promotion status.
 
+The current synthesis frontier can preserve two comparable candidates: a raw
+`control_residualized` candidate and a raw `positive_prototype` candidate.
+Each gets its own ordinary search job. Host-labelled undesired material can
+also yield `negative_repulsion = control - negative`, but only as a paired
+contrast/basis component beside verified positive material; it never enters
+the rank-one frontier or becomes a standalone candidate.
+
 For a multi-layer selected region without a durable anchor, concept capture
 fails closed. Teaching material does not select a model layer on its own.
 
@@ -246,7 +266,7 @@ current champion. Activation creates an immutable request snapshot; later
 turns are unactivated unless the host selects a compatible active artifact
 again.
 
-### Host promotion gate: implemented, automatic wiring disabled
+### Host promotion gate and activation boundary
 
 The host-owned promotion contract and `common_flydelta_sideband_controller` are
 implemented. The controller validates the promotion summary, evaluation report,
@@ -259,13 +279,23 @@ Retire and revoke are separate operations.
 | Experimental arm -> review candidate | Evaluator and host verifier |
 | Candidate -> eligible summary | Promotion policy thresholds and host evaluation report |
 | Eligible -> canary | Implemented controller, only with explicit host approval |
+| First progress-only canary | Policy-driven admission after durable worker evidence, when configured |
 | Canary -> active | Implemented controller, only with separate explicit host approval |
-| Automatic scheduling or approval | Deliberately disabled |
+| Automatic active promotion or activation | Deliberately disabled |
 
-In other words, the safety gate is present; what is not present is a daemon
-policy that autonomously approves a candidate or activates it after a worker
-job. This keeps a completed search or a `HELPED` result from changing the live
-model.
+In other words, the safety gates are present. The daemon can optionally stage
+only a progress-only first canary under a narrow policy; it cannot make a
+completed search or a `HELPED` result change the live model.
+
+### Policy-driven first canary
+
+There is now one intentionally narrow automatic operation: with configured
+`policy` canary routing, the daemon may admit a new generalized revision to a
+durable, progress-only first canary after the worker has persisted its
+counterfactual report. It uses the review journal and does not change an
+active binding. Progress-only canaries cannot become active; later
+promotion-backed evaluation and explicit lifecycle approval remain mandatory.
+See [Reuse and canary](FlyDelta-Reuse-and-Canary).
 
 ## Runtime limits and status
 
@@ -281,6 +311,8 @@ idle/unavailable state, not a partial execution.
   search primitives used in each phase.
 - [Concepts and synthesis](FlyDelta-Concepts-and-Synthesis) explains the
   host-taught contrast path and graft hand-off.
+- [Reuse and canary](FlyDelta-Reuse-and-Canary) explains project-scoped reuse,
+  bounded policy admission and deployment safety.
 - [Configuration](FlyDelta-Configuration) gives a conservative host setup and
   the actual configuration fields.
 

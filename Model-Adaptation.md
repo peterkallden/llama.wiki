@@ -105,13 +105,17 @@ commands and the complete review/activation sequence.
 
 FlyDelta shares host-owned evidence and review principles, but does not build a
 training corpus or update adapter weights. It searches bounded, reversible
-activation-steering directions and keeps only an experimental sideband artifact
-for repeatability and review. Its daemon chain is asynchronous and
-callback-gated; automatic promotion and activation remain disabled.
+activation-steering directions and keeps immutable experimental sideband
+artifacts for repeatability and review. Its daemon chain is asynchronous and
+callback-gated. It can reuse a compatible project candidate as a bounded
+challenger and, in explicitly configured policy mode, admit a progress-only
+first canary; neither operation activates a sideband or replaces the adapter
+lifecycle.
 
 Use FlyDelta for a narrow, host-verifiable behavioural contrast. Use the
 offline QLoRA/LoRA path when the problem is broad, repeated and warrants a
-curated corpus plus external training. See [FlyDelta sideband learning](FlyDelta-Sideband-Learning).
+curated corpus plus external training. See [FlyDelta sideband learning](FlyDelta-Sideband-Learning)
+and [FlyDelta reuse and canary](FlyDelta-Reuse-and-Canary).
 
 ## Evaluation and promotion are gated
 
@@ -171,7 +175,9 @@ than silently dropping it. See [Model profiles and catalog](Model-Profiles-and-C
 - No online or in-turn training, self-authorization or automatic activation.
 - No guarantee that a configured external trainer has CUDA, compatible
   checkpoints, Python dependencies, GPU capacity or an evaluation environment.
-- No adapter overlays through the server-context backend.
+- No LoRA adapter overlays through the server-context backend. FlyDelta cvec
+  sidebands use their separate request-scoped activation path and do not make
+  LoRA overlays available there.
 - No host policy yet mapping separate planning, research and final-answer
   phases to distinct profiles.
 - No semantic replay selection of past conversations.
@@ -179,7 +185,7 @@ than silently dropping it. See [Model profiles and catalog](Model-Profiles-and-C
 
 ## Source anchors
 
-- [`docs/agent/agent-model-adaptation.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-model-adaptation.md)
-- [`common/agent/adaptation/learning-transaction.h`](https://github.com/peterkallden/llama/blob/master/common/agent/adaptation/learning-transaction.h)
-- [`common/agent/adaptation/lifecycle-store.h`](https://github.com/peterkallden/llama/blob/master/common/agent/adaptation/lifecycle-store.h)
-- [`tools/agent/host/agent-host-config.cpp`](https://github.com/peterkallden/llama/blob/master/tools/agent/host/agent-host-config.cpp)
+- [`docs/agent/agent-model-adaptation.md`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-model-adaptation.md)
+- [`common/agent/adaptation/learning-transaction.h`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/adaptation/learning-transaction.h)
+- [`common/agent/adaptation/lifecycle-store.h`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/adaptation/lifecycle-store.h)
+- [`tools/agent/host/agent-host-config.cpp`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/host/agent-host-config.cpp)

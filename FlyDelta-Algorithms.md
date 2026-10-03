@@ -15,6 +15,19 @@ phase. A model result supplies a host verifier outcome and compact diagnostics:
 cosine, progress, leakage, shift norm and, when available, the
 teacher-forced decision-margin delta.
 
+## Execution class: diagnostics before generation
+
+The algorithms do not generate a full completion for every proposal. A
+diagnostic arm evaluates the prompt, may capture state, and obtains
+teacher-forced margin/geometry with `n_predict=0`. It is then ranked by
+search fitness. Only the bounded top-K frontier plus a fresh baseline are
+given full generation and host Oracle verification.
+
+This applies to Whirlpool/region search, BootstrapZoom, AdaptiveAlpha,
+orthogonal controls, Shallow/Deep and TFO-lite. The split reduces execution
+cost without changing proposal order, phase budgets or lifecycle authority:
+diagnostics cannot create a counterfactual outcome by themselves.
+
 ## 1. Whirlpool: WHERE search
 
 Whirlpool is the normal bounded region search. It probes candidate layer
@@ -134,6 +147,30 @@ run uses every transformation. The persisted result is an
 `experimental_only` graft direction. It replaces WHAT, preserves the existing
 WHERE anchor and BootstrapZoom HOW-MUCH resume state, then re-enters ordinary
 Bootstrap for normal controls and verification.
+
+The current synthesis set can contain two comparable positive strategies:
+`control_residualized` and `positive_prototype`. An explicit host-verified
+undesired capture may additionally contribute a non-standalone repulsion
+component:
+
+$$d_{repel} = control - negative$$
+
+It is admissible only beside verified positive material and a protected
+control. It may participate in a later paired low-rank/coefficient basis, but
+never becomes an independent rank-one answer or earns learning credit.
+
+## 8. Causal residual patch diagnostics
+
+The internal causal patch seam is separate from a FlyDelta sideband. Given one
+prepared F32 layer-input vector `v` at absolute prompt position `p`, it can
+replace or add at that row:
+
+$$h_{l,p}' = v \qquad \text{or} \qquad h_{l,p}' = h_{l,p} + v$$
+
+It is request-scoped, serialized and fail-closed for a mismatched
+layer/position/width. Prompt/KV reuse is disabled. The seam is used to test a
+causal hypothesis with full-generation Oracle evaluation; it creates no
+artifact, learning credit, promotion or activation authority.
 
 ## Algorithm boundaries
 

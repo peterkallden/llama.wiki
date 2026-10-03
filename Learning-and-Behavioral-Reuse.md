@@ -70,6 +70,12 @@ The daemon never lets a model choose its own training data, start training or
 promote an artifact during a turn. See [Model adaptation](Model-Adaptation)
 for the evidence, privacy and promotion rules.
 
+For a narrow, host-verifiable behavioural contrast, FlyDelta is a separate
+nearline path: it searches a reversible sideband rather than training adapter
+weights. A project-compatible direction may be reused as a bounded challenger,
+and policy mode can stage a progress-only canary; neither action activates a
+model change. See [FlyDelta sideband learning](FlyDelta-Sideband-Learning).
+
 ## Remaining policy decisions
 
 The runtime provides the learning and validation seams, while the host or

@@ -29,9 +29,20 @@ Start with the repository example and replace the model identities and paths:
         "capture_candidates": true,
         "lifecycle_backend": "cozo",
         "lifecycle_path": "var/agent/flydelta/lifecycle.cozo",
+        "artifact_root": "var/agent/flydelta/artifacts",
         "model_profile_fingerprint": "profile:agent-default",
         "capture_layout_revision": "layer-input:generation-boundary:v1",
-        "max_capture_candidates": 128
+        "max_capture_candidates": 128,
+        "canary": {
+          "mode": "manual",
+          "min_observations": 8,
+          "min_unique_allocations": 2,
+          "traffic_steps_basis_points": [100, 500, 1000],
+          "scope_step_fingerprints": [],
+          "allow_scope_expansion": false,
+          "allow_promotion": false,
+          "auto_close_on_harmed": true
+        }
       }
     }
   }
@@ -116,7 +127,30 @@ activation.
 | `batch_mode` / `batch_parallelism` | Batching for compatible model arms; each arm retains fresh-context isolation. |
 | `capture_candidates` | Permits eligible evidence to create bounded capture candidates. |
 | `lifecycle_backend` / `lifecycle_path` | Separate experiment/state/review journal. Cozo is the richest configured local option; SQLite and JSONL are explicit alternatives where supported. |
+| `artifact_root` | Canonical root for immutable FlyDelta artifacts. |
 | `max_capture_candidates` | Bound on capture-candidate retention. |
+
+## Canary policy
+
+The `canary` object governs bounded deployment evaluation, not ordinary
+inference. Its mode is `disabled`, `manual` or `policy`. Normal turns remain
+active-only; a canary needs explicit request-scoped evaluation authority and a
+durable review envelope.
+
+| Field | Purpose |
+| --- | --- |
+| `min_observations` / `min_unique_allocations` | Minimum completed and independently allocated evaluation evidence. |
+| `traffic_steps_basis_points` | Host-approved traffic ladder; policy may advance only to the next step. |
+| `scope_step_fingerprints` | Host-approved scope-expansion ladder; an empty list prevents scope expansion. |
+| `allow_scope_expansion` | Permits only the configured next scope step. |
+| `allow_promotion` | Allows a policy decision to request the separate promotion-backed path; it never activates directly. |
+| `auto_close_on_harmed` | Closes the affected canary on a verified regression. |
+| `allow_auto_admission`, `initial_traffic_basis_points`, `initial_max_evaluated_observations`, `initial_expiry_ms` | Optional policy-mode controls for the first progress-only canary. |
+
+The full example defaults to `manual` with promotion and scope expansion
+disabled. A policy-mode first canary is still progress-only and cannot become
+active without the independent promotion-backed lifecycle gate. See
+[Reuse and canary](FlyDelta-Reuse-and-Canary).
 
 JSON enables the lane, but the production model host must also register the
 chosen phase callbacks and durable resolvers. Concept capture needs
@@ -124,10 +158,12 @@ host-owned matched trajectory material; synthesis needs an experimental
 direction persister. Capabilities are derived from actual registration, not
 from an optimistic boolean setting.
 
-Promotion is intentionally not a JSON switch. The implemented host controller
-requires an explicit approval to stage an eligible, compatible manifest as
-`canary`, and a second explicit approval to activate it. No daemon queue result
-or JSONL caller gains that authority merely by enabling FlyDelta.
+Promotion is not an ordinary inference switch. Manual staging requires
+explicit host approval. In policy mode, the daemon can only admit a bounded
+progress-only first canary after durable worker evidence and configured policy
+checks; it cannot activate that canary. A promotion-backed activation remains
+a separate lifecycle operation. No JSONL caller gains this authority merely by
+enabling FlyDelta.
 
 For a first deployment, keep one FlyDelta worker, small batches and a single
 host-verifiable behaviour. Inspect experimental records before candidate
