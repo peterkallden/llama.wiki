@@ -46,6 +46,7 @@
 - [Model Adaptation](Model-Adaptation)
   - [Training Model Adapters](Training-Model-Adapters)
   - [FlyDelta Sideband Learning](FlyDelta-Sideband-Learning)
+    - [Architectural Model](FlyDelta-Architectural-Model)
     - [Algorithms](FlyDelta-Algorithms)
     - [Concepts and Synthesis](FlyDelta-Concepts-and-Synthesis)
     - [Reuse and Canary](FlyDelta-Reuse-and-Canary)

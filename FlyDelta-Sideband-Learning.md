@@ -307,6 +307,8 @@ idle/unavailable state, not a partial execution.
 
 ## Detailed guides
 
+- [Architectural model](FlyDelta-Architectural-Model) explains FlyDelta as
+  host-verified low-dimensional, stagewise representation control.
 - [Algorithms](FlyDelta-Algorithms) explains the mathematical and bounded
   search primitives used in each phase.
 - [Concepts and synthesis](FlyDelta-Concepts-and-Synthesis) explains the
