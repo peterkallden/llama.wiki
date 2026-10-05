@@ -28,6 +28,13 @@ standard-ASTC neural-weight storage and Vulkan execution. It is not part of
 the supported llama-agent runtime surface or ordinary llama.cpp quantization
 formats.
 
+[FlyDelta sideband learning](FlyDelta-Sideband-Learning) is the corresponding
+agent research track: a host-supervised way to search and evaluate small,
+reversible representation-level interventions in a frozen model. It combines
+established contrastive, low-rank and bounded-search ideas with a distinct
+host-verified lifecycle for evidence, reuse, canary evaluation and activation;
+it remains experimental and is never an implicit model change.
+
 `llama-agent` is a resident, host-controlled agent runtime built on
 llama.cpp. It combines local inference with bounded planning, reflection and
 research, persistent memory and plans, resource processing, developer tools,
