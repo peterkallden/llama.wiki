@@ -21,6 +21,11 @@ You remain in control of what the assistant can access and where your data is
 stored. `llama-agent` is the engine behind an assistant, rather than a finished
 chat application.
 
+`llama-agent` is a resident, host-controlled agent runtime built on
+llama.cpp. It combines local inference with bounded planning, reflection and
+research, persistent memory and plans, resource processing, developer tools,
+sandbox workspaces, daemon transports and MCP integration.
+
 ## Experimental research
 
 [ASTC-backed Vulkan weights](ASTC-Vulkan) is a separate research track for
@@ -34,11 +39,6 @@ reversible representation-level interventions in a frozen model. It combines
 established contrastive, low-rank and bounded-search ideas with a distinct
 host-verified lifecycle for evidence, reuse, canary evaluation and activation;
 it remains experimental and is never an implicit model change.
-
-`llama-agent` is a resident, host-controlled agent runtime built on
-llama.cpp. It combines local inference with bounded planning, reflection and
-research, persistent memory and plans, resource processing, developer tools,
-sandbox workspaces, daemon transports and MCP integration.
 
 ## Current status
 
