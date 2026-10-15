@@ -45,7 +45,27 @@ resume can require the expected revision, declining a stale blueprint before
 the model is asked to choose it. This binds the reusable structure to the
 package it came from; a separate tool-catalog revision remains future work.
 
-## What should clients expect?
+## Temporal facts and historical retrieval
+
+Reusable memory now distinguishes registration time (`created_at`) from optional
+observation time and validity. Versioned metadata stores `observed_at`,
+`valid_from` and `valid_to`; validity is the half-open interval
+`[valid_from, valid_to)`. Missing endpoints remain unknown. In-memory, SQLite
+and Cozo implementations preserve the fields through the normal metadata path.
+
+A `supersedes` relation points from a new record to the replaced record and
+must remain in the identical scope; cycles are rejected. `memory.search`
+accepts `as_of` (Unix seconds) and `history`. Current search excludes future,
+expired and already-superseded facts; history includes expired/superseded
+records while still excluding not-yet-valid facts. Temporal filtering runs
+before ranking, whose recency uses observation time when available.
+
+Conversation turns/checkpoints live in scoped resources, separately from these
+memories. A session summary does not automatically become reusable memory or
+override exact user instructions. See [Context budgets and compaction](Context-Budgets-and-Compaction)
+and [memory design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-memory.md).
+
+## Learning outcomes visible to clients
 
 Learning is asynchronous from the user's point of view: a completed answer
 does not necessarily mean that new durable knowledge was created. Clients

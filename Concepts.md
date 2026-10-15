@@ -8,6 +8,9 @@ This page defines the vocabulary used throughout the llama-agent wiki.
 | Runtime | The portable agent engine that owns turns, thinking phases, planning, tool semantics and events. |
 | Turn | One bounded unit of agent work, including inference, optional actions and a terminal result or continuation checkpoint. |
 | Session | A host-managed conversation and execution context. Turns are serialized within a session lane. |
+| Cognitive mode | Turn-local activity (`frame`, `execute`, `reflect`, `explore`), separate from thinking policy and route authority. |
+| Conversation checkpoint | Validated summary revision bound to immutable source turns in the scoped resource store. |
+| Model-facing DSL | Flat schema-aware output codec that reconstructs canonical tool calls and plans before host validation. |
 | Tool view | The resolved, immutable set of tools and capabilities exposed to a runtime instance. |
 | Resource | A host-authorized input, derived artifact or reference with bounded reads and provenance. |
 | Plan | Structured, scope-aware work state used by deliberate and research flows. |
@@ -37,6 +40,8 @@ reuse; none of them lets a model train or activate itself during a turn.
 | Candidate promotion | Explicit approval to move a candidate toward a corpus revision. |
 | Corpus revision | A deterministic, hash-bound set of approved candidates with provenance, splits, held-out exclusions and redaction evidence. |
 | Corpus view | A deterministic filtered view of the shared corpus, for example by learning domain, tool family or provider kind. |
+| SFT / DPO projection | Approved prompt/target demonstrations or same-context chosen/rejected preferences from the shared corpus. |
+| SemiOracle | Host verifier for bounded declared rule domains, with proof-linked state transitions and separate teaching/curation gates. |
 | Training job/result | The immutable external-worker contract and its returned artifact metadata. A successful result is still unevaluated. |
 | Adapter manifest and registry | Verified artifact identity, compatibility and lifecycle state: candidate, canary, active, retired or rejected. |
 | Evaluation fixture/report | The immutable baseline/candidate comparison input and its result. Promotion requires intended-behaviour, retention and agent-regression gates. |

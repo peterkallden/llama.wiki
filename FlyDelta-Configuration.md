@@ -130,7 +130,36 @@ activation.
 | `artifact_root` | Canonical root for immutable FlyDelta artifacts. |
 | `max_capture_candidates` | Bound on capture-candidate retention. |
 
-## Canary policy
+## Deep/TFO factorized batches
+
+`runtime.adaptation.flydelta.disable_factorized_cvec_batch` defaults to
+`false`. Eligible Deep coefficient waves (including TFO-lite in Deep controls)
+use a shared basis plus per-sequence coefficients when batch mode is enabled,
+`batch_parallelism >= 2` and the server-context profile supports it. Other
+phases and unsupported shapes retain sparse/dense binding. Set the opt-out to
+`true` to compare against that path.
+
+```json
+{
+  "runtime": {
+    "adaptation": {
+      "flydelta": {
+        "batch_mode": "auto",
+        "batch_parallelism": 2,
+        "disable_factorized_cvec_batch": false
+      }
+    }
+  }
+}
+```
+
+Merge this fragment into the full host configuration. The model profile needs
+matching resident parallel capacity. The legacy positive
+`factorized_cvec_batch` key is accepted for migration; do not set both keys.
+Inspect execution telemetry for the actual binding and fallback reason before
+interpreting a timing result.
+
+## Canary settings
 
 The `canary` object governs bounded deployment evaluation, not ordinary
 inference. Its mode is `disabled`, `manual` or `policy`. Normal turns remain

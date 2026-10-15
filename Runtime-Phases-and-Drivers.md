@@ -18,6 +18,14 @@ flowchart LR
 Phases share one turn, session lane, cancellation identity and event model.
 They must not create parallel runtimes, queues or persistence models.
 
+The driver now tracks `frame`, `execute`, `reflect` and `explore` as cognitive
+activities inside the resolved thinking policy. Host-authorized workflow
+transitions and chunk continuations keep completed observations in the same
+plan. Session-host conversation composition/compaction runs around generation
+and uses scoped turn/checkpoint resources, separately from plan continuation.
+See [Thinking modes](Thinking-Modes), [Workflow orchestration](Workflow-Orchestration)
+and [Context budgets and compaction](Context-Budgets-and-Compaction).
+
 ## Source home
 
 - [Thinking phases](https://github.com/peterkallden/llama/tree/master/common/agent/thinking)

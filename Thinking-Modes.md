@@ -22,7 +22,34 @@ The host-owned escalation policy may move a turn upward from reflective to
 deliberate or research when bounded signals justify it. Escalation is monotonic,
 does not create a second turn and cannot widen the resolved tool profile.
 
-## Which mode should a caller expect?
+## Cognitive activity inside a turn
+
+The runtime now distinguishes three axes: `chat|agent` is the runtime mode;
+`reflective|deliberate|research` is the assurance/thinking policy; and
+`frame|execute|reflect|explore` describes the current cognitive activity.
+The last axis supplies short instructions to model calls and emits transition
+traces. It is turn-local, separate from workflow execution authority, and is
+not persisted as a plan or workflow property.
+
+```mermaid
+stateDiagram-v2
+    frame --> execute
+    frame --> explore
+    execute --> reflect
+    reflect --> execute
+    reflect --> frame
+    reflect --> explore
+    explore --> frame
+```
+
+Reflection uses existing repair, replan and research-escalation signals.
+After bounded evidence acquisition, research returns to framing. A cognitive
+transition retains the turn identity and cannot widen the route's tools.
+See [Workflow orchestration](Workflow-Orchestration) for the separate
+capability envelope and continuation rules, and [Model-facing DSL](Model-Facing-DSL)
+for planning and reflection output contracts.
+
+## Choosing a thinking policy
 
 Use **chat** for ordinary bounded generation. Use **reflective** when a short
 self-review improves reliability without creating a full work plan. Use
@@ -35,6 +62,9 @@ cancellation identity and terminal-result contract. A research turn therefore
 does not gain network or MCP access unless the host already allowed it.
 
 ## Source home
+
+- [Cognitive transition validation](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/thinking/cognitive-mode.cpp)
+- [Current runtime design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-runtime.md)
 
 - [Deliberation policy](https://github.com/peterkallden/llama/tree/master/common/agent/thinking)
 - [Reflection and research phases](https://github.com/peterkallden/llama/tree/master/common/agent/thinking/phases)

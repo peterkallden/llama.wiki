@@ -1,0 +1,64 @@
+# Model-facing DSL
+
+The host can project the same canonical tool and plan contracts into `json`
+or `dsl`. The compact DSL reduces nested serialization work for the model;
+the parser reconstructs the ordinary typed arguments and plan before schema,
+binding, route and permission checks run.
+
+```mermaid
+flowchart LR
+    A[Resolved tools and JSON schemas] --> B[Flat model-facing fields]
+    B --> C[Model DSL proposal]
+    C --> D[Schema-aware normalization]
+    D --> E[Canonical plan and arguments]
+    E --> F[Host validation and execution]
+```
+
+## Tool call and plan examples
+
+```text
+open! data.aggregate
+dataset: $inspect.dataset
+group_by: region
+measure: sum amount total_amount
+measure: count "*" order_count
+```
+
+`x-agent-flat` schema annotations define repeatable directives and positional
+slots. `measure: function=sum column=amount as=total_amount` is the equivalent
+named form. Ordinary nested schemas use dotted/indexed paths such as
+`operations[0].column: amount`. Scalar arrays accept repeated lines,
+comma-separated values or bracketed lists. Quote string values containing
+commas or whitespace, and omit unset fields. Undeclared fields are rejected.
+
+```text
+plan goal="Aggregate selected rows"
+step as=inspect | open! dataset.inspect
+resource: r1
+step as=summary | open! data.aggregate
+dataset: $inspect.dataset
+measure: sum amount total_amount
+```
+
+Steps are sequential; `$alias.field` refers to an earlier result. The host
+resolves real typed bindings rather than trusting a model-created identifier.
+For workflow actions, grammar is compiled from eligible tools and fields;
+host-bound dataset arguments are excluded from model selection. Optional
+`null` becomes omission; an empty string is still a value.
+
+## Selection and reflection
+
+Set `tool_output_format: "dsl"` on a model profile or use
+`--tool-output-format dsl` for the foreground CLI, whose default is DSL.
+`json` selects native structured output. Legacy `native`, `jsonl` and
+`compact_dsl` values remain accepted when loading older settings.
+
+Reflection follows the same effective dialect. Ordinary answer review uses a
+bounded, lean review contract; host-required fields, tool authority and repair
+semantics remain shared with JSON. This is a model-output codec, separate
+from the daemon's JSONL request/event transport.
+
+## Source anchors
+
+- [Output dialect and repair contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-repair-contract.md)
+- [Compact contracts and model projections](Compact-Contracts-and-Model-Projections)

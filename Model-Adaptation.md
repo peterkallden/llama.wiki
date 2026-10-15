@@ -117,7 +117,41 @@ offline QLoRA/LoRA path when the problem is broad, repeated and warrants a
 curated corpus plus external training. See [FlyDelta sideband learning](FlyDelta-Sideband-Learning)
 and [FlyDelta reuse and canary](FlyDelta-Reuse-and-Canary).
 
-## Evaluation and promotion are gated
+## Shared SFT and DPO projections
+
+The approved candidate/corpus path now supports both SFT (`input`, `target`)
+and DPO (`prompt`, `chosen`, `rejected`). DPO requires a genuine same-context
+contrast with rejected-response and verifier provenance; recovery alone does
+not provide a preference pair. Objective and trainer kind are bound to job
+identity and checked against the corpus manifest.
+
+`common_flydelta_admit_training_cases()` bridges resolved FlyDelta relations,
+evidence, approved learning cases and transactions into this existing path.
+It checks host approval, provenance links, independent task fingerprints and
+consistent model/tokenizer/template/behavior/Oracle identities. The default
+minimum is three independent relations. Corpus splits group related cases by
+`split_group_key`, otherwise teaching key and then behavior key. With fewer
+than three independent groups, all rows are explicitly train-only and confer
+no held-out validation claim.
+
+SemiOracle adds a separate host-verified demonstration source. SFT requires
+curator approval, redaction and persisted proof. Host-verified DPO pairs need
+an explicit offline corpus-policy opt-in. These cases do not fabricate model
+occurrences or verified recoveries and do not satisfy the usual nearline
+auto-training gate. See [SemiOracle](SemiOracle).
+
+## Dispatch mode is a host API choice
+
+The adaptation orchestrator defaults to `dispatch_mode=offline`. `nearline`
+enables a threshold over a supplied batch of qualified, approved candidates;
+the full batch/group must qualify. This setting is currently host C++ config,
+not a JSON/CLI switch. Both modes enqueue and consume the same worker
+synchronously in the current orchestrator. Here offline means the direct
+path without the nearline threshold, not a deferred background scheduler.
+Automatic daemon-side relation resolution and scheduled adapter dispatch remain
+separate work. FlyDelta's dedicated bounded worker lane is a different system.
+
+## Adapter evaluation and promotion
 
 An artifact first enters the registry only with a verified manifest. Paths are
 bounded and symlink-safe, and the artifact is checked against a SHA-256
@@ -157,7 +191,7 @@ results and adapters.
 The persistence factory supports in-memory, Cozo, SQLite and JSONL backends.
 `auto` prefers the richer available structured backend (Cozo, then SQLite);
 an explicitly requested backend that is not compiled in fails rather than
-quietly changing semantics. See [Persistence and storage](Persistence-and-Storage)
+quietly changing semantics. See [Persistence](Persistence)
 for the broader backend trade-offs.
 
 ## Connection to model profiles

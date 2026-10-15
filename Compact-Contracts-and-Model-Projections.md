@@ -17,6 +17,11 @@ replace the canonical plan, observation, resource, binding or store data.
 
 The model-facing view is an information boundary, not a permission boundary.
 
+Planning, tool actions and reflection now also have a shared flat DSL output
+codec. The host reconstructs canonical arguments using the actual tool schema,
+including declared repeatable directives, before ordinary validation. See
+[Model-facing DSL](Model-Facing-DSL) for examples and dialect selection.
+
 ## Source home
 
 - [Tool catalog and model projection](https://github.com/peterkallden/llama/tree/master/common/agent/tooling/catalog)

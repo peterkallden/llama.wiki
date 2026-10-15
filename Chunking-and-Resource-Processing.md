@@ -33,7 +33,22 @@ Processor choice is host-owned. A model can ask for a useful representation,
 but cannot select an arbitrary executable or bypass size, media-type, sandbox
 or provenance policy.
 
-## Source home
+## Workflow extraction and coverage
+
+Workflows opt in with `resource_read_policy: chunked` (the default is
+`single_range`). After the host reads an active slice, a tool-free model call
+returns a bounded quote or `no_findings`. Only a host-validated result advances
+the cursor; an invalid quote leaves explicit incomplete coverage and later
+slices may still run. The plan resumes at the first missing chunk.
+
+Findings flow into the existing research evidence workspace for assessment
+before further acquisition. Final synthesis receives ordered findings and
+provenance instead of the full source text. One chunked parent per plan is
+currently supported. PDF/OCR text can use this path, while dataset JSON and
+tables use structured tools. See [Research and evidence](Research-and-Evidence)
+and [Workflow orchestration](Workflow-Orchestration).
+
+## Implementation references
 
 - [Portable chunking contract](https://github.com/peterkallden/llama/blob/master/common/resource/resource-chunker.h)
 - [Chunker, cache and processing service](https://github.com/peterkallden/llama/tree/master/tools/agent/resource)

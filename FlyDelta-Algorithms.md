@@ -28,6 +28,10 @@ orthogonal controls, Shallow/Deep and TFO-lite. The split reduces execution
 cost without changing proposal order, phase budgets or lifecycle authority:
 diagnostics cannot create a counterfactual outcome by themselves.
 
+AdaptiveAlpha retains sequential adaptive ordering: each safe diagnostic probe
+may proceed to its full counterfactual evaluation. It does not precompute an
+independent top-K population like the staged coefficient waves.
+
 ## 1. Whirlpool: WHERE search
 
 Whirlpool is the normal bounded region search. It probes candidate layer
@@ -172,7 +176,31 @@ layer/position/width. Prompt/KV reuse is disabled. The seam is used to test a
 causal hypothesis with full-generation Oracle evaluation; it creates no
 artifact, learning credit, promotion or activation authority.
 
-## Algorithm boundaries
+## Shared low-rank wave execution
+
+For a basis `B` with embedding width `d` and rank `r`, and a wave of `m`
+coefficient rows `C`, the backend can compose:
+
+$$V = BC^T,\qquad B\in\mathbb{R}^{d\times r},\quad C\in\mathbb{R}^{m\times r}$$
+
+The wave shares the basis rather than uploading a separate dense vector for
+every arm. Compatible basis and composed-wave buffers stay resident for reuse;
+the key includes basis identity, rank, width, layer layout, device identity and
+exact coefficient rows. Lookup happens before normalization/allocation, and
+batch lifetime must extend through graph completion.
+
+This path is enabled by default for eligible Deep/TFO waves with at least two
+parallel sequences. Single-row tails and incompatible/unsupported requests
+use the established sparse path; graph execution failure aborts the batch.
+Telemetry distinguishes requested, bound and actually applied overlays.
+Backend batching by itself does not establish GPU residency or speedup.
+
+Experimental rank sweeps measure independent capture-pair geometry separately
+from learning-eligible evidence rank. Replayed or derived samples cannot turn
+a rank-N smoke into production evidence. Recorded matching sparse/factorized
+outputs establish execution agreement on those fixtures, not adaptation quality.
+
+## Authority boundaries
 
 ~~~text
 evidence depth  -> search capacity

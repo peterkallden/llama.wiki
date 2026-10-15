@@ -41,9 +41,32 @@ applies a verified active overlay to the compatible generation context. The
 adapter-free profile remains the baseline. Server-context currently rejects
 profiles with overlays.
 
-Preference optimisation such as DPO is intentionally not the first path. It
-needs carefully matched chosen/rejected pairs for the same context; a repaired
-tool call or user correction normally does not provide that evidence.
+The worker now also supports an explicit DPO projection and the optional
+`qlora-dpo` helper. It needs carefully matched chosen/rejected pairs for the
+same context; a repaired tool call or user correction alone does not provide
+that evidence.
+
+## DPO quick guide and FlyDelta inputs
+
+1. Resolve approved cases with real chosen/rejected responses, contrast and
+   verifier provenance. FlyDelta relations may enter through the shared
+   training-admission bridge; a direction artifact alone is not training data.
+2. Build an immutable DPO corpus with `prompt`, `chosen`, `rejected`, and
+   group related examples into one split. Review provenance and redaction.
+3. Submit a DPO-objective job with `trainer_kind: qlora-dpo` and configure the
+   worker command to invoke `scripts/agent-adaptation-dpo-trainer.py`.
+4. Supply the same compatible local Hugging Face checkpoint and CUDA/PEFT/
+   bitsandbytes environment as the SFT helper. The helper scores chosen and
+   rejected completions against the shared prompt, using the adapter-disabled
+   base as reference policy.
+5. Verify the resulting artifact and run the ordinary baseline/candidate
+   evaluation before staging or activation.
+
+The helper returns `evaluation_status: not_run`; documentation records it as
+an integration entry point without production-checkpoint validation. The
+package supplies the helper, not its heavyweight training environment.
+
+Source: [SFT/DPO worker and corpus contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-model-adaptation.md).
 
 ## Run the agent with profiles and adaptation policy
 

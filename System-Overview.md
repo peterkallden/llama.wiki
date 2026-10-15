@@ -68,6 +68,9 @@ flowchart TD
 - [Sessions and Turns](Sessions-and-Turns) — lifetime, cancellation and continuation.
 - [Thinking Modes](Thinking-Modes) — reflective, deliberate and research flows.
 - [Planning](Planning) — workflows, blueprints, procedures, plans and observations.
+- [Workflow Orchestration](Workflow-Orchestration) — capability envelopes, bounded graphs and continuations.
+- [Model-facing DSL](Model-Facing-DSL) — flat tool/plan proposals and schema-aware normalization.
+- [SemiOracle](SemiOracle) — bounded rule verification, state transitions and learning evidence.
 - [Context Budgets and Compaction](Context-Budgets-and-Compaction)
 - [Continuation and Checkpoints](Continuation-and-Checkpoints)
 - [Structured Generation and Repair](Structured-Generation-and-Repair)

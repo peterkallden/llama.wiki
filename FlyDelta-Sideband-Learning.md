@@ -297,7 +297,38 @@ active binding. Progress-only canaries cannot become active; later
 promotion-backed evaluation and explicit lifecycle approval remain mandatory.
 See [Reuse and canary](FlyDelta-Reuse-and-Canary).
 
-## Runtime limits and status
+## Learning credit and execution validity
+
+Full generation must finish within its token budget before the host verifier
+can supply a semantic result. An exhausted arm records
+`generation_token_budget_exhausted` and `host_evaluated=false`; an intentional
+zero-token diagnostic remains capture/scoring work.
+
+Only an executed, known baseline failure paired with an executed, known
+candidate pass produces learning-eligible `HELPED`. Both failures remain
+`UNKNOWN`. Evidence-depth admission then checks behavior, model/context,
+capture layout and layer identity. Positive margins, semantic progress and
+selected arms do not establish this credit. Synthetic replay and forced rank
+sweeps retain experimental provenance and cannot open the production
+Shallow/Deep evidence gate.
+
+## Deep/TFO execution and Oracle contracts
+
+Eligible Deep coefficient waves, including TFO-lite in `deep_controls`, now
+use a shared FP32 basis and per-sequence coefficients. The resident backend
+composes a wave once and reuses compatible device material across diagnostic
+capture, scoring and full generation. Other phases keep the sparse/dense path.
+This changes overlay execution cost and lifetime, not evidence depth or search
+policy. See [Algorithms](FlyDelta-Algorithms) and [Configuration](FlyDelta-Configuration).
+
+Oracle dispatch now distinguishes dataset semantics, native tool contracts,
+OpenAPI schema/operation contracts and workflow/blueprint contracts. JSON and
+DSL calls normalize into the same host contract. A schema-valid call is not
+automatically proof that it accomplished the task. The selected-candidate
+descriptor and traces retain strategy, estimator, source material, selection
+evidence and verifier provenance through worker persistence.
+
+## Current status
 
 The implementation is a complete production-bound, bounded phase chain in the
 daemon. It does not make FlyDelta an automatic learning system: automatic
@@ -317,6 +348,10 @@ idle/unavailable state, not a partial execution.
   bounded policy admission and deployment safety.
 - [Configuration](FlyDelta-Configuration) gives a conservative host setup and
   the actual configuration fields.
+- [SemiOracle](SemiOracle) describes bounded rule-based verification and its
+  evidence/teaching ingress.
+- [Model adaptation](Model-Adaptation) describes projection of approved
+  FlyDelta relations into offline SFT/DPO corpora.
 
 ## Source anchors
 

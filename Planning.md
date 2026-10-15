@@ -1,5 +1,11 @@
 # Planning
 
+Workflows now support bounded host-owned graphs, capability-based route
+compilation, A* proposals and declared dataset continuations. Their steps
+execute through the same plan and typed observations described here. See
+[Workflow orchestration](Workflow-Orchestration) for graph ownership,
+model-choice nodes, bindings and starter methods.
+
 ## Provider dataflow stays explicit
 
 An integration can describe a useful relationship without becoming a hidden

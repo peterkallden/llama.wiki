@@ -22,7 +22,27 @@ The model can choose from already exposed operations and provide their bounded
 arguments. It cannot choose an OpenAPI document, base URL, method, arbitrary
 headers, credential, network target, response size, or storage scope.
 
-## Configure a provider
+## Session-scoped onboarding
+
+The analysis/research profiles can expose `openapi.connect`. The model provides
+only a fetched `spec_resource` handle. The host parses that resource with the
+normal catalog builder, requires an explicit HTTPS server and admits anonymous
+read-only operations with private-network access disabled. Admission makes no
+API request and grants no credentials.
+
+The session owns the in-memory dynamic provider registry. Newly admitted tools
+appear through normal route compilation on the next turn, and disappear on
+reset/close or process restart. The OpenAPI-onboarding workflow can then
+resolve its optional `openapi.read` capability. Configured static providers,
+including OpenAlex, are exposed at startup through their separate host config.
+
+HTTP diagnostics now retain retryability, status-specific failure classes and
+host-parsed rate-limit/retry headers. These observations guide recovery; they
+do not automatically replay HTTP operations.
+
+Source: [Dynamic admission and provider design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-openapi-tool-provider.md).
+
+## Static provider configuration
 
 OpenAPI entries live in `tools.providers`, alongside MCP entries. The host owns
 the local specification and the base URL; secrets are environment references,

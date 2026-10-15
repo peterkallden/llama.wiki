@@ -25,6 +25,7 @@
 - [Sessions and Turns](Sessions-and-Turns)
 - [Thinking Modes](Thinking-Modes)
 - [Planning](Planning)
+  - [Workflow Orchestration](Workflow-Orchestration)
 - [Inference and Scheduling](Inference-and-Scheduling)
 - [Context Budgets and Compaction](Context-Budgets-and-Compaction)
 - [Continuation and Checkpoints](Continuation-and-Checkpoints)
@@ -44,6 +45,7 @@
 - [Research and Evidence](Research-and-Evidence)
 - [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
 - [Model Adaptation](Model-Adaptation)
+  - [SemiOracle](SemiOracle)
   - [Training Model Adapters](Training-Model-Adapters)
   - [FlyDelta Sideband Learning](FlyDelta-Sideband-Learning)
     - [Architectural Model](FlyDelta-Architectural-Model)
@@ -76,6 +78,7 @@
 #### Model and tool boundary
 
 - [Compact Contracts and Model Projections](Compact-Contracts-and-Model-Projections)
+  - [Model-facing DSL](Model-Facing-DSL)
 - [Tool Catalog and Navigation](Tool-Catalog-and-Navigation)
 - [Typed Bindings and Observations](Typed-Bindings-and-Observations)
 

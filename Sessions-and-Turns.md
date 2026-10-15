@@ -1,5 +1,11 @@
 # Sessions and Turns
 
+The session host now records conversation turns and immutable compaction
+checkpoints through scoped resources. Durable restoration requires persistent
+resource backends. Reset begins a new epoch rather than deleting older
+records. This history is separate from a plan's working-state checkpoint and
+from reusable memory. See [Context budgets and compaction](Context-Budgets-and-Compaction).
+
 ```mermaid
 flowchart TD
     A[Namespace and project] --> B[Session]

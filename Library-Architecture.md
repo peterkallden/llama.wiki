@@ -26,6 +26,8 @@ flowchart BT
     M --> A
     N --> A
     T --> A
+    A --> FD["llama-agent-flydelta"]
+    FD --> H
     S["Optional sandbox backends"] --> T
     DB["Optional SQLite or Cozo storage"] --> M
     DB --> N
@@ -64,7 +66,27 @@ not allowed. That direction is what keeps a tool implementation from taking
 control of the runtime, and keeps a transport choice from leaking into the
 agent's decisions.
 
-## Optional implementations
+## Production composition and FlyDelta isolation
+
+Production agent targets now live under `common/agent/CMakeLists.txt` and
+`tools/agent/CMakeLists.txt`; `pocs/agent` holds smoke/research targets.
+`llama-agent-poc` remains a compatibility alias for core, not its ownership path.
+
+The separate `llama-agent-flydelta` library depends on `llama-agent-core` and
+owns FlyDelta-specific algorithms and contracts. Ordinary learning/SFT and
+SemiOracle candidate support remain available through core without requiring
+FlyDelta. Physical inference, storage adapters and daemon composition remain
+host responsibilities.
+
+The host build further separates runtime adapters, selection, packages,
+engine and session host, plus adaptation storage. This keeps workflow
+selection, execution, persistence and lifecycle authority in their respective
+seams while exposing the shared runtime-support composition to programs.
+
+Source: [Core/FlyDelta build boundaries](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/CMakeLists.txt)
+and [host libraries](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/CMakeLists.txt).
+
+## Optional backend implementations
 
 Some capabilities are deliberately selected by build and host configuration.
 Their presence is not a promise that they are enabled for every deployment.
