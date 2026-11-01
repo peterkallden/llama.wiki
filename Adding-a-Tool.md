@@ -145,23 +145,21 @@ MCP policy filters.
 
 An external MCP server does not need to name its tools according to the
 family convention. MCP supplies the remote name and description. The host
-exposes that tool under a collision-avoiding name formed as
-`<prefix>_<remote_tool_name>`. When `prefix` is empty, the provider's stable
-`id` is used as the prefix. For example:
+preserves dotted canonical names. Unqualified names use `<prefix>_<remote_tool_name>`,
+with the provider's stable `id` as the default prefix. For example:
 
 | Provider configuration | Remote name | Model-visible name | Derived family |
 | --- | --- | --- | --- |
 | `id: web`, no prefix | `search` | `web_search` | `web` |
 | `id: web`, `prefix: research` | `fetch` | `research_fetch` | `research` |
-| `id: analytics`, no prefix | `data.query` | `analytics_data.query` | `analytics_data` |
+| `id: analytics`, no prefix | `data.query` | `data.query` | `data` |
 
 The MCP protocol itself does not require the remote name to contain a family
 prefix. In this host, however, the exposed name is what the family index sees.
-Use a short, stable prefix without dots or underscores when the provider should
-appear as one meaningful family. If one MCP server contains several semantic
-families, a single provider prefix cannot preserve those families reliably;
-configure separate providers/prefixes or add an explicit family-metadata
-mechanism before depending on that routing shape.
+Use canonical dotted names to preserve several semantic families. Prefixes still help
+unqualified remote names; a prefix ending in `.` or `_` is used directly. Duplicate
+exposed names fail instead of silently replacing a tool. OpenAPI's separate
+`additional_families` metadata can add routing memberships to already authorized operations.
 
 The provider's `allowed_tools` filter uses the original remote names. A
 request-level `allowed_exposed_tool_names` filter, when present, uses the final
@@ -299,9 +297,11 @@ validation before the handler runs.
 Profiles decide which catalog definitions are candidates for a particular host
 instance. They are resolved to an immutable snapshot before a runtime view is
 created; a client cannot select a broader profile on an individual request.
-The built-in profiles (`minimal`, `analysis`, `research`, `developer-read` and
-`all-configured`) are explicit member lists in the catalog. They also set
-profile-level `allow_network` and `allow_policy_gated_writes` defaults.
+Restricted built-in profiles use declared catalog membership. `all-configured` now
+dynamically includes every enabled catalogued native tool, so adding a definition does
+not require another member-list update for that profile. Host network, proposal-write,
+confirmation and caller policy still apply. Custom capability/profile include/exclude
+rules continue to narrow the resolved view.
 
 For host configuration, custom profiles are currently assembled through named
 capabilities. Define a capability as a list of tool names, then include or
@@ -393,16 +393,16 @@ The main implementation areas are `common/agent/tooling/`,
 
 ## Source home
 
-- [Tool definition contract](https://github.com/peterkallden/llama/blob/master/common/agent/tooling/catalog/tool-catalog.h)
-- [Catalog definitions and model projections](https://github.com/peterkallden/llama/blob/master/common/agent/tooling/catalog/tool-catalog.cpp)
-- [Compact schema renderer](https://github.com/peterkallden/llama/blob/master/common/agent/tooling/schema/tool-schema-compact.cpp)
-- [Host-owned native bindings](https://github.com/peterkallden/llama/blob/master/common/agent/tooling/adapters/adapter-bindings.h)
-- [Adapter registration](https://github.com/peterkallden/llama/blob/master/common/agent/tooling/adapters/tool-adapters.cpp)
-- [Native provider resolution and filtering](https://github.com/peterkallden/llama/blob/master/tools/agent/tooling/agent-tool-provider.cpp)
-- [Typed plan bindings](https://github.com/peterkallden/llama/blob/master/common/plan/plan-bindings.cpp)
-- [Family routing index](https://github.com/peterkallden/llama/blob/master/common/agent/tool-family-index.cpp)
-- [Host profile configuration parser](https://github.com/peterkallden/llama/blob/master/tools/agent/host/agent-host-config.cpp)
-- [MCP tool exposure](https://github.com/peterkallden/llama/tree/master/tools/agent/mcp)
+- [Tool definition contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/tooling/catalog/tool-catalog.h)
+- [Catalog definitions and model projections](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/tooling/catalog/tool-catalog.cpp)
+- [Compact schema renderer](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/tooling/schema/tool-schema-compact.cpp)
+- [Host-owned native bindings](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/tooling/adapters/adapter-bindings.h)
+- [Adapter registration](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/tooling/adapters/tool-adapters.cpp)
+- [Native provider resolution and filtering](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/tooling/agent-tool-provider.cpp)
+- [Typed plan bindings](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/plan/plan-bindings.cpp)
+- [Family routing index](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/tool-family-index.cpp)
+- [Host profile configuration parser](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/host/agent-host-config.cpp)
+- [MCP tool exposure](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/mcp)
 
 ## Checklist
 

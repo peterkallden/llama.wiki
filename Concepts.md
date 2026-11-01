@@ -17,6 +17,11 @@ This page defines the vocabulary used throughout the llama-agent wiki.
 | Thinking mode | The selected execution style, such as chat, reflective, deliberate or research. |
 | Continuation | A bounded hand-off of working state when context pressure or a deadline prevents completion in one slice. |
 | Transport | A protocol adapter for commands and events. It does not define agent semantics. |
+| Project context graph | Revisioned proposed relationships, descriptions and source references; separate from verified evidence or live code structure. |
+| Method library | Host/namespace/project-scoped immutable package definitions, instantiated into caller-owned tasks. |
+| Result contract | Step-bound interpreted requirements checked against actual operation, output and answer evidence. |
+| Investigation case | Revisioned retained sources, statements, events, hypotheses and explicit analyst decisions. |
+| Evidence snapshot | Frozen source/result view used to compose and reopen an exact report revision. |
 
 The important distinction is authority: the model can propose a tool call, but
 only the host-resolved tool view can authorize and execute it.
@@ -47,6 +52,10 @@ reuse; none of them lets a model train or activate itself during a turn.
 | Evaluation fixture/report | The immutable baseline/candidate comparison input and its result. Promotion requires intended-behaviour, retention and agent-regression gates. |
 | Learning-domain policy | Collection filter for planning, tool use, research, procedure learning and tool families. It is not an execution permission. |
 | Blueprint source revision | Immutable package/version provenance used to decline a stale reusable blueprint before selection/resume. |
+| Outcome guidance | Domain-specific historical search advice using shared posterior math; shadow predictions and selection authority are separate. |
+| Progress anchor | Reconstructible experimental intervention with compatible objective and known goal-preservation coverage, not a promoted sideband. |
+| Dose calibration | Site/runtime-bound unsteered reference norms used to express requested/applied intervention size. |
+| Layer realization | A concept direction captured and synthesized at one layer, retained in an experimental localization family. |
 
 See [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse), [Model
 Adaptation](Model-Adaptation), and [Training Model Adapters](Training-Model-Adapters)

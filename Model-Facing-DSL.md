@@ -48,6 +48,21 @@ host-bound dataset arguments are excluded from model selection. Optional
 
 ## Selection and reflection
 
+The sampler grammar now comes from the projected input schema: scalar types,
+required fields, enum/const values and declared alternatives constrain generation.
+Ordinary scalars occur once; generation uses schema property order, while the parser
+retains compatible older orders. Host-bound fields and their required entries are
+removed before projection and restored only by host binding. Bounded object arrays
+use contiguous indexes when the grammar supports their shape; codec validation covers
+other shapes. Invalid/oversized grammar fails before inference.
+
+When multiple workflow operations are eligible, the runtime first presents a purpose-only
+tool choice, then generates arguments against just the chosen contract. One eligible
+operation skips choice. Route/blueprint/workflow selectors use local `selection.*` control
+forms in DSL mode, not newly registered tools. Dataset and column enums come from scoped
+inventory and host bindings; final validation checks the dataset actually selected.
+Sampling still cannot establish source freshness, authorization or semantic correctness.
+
 Set `tool_output_format: "dsl"` on a model profile or use
 `--tool-output-format dsl` for the foreground CLI, whose default is DSL.
 `json` selects native structured output. Legacy `native`, `jsonl` and

@@ -149,17 +149,26 @@ rate should not force unrelated libraries to rebuild.
 
 ## Current implementation and design direction
 
-The names above are the current CMake targets. Some older design material
-describes a future or historical split into smaller runtime libraries such as
-runtime engine, adapters, selection, packages and host support. Treat those as
-architecture direction until they appear as actual build targets; do not use
-them as a requirement for embedding the agent today.
+The host split is now represented by actual targets in `tools/agent/CMakeLists.txt`:
+`llama-agent-runtime-adapters`, `-selection`, `-packages`, `-engine`, `-host` and `-support`,
+plus daemon/MCP/CLI and resource/data/adaptation-storage targets. `llama-agent-code`
+owns clangd integration independently of `llama-agent-diagnostics`. Portable graph and
+prediction contracts stay in common libraries; host source/network/storage effects stay
+behind adapters. These build boundaries do not create separate runtimes or data stores.
+
+FlyDelta keeps the public daemon facade while host workflows live in `daemon/flydelta/`
+(bootstrap, search, evaluation, augmentation, concept capture/synthesis). Typed algorithms
+live in `common/agent/adaptation/flydelta/experiment/`; resource/dose adapters in
+`tools/agent/adaptation/flydelta/`; actual model arms in the existing resident host.
+Pure state codecs, scoped durable callbacks, reporting and lifecycle writers have
+separate responsibilities. A callback refactor must preserve authority and commit order.
+See [FlyDelta ownership](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-flydelta-architecture.md).
 
 ## Source home
 
-- [Top-level build options](https://github.com/peterkallden/llama/blob/master/CMakeLists.txt)
-- [Common and SQLite targets](https://github.com/peterkallden/llama/blob/master/common/CMakeLists.txt)
-- [Agent core, protocol, tooling and sandbox targets](https://github.com/peterkallden/llama/blob/master/common/agent/CMakeLists.txt)
-- [Memory target](https://github.com/peterkallden/llama/blob/master/common/memory/CMakeLists.txt)
-- [Plan target](https://github.com/peterkallden/llama/blob/master/common/plan/CMakeLists.txt)
-- [Runtime design direction](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-runtime.md)
+- [Top-level build options](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/CMakeLists.txt)
+- [Common and SQLite targets](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/CMakeLists.txt)
+- [Agent core, protocol, tooling and sandbox targets](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/CMakeLists.txt)
+- [Memory target](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/memory/CMakeLists.txt)
+- [Plan target](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/plan/CMakeLists.txt)
+- [Runtime design direction](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-runtime.md)

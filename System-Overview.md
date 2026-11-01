@@ -69,6 +69,12 @@ flowchart TD
 - [Thinking Modes](Thinking-Modes) — reflective, deliberate and research flows.
 - [Planning](Planning) — workflows, blueprints, procedures, plans and observations.
 - [Workflow Orchestration](Workflow-Orchestration) — capability envelopes, bounded graphs and continuations.
+- [Host Verification and Repair](Host-Verification-and-Repair) — result requirements, evidence handles and bounded review.
+- [Project Context Graph](Project-Context-Graph) — scoped proposals and source follow-up.
+- [Source Code Analysis](Source-Code-Analysis) — semantic navigation and source-bound development receipts.
+- [Investigation Workspace](Investigation-Workspace) — revisioned mixed-source cases and analyst review.
+- [Documents, Reports and Visualizations](Documents-Reports-and-Visualizations) — frozen evidence, editing and publication.
+- [Historical Outcome Guidance](Outcome-Guidance) — shared statistical math with domain-owned search authority.
 - [Model-facing DSL](Model-Facing-DSL) — flat tool/plan proposals and schema-aware normalization.
 - [SemiOracle](SemiOracle) — bounded rule verification, state transitions and learning evidence.
 - [Context Budgets and Compaction](Context-Budgets-and-Compaction)
@@ -102,5 +108,6 @@ flowchart TD
 - [Multimodal](Multimodal)
 - [Sandbox and Execution](Sandbox-and-Execution)
 - [Hosts and Clients](Platforms-and-Clients)
+- [Web Client](Web-Client) — example application views, user flows and daemon integration.
 
-The detailed architecture reference is [`docs/agent/agent-runtime.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-runtime.md).
+The detailed architecture reference is [`docs/agent/agent-runtime.md`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-runtime.md).

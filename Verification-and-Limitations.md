@@ -14,8 +14,26 @@ Evidence is still qualified by environment:
   are separate from deterministic contract assurance.
 - A built target is not evidence that its executable test passed.
 
-Use [`Agent Assurance`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-assurance.md) as the source of truth
+Use [`Agent Assurance`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-assurance.md) as the source of truth
 for dates, commits, test counts and exit decisions.
+
+## Recent branch evidence and gaps
+
+The 2026-11-01 wiki review reads source through `2a1fa2098`; it runs no build, model,
+browser or functional smoke. Current documentation includes both historical results
+and authored checks, so dates and revisions matter:
+
+| Source record | What it establishes | Remaining limit |
+| --- | --- | --- |
+| [Workflow grounding, 2026-10-16](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-workflow-grounding.md#validation-record-2026-10-16) | Direct model-free executables and existing MCP data/API calls | No live workflow-mode/handoff/claim-enforcement proof from those MCP calls. |
+| [Investigation, 2026-10-25](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-investigation.md#verification-recorded-on-2026-10-25) | Focused contracts and a separate retained Elasticsearch case/report restart/browser path | Identity-analysis model scenario remained unsuccessful; later v5 methods explicitly await verification. |
+| [FlyDelta, 2026-10-28 at bcf47549e](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-flydelta-verification-2026-10-28.md) | Full Vulkan/Cozo build; 215 passed, 2 failed, 13 skipped of 230 selected CTests; physical neutral A/B and cvec batch paths | Loop/reflection and closed-plan tests failed; synthesis/repair model checks failed or stopped; no completed dose comparison. |
+| [Host repair/result contracts](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-host-verification-and-repair.md) | Current declarations, callers and authored contract cases | The source update records no compile/test run for that change. |
+
+Later code has layer-local concept capture, restored continuation, calibrated TFO and
+adaptive context allocation beyond the FlyDelta snapshot. Historical passes cannot certify
+those additions. A test's source presence, trace-enabled process exit or successful
+tool execution must not be reported as semantic task success or learned model improvement.
 
 ## How to interpret the status
 

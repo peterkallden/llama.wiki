@@ -44,6 +44,12 @@ verifier margin where available, otherwise safe geometry. The policy retains
 only a safe, promising continuation. A `HELPED` arm is preferred, but a safe
 diagnostic `UNKNOWN` arm can continue search without becoming learning credit.
 
+New jobs also reserve one previously unvisited allowed layer outside the local radius
+per round through `whirlpool_global_probes_per_round`. It consumes the same round budget;
+it is bounded exploration, not an extra inference allowance. Legacy envelopes missing
+the field retain their original local-only policy. Historical guidance may advise
+the regional order under its own mode/compatibility rules.
+
 ## 2. Bootstrap and BootstrapZoom: rank-one surface
 
 Bootstrap tests the first rank-one surface. BootstrapZoom then persists the
@@ -100,8 +106,19 @@ coefficient proposals over the basis:
 
 $$h'_l = h_l + \sum_i c_i d_{i,l}$$
 
-TFO-lite is a bounded coordinate/control-plane search; it is not a GPU
-optimizer and not an activation decision.
+Coordinate search and TFO-lite are separate coefficient strategies. Coordinate search
+tests bounded signed coordinates and controls. TFO-lite starts a seeded small population,
+keeps a useful safe parent and perturbs it with a shrinking radius:
+
+$$c_{j,t+1}=bound(c_t^*+\epsilon_{j,t}),\qquad
+\epsilon_{j,t,i}\sim U(-r_t,r_t),\quad r_t=step\cdot exploration\_scale/(t+2).$$
+
+Its fitness uses margin delta (or host quality fallback), coefficient cost, leakage and
+harm penalties. Populations are deduplicated and limited by actual evaluations. Guidance
+may reorder execution, but results return to population order before parent/tie decisions.
+Calibrated `direction_dose` normalizes a proposed direction by the composed basis norm,
+then explores nearby allowed doses; the legacy raw path bounds coefficients directly.
+See [Dose and experiments](FlyDelta-Dose-and-Experiments).
 
 ## 5. Rank-one plateau and orthogonal residual search
 
@@ -163,6 +180,12 @@ It is admissible only beside verified positive material and a protected
 control. It may participate in a later paired low-rank/coefficient basis, but
 never becomes an independent rank-one answer or earns learning credit.
 
+An explicit layer-localization challenge repeats verified capture/synthesis per authorized
+layer and produces a family of actual layer-bound directions. Whirlpool can test only
+those realizations. It does not transplant one captured vector across layers. The inherited
+anchor becomes a search prior; diagnostics and verified relocalization remain distinct.
+See [Concepts and synthesis](FlyDelta-Concepts-and-Synthesis).
+
 ## 8. Causal residual patch diagnostics
 
 The internal causal patch seam is separate from a FlyDelta sideband. Given one
@@ -199,6 +222,19 @@ Experimental rank sweeps measure independent capture-pair geometry separately
 from learning-eligible evidence rank. Replayed or derived samples cannot turn
 a rank-N smoke into production evidence. Recorded matching sparse/factorized
 outputs establish execution agreement on those fixtures, not adaptation quality.
+
+## Progress and historical ordering
+
+A strict `UNKNOWN` pair can still have a host-assessed `IMPROVED` goal transition.
+An anchor is retained only with compatible objective/verifier identity, known control
+coverage and no lost parent goal. Coordinate search replays the full basis-bound center,
+perturbs it locally and reserves at least half of its proposals for independent exploration.
+Calibrated TFO can also restore the physical center. A normalized direction alone does
+not reconstruct the original coefficients and dose.
+
+The shared posterior math estimates outcome/coverage separately; FlyDelta adds a bounded
+partial-progress utility without turning it into learning credit. See [Outcome guidance](Outcome-Guidance)
+for equations, shadow mode and the separate Deep subset qualification gate.
 
 ## Authority boundaries
 

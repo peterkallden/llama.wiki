@@ -30,6 +30,7 @@
 - [Context Budgets and Compaction](Context-Budgets-and-Compaction)
 - [Continuation and Checkpoints](Continuation-and-Checkpoints)
 - [Structured Generation and Repair](Structured-Generation-and-Repair)
+- [Host Verification and Repair](Host-Verification-and-Repair)
 - [Failure Model and Recovery](Failure-Model-and-Recovery)
 
 #### Tools and state
@@ -43,9 +44,13 @@
 - [Schema Evolution and Migrations](Schema-Evolution-and-Migrations)
 - [State Ownership and Lifetimes](State-Ownership-and-Lifetimes)
 - [Research and Evidence](Research-and-Evidence)
+- [Project Context Graph](Project-Context-Graph)
+- [Investigation Workspace](Investigation-Workspace)
+- [Documents, Reports and Visualizations](Documents-Reports-and-Visualizations)
 - [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse)
 - [Model Adaptation](Model-Adaptation)
   - [SemiOracle](SemiOracle)
+  - [Historical Outcome Guidance](Outcome-Guidance)
   - [Training Model Adapters](Training-Model-Adapters)
   - [FlyDelta Sideband Learning](FlyDelta-Sideband-Learning)
     - [Architectural Model](FlyDelta-Architectural-Model)
@@ -53,6 +58,7 @@
     - [Concepts and Synthesis](FlyDelta-Concepts-and-Synthesis)
     - [Reuse and Canary](FlyDelta-Reuse-and-Canary)
     - [Configuration](FlyDelta-Configuration)
+    - [Dose and Experiments](FlyDelta-Dose-and-Experiments)
 - [Agent Packages and Bootstrap](Agent-Packages-and-Bootstrap)
 
 #### Integration surfaces
@@ -68,6 +74,7 @@
 - [OpenAPI Providers](OpenAPI-Providers)
 - [Multimodal](Multimodal)
 - [Platforms and Clients](Platforms-and-Clients)
+  - [Web Client](Web-Client)
   - [Android Integration](Android-Integration)
 - [Sandbox and Execution](Sandbox-and-Execution)
 
@@ -92,6 +99,7 @@
 #### Developer workflow
 
 - [Development Environment](Development-Environment)
+- [Source Code Analysis](Source-Code-Analysis)
 - [Adding a Tool](Adding-a-Tool)
 - [Extending the Agent](Extending)
 - [Debugging](Debugging)

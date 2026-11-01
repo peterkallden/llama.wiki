@@ -73,6 +73,12 @@ operations, but never alter an active turn halfway through. See
 | max_tool_rounds | Maximum tool-loop work in one turn | Provider access policy |
 | turn/tool/MCP timeouts | Deadline at different boundaries | A rollback of external side effects |
 
+Omit `runtime.context_size` or set it to zero for resident automatic fitting, then inspect
+the fitted per-slot capacity in trace. An explicit size remains a deliberate request.
+Optional memory, inventory and project graph projections share remaining capacity;
+mandatory instructions and current attachments still pass final token admission.
+See [Context budgets and compaction](Context-Budgets-and-Compaction).
+
 A conservative starting limit block for an interactive single-GPU host is:
 
 ~~~json
@@ -134,8 +140,22 @@ Before an upgrade, record the package version, active configuration, model
 fingerprint/profile, backend selection and store backup. Treat a rollback as a
 data-compatibility decision as well as a binary replacement.
 
+## Workspace capabilities and upgrades
+
+For shared reusable methods, configure [bootstrap libraries](Agent-Packages-and-Bootstrap)
+at host, namespace or project level and restart. Method scope does not authorize data access.
+For code assistance, enable the repository/clangd path in [Source code analysis](Source-Code-Analysis).
+For cross-turn project relationships use [Project context graph](Project-Context-Graph).
+The [Investigation workspace](Investigation-Workspace) requires its own Cozo-backed data
+and source configuration. Embedded editor/apps are advertised only when their bundles exist.
+
+`all-configured` follows enabled native catalog definitions; choose a restricted/custom
+profile when tool membership must remain explicit across upgrades. The generated
+`--enable-flydelta` preset also grants broader canary-policy permissions than the manual
+example; see [FlyDelta configuration](FlyDelta-Configuration) before choosing that preset.
+
 ## Source anchors
 
-- [Daemon configuration and bootstrap](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md)
-- [Example host configuration](https://github.com/peterkallden/llama/blob/master/docs/examples/agent-config.example.json)
-- [Model residency design](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-model-residency.md)
+- [Daemon configuration and bootstrap](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md)
+- [Example host configuration](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/examples/agent-config.example.json)
+- [Model residency design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-model-residency.md)

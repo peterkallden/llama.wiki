@@ -96,7 +96,7 @@ identities and separates a restricted reader from an administrator:
           "id": "container-read",
           "token_env": "LLAMA_AGENT_TCP_READ_TOKEN",
           "tool_profile": "minimal",
-          "allowed_tools": ["calculator"],
+          "allowed_tools": ["math.calculate"],
           "allow_writes": false,
           "allow_admin": false
         }
@@ -158,6 +158,34 @@ matching resident parallel capacity. The legacy positive
 `factorized_cvec_batch` key is accepted for migration; do not set both keys.
 Inspect execution telemetry for the actual binding and fallback reason before
 interpreting a timing result.
+
+## Dose, history and recovery prerequisites
+
+The daemon default `dose_mode` is now `direction_dose`. Coefficient search requires
+`dose_calibration_ref` resolving to compatible calibration or approved independent capture
+inputs. Choose `raw_coefficients` explicitly when using the former path. Configuration
+identity includes runtime/capture layout; a calibration from a smoke is not automatically
+valid production calibration. `search_model_call_budget` defaults to 256 for the
+post-Bootstrap coefficient search, not all earlier phase work. See [Dose and experiments](FlyDelta-Dose-and-Experiments).
+
+Default `outcome_guidance` uses `mode: shadow`, `harm_penalty: 5`, `progress_reward: 0.25`,
+`min_backoff_groups: 8`, `max_prior_strength: 4`, `matched_evaluation: false` and
+`matched_max_arms: 9`. Shadow observes ordinary selection; opt-in matched evaluation spends
+extra bounded full arms, and Deep selection also needs compatible qualification.
+This is separate from canary policy. See [Outcome guidance](Outcome-Guidance).
+
+Use a persistent `lifecycle_path` and one owning daemon per local `queue_path`.
+Caches do not replace durable journal/resource state. A queue lock prevents concurrent
+owners, while scope checks still govern authorized data. Restart recovery reconciles
+committed effects and continuation before new claims. Filesystem/database durability and
+model-backed restart scenarios need their own deployment verification.
+
+The conservative full JSON example remains manual canary with promotion disabled.
+The configuration bootstrap helper's `--enable-flydelta` preset is broader: it emits
+policy canary with bounded expansion/promotion permission. Use
+`--disable-flydelta-scope-expansion` and `--disable-flydelta-promotion` to retain the
+stricter generated policy. These permissions do not bypass independent evidence and
+activation gates; ordinary turns still resolve active-only.
 
 ## Canary settings
 

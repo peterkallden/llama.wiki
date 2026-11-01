@@ -52,6 +52,32 @@ provides them. Memory writes still require the route and memory policies.
 Cognitive activity labels describe thinking progress; they do not replace
 this execution envelope.
 
+## Methods, selection and verification
+
+A blueprint can exist without an executable workflow. Under `preferred` policy, an
+eligible standalone blueprint supplies its method outline and constraints to the shared
+model planner; the resulting concrete task retains provenance. It does not create a new
+reusable workflow. Under `required`, missing executable workflow remains a rejection.
+Production selection does not use lexical blueprint fallback. Standalone methods now
+participate in the existing family-selection path, rather than bypassing it.
+
+Executable graphs may map original blueprint phases to transitions through `phase_bindings`.
+Those mappings preserve method intent without making an outline execution evidence.
+Later transitions may request model arguments through the same grammar/validation path;
+host templates and observed bindings remain protected. An `optional_availability` branch
+can disappear when its capability is absent, while a selected acquisition can still be
+mandatory. Runtime selection and automatic plan resume now use shared host logic.
+
+Workflows can prefer deliberate/research thinking and declare before-tool, after-tool
+and before-answer checks. Dataset result contracts bind interpretation, actual operation,
+output and mandatory claims to one step. See [Host verification and repair](Host-Verification-and-Repair).
+One successful tool is not sufficient to mark the user's task verified.
+
+`limits.max_continuations` also bounds linked-workflow handoffs (default 2, maximum 16).
+Exhaustion preserves a resumable plan with linked work pending and no final answer.
+It does not silently treat acquisition as completed analysis. Configured `bootstrap.libraries`
+provide immutable host/namespace/project methods; see [Agent packages and bootstrap](Agent-Packages-and-Bootstrap).
+
 ## Source anchors
 
 - [Workflow graph, routes and starter library](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-workflows.md)

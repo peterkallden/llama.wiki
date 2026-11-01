@@ -59,6 +59,21 @@ degrades, identify whether pressure comes from resources, tool results, memory
 overlays or plans. Compaction and continuation are deliberate bounded outcomes;
 do not hide a limit failure by allowing unbounded tool output.
 
+With automatic fitting, inspect effective per-slot capacity rather than assuming the
+requested or training context was allocated. Optional prompt targets can share unused
+capacity; required tool contracts and current attachments still have to fit in full.
+`context-section` trace counts separate instructions, selected contracts, inventory,
+memory and repair; standalone counts exclude template/boundary effects. Final rendered
+token admission decides. A second tool-choice generation can reduce peak argument prompt
+size without implying lower total inference cost.
+
+Repeated workflow handoffs consume `max_continuations`, whose default two can be exhausted
+before a long acquisition/analysis chain completes. Keep a pending plan resumable and
+increase the configured bound only for an intended chain. Review repair also needs
+remaining `max_reflection_rounds` and `max_tool_batches`; an unreviewable rewrite is not a
+successful final answer. Clangd has a per-request timeout and a separate outer tool budget.
+See [Host verification](Host-Verification-and-Repair) and [Source code analysis](Source-Code-Analysis).
+
 ## Timeouts and retries
 
 Use separate limits for the whole turn, inference steps, native tools, MCP
@@ -94,4 +109,4 @@ resource data into a trace. Trace detail must remain bounded and host-scoped.
 - [Context Budgets and Compaction](Context-Budgets-and-Compaction)
 - [Failure Model and Recovery](Failure-Model-and-Recovery)
 - [Logging and Tracing](Logging-and-Tracing)
-- [Daemon configuration and startup](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md)
+- [Daemon configuration and startup](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md)

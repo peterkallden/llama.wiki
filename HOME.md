@@ -55,6 +55,7 @@ current evidence and qualifications.
 - Reflective, deliberate and research-oriented turns.
 - Host-controlled tools, capabilities and policy.
 - Persistent memory, plans, resources and generated artifacts.
+- Project relationship context, source-code navigation and revisioned investigation/document workspaces.
 - Daemon protocols, MCP integration and web/Android clients.
 - Optional storage, multimodal processing and sandbox execution.
 
@@ -93,7 +94,7 @@ phases, tool semantics, events and bounded continuation.
 | Linux | Supported development host | CI and package workflows exist. |
 | Windows | Supported development host | Debug and package workflows exist. |
 | Android | Development example | Embedded daemon Service with one local model, SQLite state, HTTPS MCP, arm64 CPU/optional Vulkan and emulator smoke; not a standalone daemon or release package. |
-| Web | Example client/adapter | Vue/TypeScript client over daemon HTTP/SSE; daemon remains authoritative. |
+| [Web](Web-Client) | Example client/adapter | Projects/chats, resource/data views, documents, reports and MCP Apps over daemon HTTP/SSE. |
 
 ## Releases
 
@@ -103,7 +104,7 @@ versioned packages when the corresponding release workflow has completed.
 For running a release, see [Deployment](Deployment).
 
 Detailed implementation notes, build commands and assurance history remain in
-the code repository's [`docs/agent`](https://github.com/peterkallden/llama/tree/master/docs/agent).
+the code repository's [`docs/agent`](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/docs/agent).
 
 This page is intentionally an orientation page; use the sidebar for the
 architecture and development details.

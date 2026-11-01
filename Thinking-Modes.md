@@ -51,6 +51,12 @@ for planning and reflection output contracts.
 
 ## Choosing a thinking policy
 
+Workflows may declare `preferred_thinking_mode: deliberate|research`. Automatic
+selection considers that preference after route resolution, on resume and at a declared
+handoff. Explicit requested mode, host escalation limits and an already higher mode take
+precedence. Preference grants no extra tool, plan-revision or research budget. Traces
+record the preference, effective mode and any denial. See [Workflow orchestration](Workflow-Orchestration).
+
 Use **chat** for ordinary bounded generation. Use **reflective** when a short
 self-review improves reliability without creating a full work plan. Use
 **deliberate** when the task needs explicit steps, observations and revision.
@@ -66,6 +72,6 @@ does not gain network or MCP access unless the host already allowed it.
 - [Cognitive transition validation](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/thinking/cognitive-mode.cpp)
 - [Current runtime design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-runtime.md)
 
-- [Deliberation policy](https://github.com/peterkallden/llama/tree/master/common/agent/thinking)
-- [Reflection and research phases](https://github.com/peterkallden/llama/tree/master/common/agent/thinking/phases)
-- [Research controller and workspace](https://github.com/peterkallden/llama/tree/master/common/agent/thinking/research)
+- [Deliberation policy](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/thinking)
+- [Reflection and research phases](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/thinking/phases)
+- [Research controller and workspace](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/thinking/research)

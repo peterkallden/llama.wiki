@@ -23,8 +23,10 @@ Keep these concepts distinct:
 
 References carry identity, scope, lineage and bounded ranges instead of leaking
 raw filesystem paths into common runtime semantics. Processors are host-selected
-and retain source/output provenance. Research workspaces are turn-scoped and
-ephemeral by default.
+and retain source/output provenance. Research can persist chat-owned drafts and
+project/session revisions; authorized source retention preserves their readable lineage.
+Document heads, report snapshots and saved visualization projections use the same resource
+boundary. See [Documents, reports and visualizations](Documents-Reports-and-Visualizations).
 
 ## How a file or upload moves through the system
 
@@ -101,6 +103,6 @@ For the full capability matrix and the remaining backend decisions, see
 
 ## Source home
 
-- [Portable resource contracts](https://github.com/peterkallden/llama/tree/master/common/resource)
-- [Resource store, catalog and processing service](https://github.com/peterkallden/llama/tree/master/tools/agent/resource)
-- [Dataset representation and storage](https://github.com/peterkallden/llama/tree/master/tools/agent/data)
+- [Portable resource contracts](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/resource)
+- [Resource store, catalog and processing service](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/resource)
+- [Dataset representation and storage](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/data)

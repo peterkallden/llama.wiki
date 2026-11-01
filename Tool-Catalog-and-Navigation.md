@@ -50,21 +50,15 @@ still must be separately registered and placed in a permitted profile. See
 
 ## External MCP names are not native family names
 
-External MCP tools are discovered from enabled providers rather than loaded
-from the native catalog. The host exposes each remote tool as
-`<prefix>_<remote_tool_name>`, using the configured provider `id` when no
-explicit `prefix` is supplied. The family index then derives the family from
-that exposed name. Thus a provider `web` with remote tool `search` becomes
-`web_search` and is routed as family `web`.
+External MCP tools are discovered from enabled providers rather than native catalog
+membership. Dotted names now remain canonical: provider `analytics` exposing `data.query`
+still presents `data.query` in family `data`. Unqualified names retain prefix/ID exposure,
+so provider `web` plus `search` becomes `web_search` in family `web`. Collisions fail;
+the prefix cannot disambiguate already dotted canonical names.
 
-This is a host naming rule, not an MCP protocol requirement. A remote server
-may call its tool `search`, `web.search` or something else, but the model sees
-the host's exposed name. Since the prefix is placed before the remote name,
-remote family naming is not preserved automatically: `analytics` plus
-`data.query` becomes `analytics_data.query`, whose first dotted segment is
-`analytics_data`. For predictable routing, use a simple prefix representing the
-desired family. If one provider needs several families, separate provider
-configurations or an explicit future family field are needed.
+OpenAPI providers can additionally declare `additional_families` to place authorized
+operations in another routing group. Navigation metadata does not widen the tool view.
+See [MCP](MCP) and [OpenAPI providers](OpenAPI-Providers) for provider-specific rules.
 
 The provider-level `allowed_tools` list matches remote names before exposure;
 the request-level `allowed_exposed_tool_names` list matches names after
@@ -74,10 +68,10 @@ configuration before it enters the effective tool view.
 
 ## Source home
 
-- [Tool catalog and model projection](https://github.com/peterkallden/llama/tree/master/common/agent/tooling/catalog)
-- [Family index and routing contract](https://github.com/peterkallden/llama/blob/master/common/agent/tool-family-index.cpp)
-- [Runtime family-selection preflight](https://github.com/peterkallden/llama/blob/master/tools/agent/runtime/agent-runtime-execution.cpp)
-- [Tool navigation state](https://github.com/peterkallden/llama/tree/master/common/agent/tooling/routing)
-- [MCP exposed-name construction and filtering](https://github.com/peterkallden/llama/blob/master/tools/agent/tooling/agent-tool-provider.cpp)
-- [MCP provider prefix configuration](https://github.com/peterkallden/llama/blob/master/tools/agent/host/agent-host-config.cpp)
-- [Registry and compact schema](https://github.com/peterkallden/llama/tree/master/common/agent/tooling)
+- [Tool catalog and model projection](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/tooling/catalog)
+- [Family index and routing contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/tool-family-index.cpp)
+- [Runtime family-selection preflight](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/runtime/agent-runtime-execution.cpp)
+- [Tool navigation state](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/tooling/routing)
+- [MCP exposed-name construction and filtering](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/tooling/agent-tool-provider.cpp)
+- [MCP provider prefix configuration](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/host/agent-host-config.cpp)
+- [Registry and compact schema](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/tooling)

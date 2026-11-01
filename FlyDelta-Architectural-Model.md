@@ -148,6 +148,14 @@ verified target while still failing strict Oracle evaluation. That progress is
 search state only. It may justify a later bounded residual iteration, but it
 does not create `HELPED` evidence, promotion credit or activation authority.
 
+The implementation now makes that continuation concrete through a durable basis/applied-
+coefficient anchor, objective assessment and next-wave intent. A replacement must preserve
+the parent's achieved goals under known control coverage; score improvement alone cannot
+justify losing one. History-guided ordering can reuse local progress separately from
+independent fixture evidence. See [Outcome guidance](Outcome-Guidance) and
+[Dose and experiments](FlyDelta-Dose-and-Experiments). This realizes a bounded residual
+search mechanism without establishing the boosting analogy as a measured learning result.
+
 ## Host-verified closed loop, not reinforcement learning
 
 The model does not define its own objective or grant itself a reward. The
@@ -169,6 +177,7 @@ The paired counterfactual is the authoritative semantic outcome:
 | fails | passes | `HELPED` |
 | passes | fails | `HARMED` |
 | passes | passes | `NEUTRAL` |
+| fails | fails | `UNKNOWN` |
 | unknown or not executed | any | `UNKNOWN` |
 
 This is closer to bounded adaptive control with an external verifier than to

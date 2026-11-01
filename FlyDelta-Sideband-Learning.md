@@ -238,7 +238,10 @@ contrast/basis component beside verified positive material; it never enters
 the rank-one frontier or becomes a standalone candidate.
 
 For a multi-layer selected region without a durable anchor, concept capture
-fails closed. Teaching material does not select a model layer on its own.
+fails closed in the ordinary graft. An explicit host-scheduled localization challenge
+can capture the approved material separately across authorized layers and synthesize a
+family of layer-bound realizations. Whirlpool can then re-evaluate WHERE within that
+family; one layer's vector is never silently reused at another. See [Concepts and synthesis](FlyDelta-Concepts-and-Synthesis).
 
 ## Lifecycle and activation
 
@@ -330,11 +333,47 @@ evidence and verifier provenance through worker persistence.
 
 ## Current status
 
-The implementation is a complete production-bound, bounded phase chain in the
-daemon. It does not make FlyDelta an automatic learning system: automatic
+The daemon connects the bounded phase chain through existing queue, model host,
+search and lifecycle seams. That source wiring does not establish every phase's
+current model behavior or restart reliability. Automatic
 credit, promotion, sideband selection and activation remain disabled by
 default. Absence of a required model callback or durable resolver is a safe
 idle/unavailable state, not a partial execution.
+
+## Partial progress, dosing and durable continuation
+
+Original per-arm execution/verifier observations, paired outcome and semantic progress
+are retained separately. Two strict failures remain `UNKNOWN`, even if a candidate
+improves tool selection while arguments still fail. A provisional anchor needs known
+regression coverage and strict preservation of already achieved goals; a larger score
+alone cannot replace it. Legacy dataset progress without complete control coverage
+cannot establish that safety condition.
+
+The daemon persists a reconstructible basis and applied coefficients, objective and
+policy/calibration identity, then records continuation intent in the existing journal.
+BootstrapZoom trial state and Deep anchors remain separate owners. Coordinate/TFO search
+can resume its permitted center against the original unsteered baseline. Historical
+guidance freezes per-wave history and distinguishes local progress from independent
+cross-fixture evidence. See [Outcome guidance](Outcome-Guidance).
+
+One daemon process owns the local queue directory through an OS lock. Durable worker
+commit intent precedes host effects and queue acknowledgement; recovery replays those
+idempotent effects before claiming new work. Checkpoint resources are published and read
+back before continuation intent is committed. Cancelled parents do not auto-continue.
+Logical arm reservations, physical starts/completions and queue-job attempts are separate;
+unresolved physical work is not refunded as if it never ran. The queue defaults to at
+most three complete execution attempts. Model-backed crash recovery remains a distinct
+verification requirement.
+
+New daemon coefficient searches default to calibrated `direction_dose`; operators must
+provide compatible host-approved calibration or explicitly choose `raw_coefficients`.
+Earlier Bootstrap phases do not share that calibration requirement. See
+[Dose and experiments](FlyDelta-Dose-and-Experiments) for physical units and comparisons.
+
+The [2026-10-28 verification snapshot](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-flydelta-verification-2026-10-28.md)
+records a successful build, mixed CTest outcomes and neutral/unavailable model comparisons.
+It predates later localization, continuation and TFO changes. It is not evidence of
+improved current steering, dose quality or fewer probes.
 
 ## Detailed guides
 
@@ -348,6 +387,8 @@ idle/unavailable state, not a partial execution.
   bounded policy admission and deployment safety.
 - [Configuration](FlyDelta-Configuration) gives a conservative host setup and
   the actual configuration fields.
+- [Dose and experiments](FlyDelta-Dose-and-Experiments) explains calibration, requested/applied measurements and matched model reports.
+- [Historical outcome guidance](Outcome-Guidance) explains statistical ordering, progress and qualification.
 - [SemiOracle](SemiOracle) describes bounded rule-based verification and its
   evidence/teaching ingress.
 - [Model adaptation](Model-Adaptation) describes projection of approved

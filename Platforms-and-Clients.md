@@ -5,7 +5,7 @@
 | Linux daemon/CLI | Primary CI-compatible host and packaging path. |
 | Windows daemon/CLI | Debug, package and service-oriented development path. |
 | Android example | Embedded native `Service` host: one local GGUF model, CPU/optional Vulkan, SQLite state, events, cancellation and HTTPS MCP. |
-| Web example | Vue/TypeScript UI plus HTTP/SSE adapter over the daemon. |
+| [Web example](Web-Client) | Vue/TypeScript workspace plus HTTP/SSE adapter: projects/chats, resources, data/workflow inspection, documents, graphs and MCP Apps. |
 
 Inference backends are selected by the normal llama.cpp build configuration;
 agent packaging includes CPU and optional CUDA/Vulkan variants where the
@@ -20,3 +20,6 @@ supported surface, lifecycle and deliberate limits.
 
 The web example owns presentation and browser transport only; the daemon
 remains its authority.
+
+See [Web client](Web-Client) for a view-by-view guide, typical usage, setup and the
+boundary between browser drafts, daemon state and app permissions.

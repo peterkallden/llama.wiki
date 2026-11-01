@@ -47,10 +47,10 @@ references. An OpenAPI prefix produces dotted model names such as
 `sales.listSales`, so it also becomes a family id. See [OpenAPI
 Providers](OpenAPI-Providers).
 
-Built-in profiles live in the catalog and use explicit tool membership. Typical
+Restricted built-in profiles live in the catalog and use explicit tool membership. Typical
 examples are `minimal`, `analysis`, `research`, `developer-read` and
-`all-configured`. They are useful reference designs, but `all-configured` is
-not a bypass: confirmation, capabilities, backend presence and host policy
+`all-configured`. The latter now dynamically includes enabled native definitions, so
+catalog additions can enter that profile after an upgrade. Confirmation, capabilities, backend presence and host policy
 continue to apply.
 
 Custom host-configured profiles currently compose named capabilities. A

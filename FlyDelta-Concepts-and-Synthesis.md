@@ -46,4 +46,33 @@ BootstrapZoom HOW-MUCH state. It still needs ordinary model controls, verifier
 evidence and lifecycle review, and grants no evidence rank, learning credit or
 promotion by itself.
 
+## Explicit localization across layers
+
+The ordinary graft remains localized to its durable anchor. A separate host-scheduled
+challenge can freeze the originating search state, direction, authorized layer list,
+capture ceiling and alignment threshold. It reuses the same approved relations and
+captures baseline/conditioned/control independently at each requested layer.
+
+```mermaid
+flowchart TD
+    A[Approved relation group and origin search state] --> B[Bounded capture at each authorized layer]
+    B --> C[Per-layer readiness and representation scan]
+    C --> D[Layer-specific synthesis realizations]
+    D --> E[Immutable family manifest with scan and origin]
+    E --> F[Ordinary Whirlpool restricted to actual realizations]
+    F --> G[Diagnostic challenge or host-verified relocalization]
+```
+
+Readiness requires distinct compatible relations per layer. The scan records signal and
+alignment, including unusable signal; this is not a behavioral verdict. Synthesis groups
+matching strategy/estimator realizations in a family manifest. Whirlpool uses only each
+layer's own direction. If the old anchor was filtered out, the nearest eligible layer
+supplies its initial prior. No cross-layer vector equivalence is assumed.
+
+The existing execution journal reserves capture rows before inference and indexes completed
+trajectories by material/relation/layer, permitting bounded recovery. Interrupted unpublished
+inference may repeat and remains counted as physical consumption. The concept smoke's
+`--localization-layers L1,L2,...` exercises this explicit path through the production queue.
+The 2026-10-28 verification record predates localization and cannot verify this addition.
+
 Source: [FlyDelta design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-flydelta.md).

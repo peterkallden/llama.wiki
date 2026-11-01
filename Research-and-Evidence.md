@@ -13,9 +13,10 @@ flowchart LR
     F --> G[Verification]
 ```
 
-The outer plan owns the objective and eventual interpretation. The ephemeral
-research workspace owns gaps, task ordering, sources, evidence, coverage and
-bounded synthesis context. The controller selects host-approved acquisition
+The outer plan owns the objective and eventual interpretation. The research
+workspace owns gaps, task ordering, sources, evidence, coverage and
+bounded synthesis context. It can now persist chat drafts and published project revisions.
+The controller selects host-approved acquisition
 tools; answer verification may reopen the same workspace once when evidence is
 insufficient. Sources preserve resource, memory and provenance references.
 
@@ -55,8 +56,25 @@ per plan; structured dataset results remain dataset operations.
 See [Workflow orchestration](Workflow-Orchestration) and the
 [workflow design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-workflows.md).
 
+## Persistent research and publication
+
+Research identity is project-owned when a project is active and session-owned otherwise.
+Each chat retains its own draft against a published revision. Cozo compare-and-swap
+publication rejects stale drafts without discarding them; `research.workspace.publish`
+is confirmation-gated. Resume retains cumulative history and grants only a new bounded
+increment for the current turn, rather than resetting consumed work to zero.
+
+Saving/promoting evidence retains authorized narrower-lived source bytes at chat/project
+scope with lineage and byte ceilings. Publication does not give readers access to an
+otherwise private original. Published revisions and draft resources remain immutable.
+
+Saved reports freeze workspace/evidence identity and have independent section and report
+coverage. Their graph uses explicit anchors, not inferred prose links. See
+[Documents, reports and visualizations](Documents-Reports-and-Visualizations) and
+[Investigation workspace](Investigation-Workspace) for separate case-based analysis.
+
 ## Implementation references
 
-- [Research contracts, controller and verifier](https://github.com/peterkallden/llama/tree/master/common/agent/thinking/research)
-- [Research thinking phase](https://github.com/peterkallden/llama/tree/master/common/agent/thinking/phases)
-- [Resource processing boundary](https://github.com/peterkallden/llama/tree/master/tools/agent/resource)
+- [Research contracts, controller and verifier](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/thinking/research)
+- [Research thinking phase](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/thinking/phases)
+- [Resource processing boundary](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/resource)

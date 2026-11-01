@@ -2,8 +2,34 @@
 
 The host budgets the model-facing context by section: plan, steps, tool
 observations, input resources, memory, overlays, chunks and working state.
-`context_size` is the model token context; character budgets are conservative
-rendering limits and are not tokenizer-precise.
+`context_size` is the requested model token context. Omitted/zero selects automatic
+llama.cpp fitting; a nonzero value requests an explicit size. The resident backend
+reports fitted per-slot capacity, which may differ from a nominal model context.
+Character budgets remain rendering controls; selected optional sections now use
+adaptive allocation against that effective capacity.
+
+## Fitted capacity and phase projections
+
+Planning, reasoning and memory learning reserve mandatory instructions, current request,
+output and template headroom first. Optional memory/overlay demand shares the remainder.
+Planning also shares that space with resource/dataset inventory and project graph context.
+Configured character targets become soft allocation weights; unused capacity can move
+to another section. Omitted targets follow observed demand. Resource-chunk, checkpoint,
+transport and result ceilings remain hard limits.
+
+Inventories retain whole descriptors and disclose omitted entries. Current-turn required
+attachments are retained even beyond a soft target so final admission can report that
+mandatory context does not fit. Graph projections shrink at node/edge boundaries or are
+omitted with explicit status. The allocator uses the resident tokenizer when available;
+the backend still tokenizes the complete rendered prompt before inference. The CLI's
+per-generation context uses explicit size or model training-context metadata for admission;
+automatic admission there does not guarantee memory allocation will fit.
+
+Final synthesis receives the task frame and bounded verified observations rather than
+the full A* route/procedures. Reflection receives relevant step/contracts/evidence and
+draft rather than the entire tool catalog. Canonical results remain available for typed
+bindings and host verification even when their model-facing projection is smaller.
+See [Host verification and repair](Host-Verification-and-Repair).
 
 ```mermaid
 stateDiagram-v2
@@ -39,6 +65,10 @@ coverage and binds them back to immutable source turns. A generated summary
 is orientation; exact user instructions retain their original authority.
 Pressure is measured on the rendered projection and framing, including the
 current request. Uncovered history cannot simply disappear to make a prompt fit.
+Where tokenizer/fitted capacity is available, compaction also includes the current
+request and output reservation. Graph retrieval uses the current request first and
+omits history from its search query under pressure. This reduces optional retrieval
+cost without bypassing protected instruction or checkpoint coverage rules.
 
 Internal `agent.context.*` resources are excluded from ordinary model-visible
 resource candidates. Reset starts a new conversation epoch and retains old
@@ -95,9 +125,11 @@ that merely generated successfully.
 
 ## Source home
 
+- [Shared capacity allocator](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/agent-context-allocation.cpp)
+
 - [Conversation-context design and controls](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-runtime.md)
 - [Session context store](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/runtime/agent-session-context-store.cpp)
 - [Host compaction and generation integration](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/runtime/agent-runtime-session-host.cpp)
-- [Context budgets](https://github.com/peterkallden/llama/blob/master/common/agent/agent-context-budgets.h)
-- [Context pressure and compaction contracts](https://github.com/peterkallden/llama/tree/master/common/agent)
-- [Memory overlays and policy packs](https://github.com/peterkallden/llama/tree/master/common/memory)
+- [Context budgets](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/agent-context-budgets.h)
+- [Context pressure and compaction contracts](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent)
+- [Memory overlays and policy packs](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/memory)

@@ -49,6 +49,15 @@ Provider availability is reported by host readiness; an optional provider can
 be degraded without making unrelated native tools unavailable, while a
 required provider can block readiness.
 
+## Catalog profiles and workspace families
+
+`all-configured` dynamically resolves enabled native catalog definitions; restricted
+profiles retain their intended membership. Newly registered tools still need executor
+bindings, capabilities and caller policy. Current native families also cover
+[source analysis](Source-Code-Analysis), [project graph proposals](Project-Context-Graph),
+[investigation](Investigation-Workspace), documents and read-only prediction inspection.
+First-party app-only writes are distinct from model-visible tools.
+
 ## How a tool call works
 
 ```mermaid
@@ -119,9 +128,9 @@ for both successful and denied execution. See [Adding a Tool](Adding-a-Tool).
 
 ## Source home
 
-- [Portable tooling contracts and catalog](https://github.com/peterkallden/llama/tree/master/common/agent/tooling)
-- [Host tool-runtime adapter](https://github.com/peterkallden/llama/tree/master/tools/agent/tooling)
-- [Host profile and capability configuration](https://github.com/peterkallden/llama/tree/master/tools/agent/host)
-- [Portable tool runtime contract](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/agent-tool-runtime.h)
-- [Native and MCP tool provider implementation](https://github.com/peterkallden/llama/blob/master/tools/agent/tooling/agent-tool-provider.cpp)
-- [OpenAPI tool provider implementation](https://github.com/peterkallden/llama/blob/master/tools/agent/openapi/agent-openapi-provider.cpp)
+- [Portable tooling contracts and catalog](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/tooling)
+- [Host tool-runtime adapter](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/tooling)
+- [Host profile and capability configuration](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/host)
+- [Portable tool runtime contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/runtime/agent-tool-runtime.h)
+- [Native and MCP tool provider implementation](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/tooling/agent-tool-provider.cpp)
+- [OpenAPI tool provider implementation](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/openapi/agent-openapi-provider.cpp)

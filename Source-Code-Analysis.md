@@ -1,0 +1,80 @@
+# Source code analysis
+
+The `code` family helps an agent navigate an authorized repository before changing it.
+It separates provider-reported source structure from execution evidence: a call graph
+can suggest what to inspect, while a source snapshot and development receipt identify
+what was actually built or tested.
+
+| Operation | Result |
+| --- | --- |
+| `code.inspect` | Repository/provider readiness, compilation database information and available operations. |
+| `code.symbols`, `code.references` | Semantic locations, or explicitly labelled bounded text matches without a semantic provider. |
+| `code.calls` | One-hop callers/callees with call-site provenance. |
+| `code.impact` | Repeated bounded call-hierarchy traversal, with partial results and continuations. |
+| `repository.snapshot`, `repository.diff` | Exact source manifest, or bounded tracked/untracked change inspection. |
+| `development.build`, `development.test` | Host-selected execution against an optional immutable source snapshot, retaining receipts. |
+
+## Provider and coverage
+
+The host configures the repository root and clangd through
+`diagnostics.semantic_backend: "clangd"`. CLI, daemon and MCP use the shared resolver.
+The implementation lives under `tools/agent/code/`; compiler, formatting and crash
+diagnostics remain separate. A readable compilation database improves project indexing.
+`code.inspect` reports its status, not a claim that all translation units are indexed.
+
+Clangd indexes asynchronously and reuses its disk cache. Semantic responses therefore
+report incomplete project coverage even when every returned entry was parsed. An empty
+result does not prove absence. A regular-file `path_hint` opens that file before a
+symbol query; other searches can precede index readiness. Semantic columns are one-based
+UTF-16; text fallback uses UTF-8 byte columns. External/malformed locations are excluded
+and reported as coverage limits.
+
+`code.impact` permits depth 1-3, 2-64 nodes and 1-128 edges. It preserves canonical
+provider locations and repeated call-site provenance, and can return a collected graph
+plus safe provider-failure details when a later expansion fails. Continuations expose
+arguments for another bounded call. These bounds and static calls do not establish
+complete impact, runtime reachability, data flow or external effects.
+
+## From analysis to reproducible development evidence
+
+```mermaid
+flowchart LR
+    A[Inspect symbols and bounded call graph] --> B[Capture baseline source snapshot]
+    B --> C[Patch with baseline checks]
+    C --> D[Capture post-change snapshot]
+    D --> E[Materialize exact bytes in workspace]
+    E --> F[Build or test host target]
+    F --> G[Retained receipt and stdout/stderr]
+```
+
+A complete `code-source-snapshot.v1` binds file bytes, modes and a manifest hash.
+`workspace.patch` checks the selected baseline and records before/after hashes in a
+`workspace-change-receipt.v1`. Build/test must use a **post-change** snapshot to say
+anything about the patch. The host materializes it at `/workspace/source`; incomplete
+snapshots cannot authorize mutation or materialization.
+
+With resource storage, `development-execution-receipt.v1` binds target, configuration,
+filter, terminal status, runner, usage and selected source hash. Failed runs retain
+artifacts too. Storage failures remain explicit. This identifies staged source bytes;
+external dependencies, images and compiler state are not automatically pinned.
+
+## Quick guide
+
+Configure the repository root, clangd backend and compilation database; call
+`code.inspect` before relying on semantic operations. The starter methods
+`workflow://code/overview` and `workflow://code/entry-point-investigation` provide bounded
+orientation and entry-point exploration. Optional impact analysis is offered only when
+the provider reports support. A live call graph is a transient chat projection, not a
+saved revision-stable analysis artifact; use snapshots for development evidence and
+explicit [project graph](Project-Context-Graph) proposals for durable orientation.
+
+`diagnostics.semantic_request_timeout_ms` defaults to 180000 ms and bounds each clangd
+request. Multi-request operations also check the tool budget between responses. Shared
+end-to-end deadline/cancellation propagation into an in-flight clangd call remains work
+to do; increasing a request timeout does not establish a hard whole-operation deadline.
+
+## Source anchors
+
+- [Provider setup, source contracts and limitations](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/code-analysis.md)
+- [Clangd provider, LSP session and projection](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/code)
+- [Snapshot validation boundary](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/sandbox/source-snapshot.h)
