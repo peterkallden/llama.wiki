@@ -128,6 +128,14 @@ For the catalog shape, residency/eviction rules and CLI-overlay restriction,
 read [Model Profiles and Catalog](Model-Profiles-and-Catalog). For an adapted
 profile and its collection policy, read [Training Model Adapters](Training-Model-Adapters).
 
+## Remote generation profiles
+
+For remote text generation, choose an explicit [HTTP model profile](HTTP-Inference),
+match its context limit to the server and set the credential environment variable before
+daemon start. Local stores, tool policies, embedding needs and app bundles still require
+host configuration. Disable FlyDelta for that remote generation profile; no local fallback
+is selected automatically.
+
 ## Bootstrap and upgrades
 
 Bootstrap packages add starter procedures and blueprints. They are not a
@@ -144,6 +152,9 @@ data-compatibility decision as well as a binary replacement.
 
 For shared reusable methods, configure [bootstrap libraries](Agent-Packages-and-Bootstrap)
 at host, namespace or project level and restart. Method scope does not authorize data access.
+Starter v49 carries the current development methods; the built-in fallback no longer
+supplies them. Import the JSON package and required procedures/embeddings, rather than
+assuming a binary upgrade installs new current methods. See [Development methods](Development-Methods).
 For code assistance, enable the repository/clangd path in [Source code analysis](Source-Code-Analysis).
 For cross-turn project relationships use [Project context graph](Project-Context-Graph).
 The [Investigation workspace](Investigation-Workspace) requires its own Cozo-backed data

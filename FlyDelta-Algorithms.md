@@ -199,6 +199,25 @@ layer/position/width. Prompt/KV reuse is disabled. The seam is used to test a
 causal hypothesis with full-generation Oracle evaluation; it creates no
 artifact, learning credit, promotion or activation authority.
 
+## Optional local coefficient sensitivity
+
+TFO-lite can propose one next-population candidate from matched coordinate probes at the
+initial zero center, using actual symmetric applied coefficients and teacher-forced margins:
+
+$$s_j=\frac{m(+a e_j)-m(-a e_j)}{2a},\qquad
+(ss^T+\lambda(B^TB+I))\,\Delta c=\tau s.$$
+
+The regularized solution is clipped to the coefficient trust ball. Every coordinate needs
+a valid pair; unavailable, asymmetric, safety-limited or known-harmed probes cannot contribute.
+Flat signal yields no proposal. One `sensitivity_proposal` uses an existing population slot,
+does not change the TFO anchor and adds no unbudgeted calls or posterior changes.
+
+This is a local heuristic, not exact constrained optimization or a protected-behavior model.
+The C++ seam defaults off, requires at least `2*rank` population slots, two iterations and
+a candidate budget above `2*rank`, and has no daemon JSON/model switch. DoseController,
+Oracle and lifecycle gates remain. The [sensitivity guide](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/flydelta-coefficient-sensitivity.md)
+describes the matched model smoke; inconclusive/no-executed-proposal runs establish no benefit.
+
 ## Shared low-rank wave execution
 
 For a basis `B` with embedding width `d` and rank `r`, and a wave of `m`

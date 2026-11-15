@@ -17,3 +17,24 @@ historical migration notes remain in the code repository's `docs/agent`.
   storage seams; memory, plans and resources retain their own contracts.
 - **One state object has one owner and one source of truth.** Other layers keep
   IDs, references or bounded projections.
+
+## Recent decisions made concrete
+
+Semantic source selection belongs to the model using registered descriptions and current
+user requests. Host registration/identity checks constrain that choice; topic dictionaries
+or provider-name keyword shortcuts must not substitute for it. This is an architectural
+rule, with legacy embeddings still requiring their own behavior review.
+
+Completion is multidimensional: stored artifact, finished scheduled work, sufficient
+evidence and accepted answer are separate. [Synthesis and review](Synthesis-and-Review)
+retains these facts without adding a second research/evidence controller.
+
+A later turn can reuse [prior-work evidence](Continuation-and-Checkpoints) through a
+validated transient view while current permissions, budgets and source freshness are
+checked again. This avoids duplicating execution journals or treating historical approval
+as approval of new text. [Development methods](Development-Methods) remain JSON definitions
+over the ordinary planner, not hard-coded domain schedulers.
+
+[Remote inference](HTTP-Inference) changes the generation transport and disclosure boundary,
+while local tools, scope and policy remain with the host. It does not imply phase routing,
+remote embeddings or distributed agent state.

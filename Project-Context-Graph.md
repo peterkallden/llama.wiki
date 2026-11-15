@@ -42,9 +42,19 @@ Each relation permits up to 64 assertions, then fails explicitly. A retraction p
 sets `retraction_proposed`, preserving the original rationale and history. It is a pending
 withdrawal, not an approved deletion, and blocks further assertions until resolved.
 
-`graph.describe.propose` adds a sourced node description against `expected_revision`.
+`graph.describe.propose` accepts exactly one existing ID or node descriptor and adds a
+sourced description against `expected_revision`, atomically creating/resolving an isolated
+node when needed without manufacturing a relation. Descriptions are bounded to 2048 bytes.
 Descriptions participate in lookup and planning while retaining prior versions.
 Observation, assertion and description histories have explicit paging/truncation.
+Full description records expose `text_bytes` and `text_complete: true`: the stored text
+is literal and complete, while a surrounding prompt can independently omit records.
+
+The opt-in `comprehension-refresh-v1` method reviews inspected subjects and proposes compact
+Purpose/Invariant/Dependencies/Change-hazard notes linked to real source/research material.
+Development variants can append these phases after verification. Existing method review,
+tool reservation limits and current authority govern maintenance; it starts no autonomous
+worker and does not certify freshness. See [Development methods](Development-Methods).
 
 ## Read and maintain a graph
 

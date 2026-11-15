@@ -74,9 +74,39 @@ output and mandatory claims to one step. See [Host verification and repair](Host
 One successful tool is not sufficient to mark the user's task verified.
 
 `limits.max_continuations` also bounds linked-workflow handoffs (default 2, maximum 16).
-Exhaustion preserves a resumable plan with linked work pending and no final answer.
+Only actual transitions consume this count; an inapplicable/exhausted alternative does
+not. Exhaustion with applicable mandatory work preserves linked work pending and no final answer.
 It does not silently treat acquisition as completed analysis. Configured `bootstrap.libraries`
 provide immutable host/namespace/project methods; see [Agent packages and bootstrap](Agent-Packages-and-Bootstrap).
+
+## Grounded entry, recovery and review
+
+An automatic lookup route missing an observed record identity can return
+`selection.decline`, excluding that route and selecting discovery within a bounded retry.
+It is never an executable tool. Deterministic entries use observed/static bindings without
+another argument generation; conflicting/missing host inputs fail. Route selection sees
+the complete goal, criteria and terminal outcomes, rather than only its first operation.
+
+Declared `failure_terminal_state` and `handled_http_statuses` can make an expected read
+failure a source limitation. The call stays failed; a host-owned terminal observation
+can permit a specific recovery link. Candidate-array links bind observed IDs and exclude
+attempted identities. `max_uses` bounds a link across persisted history. A missing full-text
+URL is a separate model-choice terminal, not an invented HTTP failure.
+
+Binding lifetime is explicit: execution constraints survive handoff, while static/selected
+entry values belong to their route and are dropped before constructing the next entry.
+The binding, handoff history, next entry and final-response dependency commit together,
+so restart does not repeat selection or reuse the previous candidate accidentally.
+
+Terminal `review_only` choices permit declared additional evidence and explicitly opted-in
+mutations of unfinished work. `x-agent-progress` can declare a boolean no-change field;
+only a complete successful false observation blocks an identical action. Reconsideration
+is bounded and never closes mandatory work. See [Host verification](Host-Verification-and-Repair).
+
+Current starter v49 adds [phased development methods](Development-Methods) and hypothesis
+inquiry. The latter performs initial and challenge acquisition using the same authorized
+source type, with source assessment still required. These definitions remain JSON methods
+over the existing runtime, not new schedulers.
 
 ## Source anchors
 

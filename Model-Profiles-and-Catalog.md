@@ -20,7 +20,7 @@ flowchart LR
     P --> S[Resolved selection]
     S --> R[Process-wide residency manager]
     R --> K[Profile cache key and pin]
-    R --> L[CLI or server-context loader]
+    R --> L[CLI, server-context or HTTP loader]
     L --> T[Session-owned context and KV state]
 ```
 
@@ -30,6 +30,10 @@ A catalog distinguishes generation and embedding bases. A base defines its
 backend, model path, optional multimodal projector and whether it is normally
 resident or lazy. Paths are resolved relative to the catalog file so that a
 catalog is portable as a unit.
+
+An HTTP generation base instead declares a server endpoint, model ID, environment-token
+reference, timeouts and capability flags. It has an explicit profile context capacity;
+there is no local GGUF/KV allocation or exact remote tokenizer promise. See [HTTP inference](HTTP-Inference).
 
 A generation profile selects one base and may declare up to eight ordered,
 unique overlays with positive bounded scales. It also carries its context size
@@ -74,6 +78,7 @@ remain later work.
 | --- | --- | --- |
 | `cli` | `llama_model`, templates and approved overlays | Active manifests are verified below the host adapter root, loaded as llama.cpp LoRA objects and applied to each generation context. |
 | `server-context` | One server-context host per load identity | Adapter overlays are rejected until the backend has an equivalent hook. |
+| `http` | Host-owned endpoint/profile configuration | Text generation and declared schema/native tools; no local overlays, embeddings or FlyDelta hooks. |
 
 The host never falls back silently to an adapter-free profile or another
 backend. A model cannot name a profile, model path, adapter or residency limit.
@@ -89,6 +94,7 @@ backend. A model cannot name a profile, model path, adapter or residency limit.
 | CLI model loader and session-context binding | Available |
 | Active adaptation adapter as a CLI serving overlay | Available |
 | Adapter overlays through server-context | Explicitly unsupported |
+| Explicit remote text generation profile | Available through HTTP; agent services remain local |
 | Host policy that maps planning/research/final phases differently | Future work |
 
 The result remains intentionally conservative: a profile is chosen by host
@@ -111,9 +117,9 @@ adapters](Training-Model-Adapters).
 
 ## Source anchors
 
-- [`common/agent/runtime/model-catalog.h`](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/model-catalog.h)
-- [`common/agent/runtime/model-profile.h`](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/model-profile.h)
-- [`common/agent/runtime/model-profile-cache.h`](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/model-profile-cache.h)
-- [`tools/agent/runtime/agent-model-residency.h`](https://github.com/peterkallden/llama/blob/master/tools/agent/runtime/agent-model-residency.h)
-- [`docs/agent/agent-model-residency.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-model-residency.md)
-- [`docs/examples/agent-host-config-model-catalog.json`](https://github.com/peterkallden/llama/blob/master/docs/examples/agent-host-config-model-catalog.json)
+- [`common/agent/runtime/model-catalog.h`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/runtime/model-catalog.h)
+- [`common/agent/runtime/model-profile.h`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/runtime/model-profile.h)
+- [`common/agent/runtime/model-profile-cache.h`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/runtime/model-profile-cache.h)
+- [`tools/agent/runtime/agent-model-residency.h`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/runtime/agent-model-residency.h)
+- [`docs/agent/agent-model-residency.md`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-model-residency.md)
+- [`docs/examples/agent-host-config-model-catalog.json`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/examples/agent-host-config-model-catalog.json)

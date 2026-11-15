@@ -31,6 +31,17 @@ draft rather than the entire tool catalog. Canonical results remain available fo
 bindings and host verification even when their model-facing projection is smaller.
 See [Host verification and repair](Host-Verification-and-Repair).
 
+Synthesis and reflection now share mandatory host completion context. Review must fit
+the complete draft and its synthesis context plus output reserve; a prefix cannot stand
+in for unseen answer text. Optional observation allocation scales around these obligations,
+without the former fixed per-observation 900-character ceiling. An output-limited draft
+needs bounded concise regeneration, not acceptance of an incomplete response.
+
+HTTP profiles require explicit capacity and use conservative remote token estimates.
+Text chunk sizing also derives from active capacity, with explicit byte settings acting
+as ceilings; see [HTTP inference](HTTP-Inference) and [Chunking](Chunking-and-Resource-Processing).
+Private unapproved draft/review display records do not become accepted compaction history.
+
 ```mermaid
 stateDiagram-v2
     [*] --> Normal

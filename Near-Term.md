@@ -17,3 +17,9 @@ Near-term work is tracked by capability and evidence rather than fixed dates:
 Items move toward completion only when implementation and verification evidence
 agree. Experimental or environment-dependent behavior should remain labelled as
 such in [Current State](Current-State).
+
+For the current branch, prioritize live verification of HTTP/DSL/schema compatibility,
+phase progression and later-turn evidence freshness, paused versus blocked review display,
+research-byte checkpoint recovery and investigation page consistency. Positive-only
+directions and sensitivity proposals need independent intervention/holdout measurements;
+stable geometry or a dispatched arm is not evidence of behavioral benefit.

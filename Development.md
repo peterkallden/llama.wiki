@@ -6,6 +6,8 @@
 - [Repository structure](Repository-Structure)
 - [Build and test](Build-and-Test)
 - [Development environment](Development-Environment)
+- [Development methods](Development-Methods)
+- [Source code analysis](Source-Code-Analysis)
 - [Adding tools, hosts and transports](Extending)
 - [Debugging and diagnostics](Debugging)
 - [CI and packaging](CI-and-Packaging)
@@ -18,4 +20,4 @@
 4. Prefer deterministic model-free tests for contracts and protocol behavior.
 5. Treat model-backed, sandbox and long-running tests as separate evidence.
 
-The detailed reproducible commands live in [`docs/agent/agent-build.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-build.md).
+The detailed reproducible commands live in [`docs/agent/agent-build.md`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-build.md).

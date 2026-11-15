@@ -8,6 +8,7 @@ what was actually built or tested.
 | Operation | Result |
 | --- | --- |
 | `code.inspect` | Repository/provider readiness, compilation database information and available operations. |
+| `code.refresh` | Reconcile watched files/compilation database and restart the semantic session on the next query; no compilation is launched. |
 | `code.symbols`, `code.references` | Semantic locations, or explicitly labelled bounded text matches without a semantic provider. |
 | `code.calls` | One-hop callers/callees with call-site provenance. |
 | `code.impact` | Repeated bounded call-hierarchy traversal, with partial results and continuations. |
@@ -34,6 +35,26 @@ provider locations and repeated call-site provenance, and can return a collected
 plus safe provider-failure details when a later expansion fails. Continuations expose
 arguments for another bounded call. These bounds and static calls do not establish
 complete impact, runtime reachability, data flow or external effects.
+
+## Watching files and compilation inputs
+
+The daemon now retains one host-owned clangd provider across turns. A reusable project
+file-watch service uses recursive Linux inotify with periodic reconciliation, or bounded
+polling elsewhere. It tracks source/header/build inputs without following symlinks and
+skips `.git`, build/cache and agent data directories. Rename/create/delete/branch-change
+and queue-loss paths produce events or reconciliation. Open documents receive versioned
+`didChange`/close updates; other changes use watched-file notifications.
+
+`code.inspect` separates latest observed and consumer-acknowledged change generations,
+watcher backend, reconciliation state and compilation-input staleness. Forwarded/acknowledged
+events do not prove that clangd finished indexing; project coverage remains unknown.
+
+Optional `diagnostics.compile_commands_source` and `compile_commands_destination` let the
+host validate and atomically publish a bounded compilation database from a changing build
+tree to a stable clangd location. The explicit source can be watched even inside an excluded
+build tree. Invalid input preserves the last valid copy and reports sync error/staleness.
+`code.refresh` schedules reconciliation/publication and stops the session for the next query;
+it never runs CMake or a compiler. This watcher belongs to the agent host, not the MCP client.
 
 ## From analysis to reproducible development evidence
 

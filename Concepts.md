@@ -22,6 +22,12 @@ This page defines the vocabulary used throughout the llama-agent wiki.
 | Result contract | Step-bound interpreted requirements checked against actual operation, output and answer evidence. |
 | Investigation case | Revisioned retained sources, statements, events, hypotheses and explicit analyst decisions. |
 | Evidence snapshot | Frozen source/result view used to compose and reopen an exact report revision. |
+| HTTP inference profile | Remote text generation configuration; tool/data authority remains on the agent host. |
+| Method phase | Persisted dependency-ordered work need, assessed separately from individual operation receipts. |
+| Synthesis state | Shared host projection of work completion, evidence quality and partial-answer obligations. |
+| Review checklist | Persistent blocking issues, advisory notes and scoped excerpt assessments. |
+| Unverified draft | Separately labelled display artifact from unsuccessful review, excluded from accepted conversation history. |
+| Prior-work checkpoint | Version/fingerprint-bound predecessor context for a new authorized turn and successor plan. |
 
 The important distinction is authority: the model can propose a tool call, but
 only the host-resolved tool view can authorize and execute it.
@@ -56,6 +62,8 @@ reuse; none of them lets a model train or activate itself during a turn.
 | Progress anchor | Reconstructible experimental intervention with compatible objective and known goal-preservation coverage, not a promoted sideband. |
 | Dose calibration | Site/runtime-bound unsteered reference norms used to express requested/applied intervention size. |
 | Layer realization | A concept direction captured and synthesized at one layer, retained in an experimental localization family. |
+| Positive-only concept material | Distinct experimental positive captures with geometry admission and no behavioral/training credit. |
+| Sensitivity proposal | Optional bounded coefficient candidate derived from matched local margin probes, not an Oracle verdict. |
 
 See [Learning and Behavioral Reuse](Learning-and-Behavioral-Reuse), [Model
 Adaptation](Model-Adaptation), and [Training Model Adapters](Training-Model-Adapters)

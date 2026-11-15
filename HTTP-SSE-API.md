@@ -10,7 +10,15 @@ listener normally uses `/mcp` and is documented on [MCP](MCP).
 | Endpoint | Purpose |
 | --- | --- |
 | `POST /api/v1/turns` | Forward a JSON turn request. |
-| `POST /api/v1/turns/{id}/cancel` | Forward `cancel_turn`. |
+| `POST /api/v1/chats/{chat}/turns/{turn}/cancel` | Chat-bound `cancel_turn`. |
+| `GET/POST /api/v1/projects` | List/create project navigation records. |
+| `GET/POST /api/v1/chats` | List/create chats. |
+| `GET /api/v1/chats/{id}/messages` | Paginated persisted transcript and review display state. |
+| `POST /api/v1/chats/{id}/resources` | Attach/detach resource references. |
+| `GET /api/v1/resources` | Bounded scoped resource browsing. |
+| `POST /api/v1/tools/call` | Authorized read-only direct inspection. |
+| `POST /api/v1/mcp-apps/resource` | Read the advertised app UI resource. |
+| `POST /api/v1/mcp-apps/call` | App-bound tool bridge with separate policy. |
 | `POST /api/v1/resources` | Upload bounded text or `bytes_base64`. |
 | `GET /api/v1/resources/download?uri=...` | Read an authenticated bounded resource. |
 | `GET /api/v1/status` | Return daemon status/readiness. |
@@ -80,11 +88,23 @@ through the daemon's scoped `read_resource` path; the web adapter must never
 expose the resource-store filesystem.
 
 The Vue/TypeScript example client and deployment configuration are in the code
-repository's [`examples/llama-agent.web`](https://github.com/peterkallden/llama/tree/master/examples/llama-agent.web).
+repository's [`examples/llama-agent.web`](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/examples/llama-agent.web).
+
+## Terminal result and review state
+
+A failed turn can carry optional `unverified_draft` and `review_progress` alongside
+`ok: false`. A budget pause differs from a validated blocked review and a transport error.
+The browser waits for the HTTP result even after a terminal failure event when draft/
+progress data may still arrive; cancellation retains its cancellation behavior. These
+optional fields preserve legacy client failure semantics and never approve the draft.
+See [Synthesis and review](Synthesis-and-Review) and [Web client](Web-Client).
+
+The browser HTTP/SSE adapter is separate from the outbound [HTTP inference](HTTP-Inference)
+backend, which calls a model server. Neither is the inbound `/mcp` transport.
 
 ## Source home
 
-- [SSE framing contract](https://github.com/peterkallden/llama/blob/master/common/agent/protocol/agent-sse.h)
-- [HTTP/SSE web adapter](https://github.com/peterkallden/llama/tree/master/tools/agent/web)
-- [Concrete web routes and daemon bridge](https://github.com/peterkallden/llama/blob/master/tools/agent/web/agent-web-server.cpp)
-- [Authoritative daemon protocol](https://github.com/peterkallden/llama/tree/master/tools/agent/daemon)
+- [SSE framing contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/protocol/agent-sse.h)
+- [HTTP/SSE web adapter](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/web)
+- [Concrete web routes and daemon bridge](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/web/agent-web-server.cpp)
+- [Authoritative daemon protocol](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/daemon)

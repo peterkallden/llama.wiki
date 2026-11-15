@@ -16,6 +16,7 @@ the browser owns presentation and local drafts.
 | Project graph browser | Find nodes, filter incoming/outgoing relations, expand neighborhoods and inspect permitted source context. | Requires a project and authorized graph reads; proposals retain unverified status. |
 | Document editor | Create, upload/import, open, edit, save and download documents; discuss selected content or request review. | Requires the built first-party app and document authority. Revisions and browser drafts remain separate. |
 | Investigation Workspace | Select document/log/search sources, inspect case evidence, launch methods, review actor associations and reopen frozen reports. | Requires investigation storage/configuration, source access and the app/tools. |
+| Analysis starting points | Begin with a question, hypothesis, existing material, actor/event investigation or previous work. | Questions/hypotheses submit ordinary chat without implicitly requiring or attaching a case. |
 | Report and graph views | Inspect saved report cards, citations, frozen tool observations, figures and research/code graphs. | Saved snapshots and transient graphs have different lifetimes and evidence meanings. |
 | Status floater | Inspect connection/authentication, readiness, stores/providers, metrics, capabilities, tool descriptions, app launchers and events. | Host-reported status; not an editor for model or policy configuration. |
 
@@ -48,6 +49,20 @@ Queued questions/reviews retain their originating session and context. Failed en
 be retried. Reload leaves uncertain in-flight entries for review rather than automatically
 replaying them. Reconnect refreshes authoritative chat history without resubmitting work.
 Accepted turns remain daemon-owned when switching chats. SSE has no general replay guarantee.
+
+## Saved output, paused review and continuation
+
+Report cards now show review progress and exact reviewed excerpts independently from
+storage/coverage. **Ej godkänt utkast** permanently identifies an unapproved draft, including
+after reload. Budget-paused review can offer **Continue remaining work**, starting a new
+user turn with prior-plan context and current permissions. It does not automatically attach
+the currently open case or replay completed mutations. A validated blocked outcome instead
+shows its reason with `paused: false`; it is not accepted output or an infrastructure error.
+
+Terminal failure events do not discard a pending HTTP result carrying draft/review data;
+cancellation still cancels. Display-only draft/review records stay outside accepted model
+history. See [Synthesis and review](Synthesis-and-Review) and
+[Continuation and checkpoints](Continuation-and-Checkpoints).
 
 ## Architecture and authority
 
@@ -100,6 +115,16 @@ First-party apps have separate bundle commands, including `npm run build:documen
 and `npm run build:investigation-workspace`. Build required bundles and their consuming
 C++ targets for the deployment. Available views follow advertised host capabilities;
 opening a view cannot enable Cozo, install a processor or grant an omitted tool.
+
+Open the full workspace root URL, then **Connected -> Applications** for Analysis and
+other apps; opening an embedded HTML file directly supplies no daemon services. Case
+creation requires one authorized initial resource or configured search source. An
+uploaded first source does not automatically start analysis.
+
+If Analysis reports unavailable storage, inspect persistent `stores.data` and resource
+blob/metadata configuration, not just the Connected indicator. Wait for bootstrap/import
+readiness, restart after host config changes and reload the app. The web adapter's daemon
+authorization must match TCP caller policy, and the Vite target must match the adapter port.
 
 The source README retains a deferred verification handoff for the workspace redesign.
 This page describes source implementation; this documentation review runs no browser or

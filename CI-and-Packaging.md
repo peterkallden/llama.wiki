@@ -15,8 +15,8 @@ model-backed and multimodal scripts are separate evidence. Packaging should
 consume a verified build and record backend, platform, commit and toolchain
 metadata.
 
-See the repository's [Agent Build guide](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-build.md)
-and [workflow definitions](https://github.com/peterkallden/llama/tree/master/.github/workflows)
+See the repository's [Agent Build guide](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-build.md)
+and [workflow definitions](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/.github/workflows)
 for exact commands.
 
 ## Verified-source handoff
@@ -36,3 +36,16 @@ This ties verification to package input; it does not establish model quality.
 The agent package also includes the adaptation worker/admin and reference
 SFT/DPO helper scripts. Python/CUDA training dependencies are operator-supplied.
 See the [current build guide](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-build.md).
+
+## Runtime packaging and verification scope
+
+The development archive now retains the exact Cozo runtime library name recorded by the
+linker as well as the stable alias; the library may lack a SONAME. The dev image includes
+the XML runtime dependency and a compatible installed documentation path for examples.
+The installed cmark CLI is built with the agent pack. Android native libraries are packaged
+without compression, with explicit runtime/model-selection and link dependencies.
+
+Linux and sanitizer jobs now allow 120 minutes and their agent CTests up to 1800 seconds;
+the cold-build Android emulator job allows 90 minutes. These are verification budgets,
+not changed inference/tool deadlines or evidence that the current CI run passed. Sanitizer
+and failure-contract corrections in this span require their actual run records for pass claims.

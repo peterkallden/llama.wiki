@@ -38,7 +38,8 @@ what it knows, what it inferred and what remains uncertain.
 An explicitly chunked text-read workflow yields after obtaining a parent-linked
 text resource. The host reads bounded byte windows and sends one slice to a
 tool-free extractor. The extractor returns `no_findings` or a task-relevant
-quote of at most 20 words. The host validates the excerpt against the slice
+set of up to three exact evidence sentences, each bounded to 768 bytes. The host validates
+each excerpt against the slice
 before recording a finding or advancing coverage; invalid output and process
 chatter do not count as processed text.
 
@@ -56,6 +57,31 @@ per plan; structured dataset results remain dataset operations.
 See [Workflow orchestration](Workflow-Orchestration) and the
 [workflow design](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-workflows.md).
 
+## Source selection, candidates and partial answers
+
+The host can supply a model-based operation selector using authorized families, operation
+descriptions and the selected argument contract. Explicit source requests come from the
+original/current user questions and are resolved against registered provider identities;
+unavailable sources must be disclosed. The current path can expose multiple named sources,
+without inventing aliases or keyword-to-provider rules. Hosts without this selector keep
+their legacy adapter, so this is not a claim of uniform selection behavior in every embedding.
+
+Collection hits remain discovery candidates until their real provider identity is selected
+and materialized. Candidate and source limits are separate. Lookup needs a user-grounded
+or host-observed ID. Abstract evidence remains abstract-level; successful metadata/search
+does not establish full-text reading or agreement. Bounded model assessment and comparison
+must establish semantic relevance before coverage is credited.
+
+`hypothesis-inquiry-v1` provides an initial acquisition and a separate challenge using
+the same available source type. It encourages alternatives and limitations, but two
+successful transitions alone do not establish support/contradiction. Cross-source assessment
+and host embeddings with legacy assessment remain qualified. See [Workflow orchestration](Workflow-Orchestration).
+
+A bounded partial answer is possible with retained source-backed evidence and closed
+mandatory work. Research still records incomplete coverage and its original stop reason;
+policy denial, cancellation and execution errors do not become partial success. See
+[Synthesis and review](Synthesis-and-Review) for acceptance and display semantics.
+
 ## Persistent research and publication
 
 Research identity is project-owned when a project is active and session-owned otherwise.
@@ -63,6 +89,19 @@ Each chat retains its own draft against a published revision. Cozo compare-and-s
 publication rejects stale drafts without discarding them; `research.workspace.publish`
 is confirmation-gated. Resume retains cumulative history and grants only a new bounded
 increment for the current turn, rather than resetting consumed work to zero.
+
+Routing and continuation preserve draft identity/base revision and the latest checkpoint,
+including after answer verification/reopening. Only daemon persistence advances the draft
+revision. Text acquisition checkpoints each analyzed chunk and first-new-byte offset
+together; overlap remains read-only context. Source/task/representation/policy changes
+invalidate the position. Selection, assessment, comparison and extraction reserve their
+completion limits before inference, including failed attempts; these are conservative
+budget reservations, not measured decoded-token totals.
+
+The typed continuation position can name bytes, rows, pages or provider cursors, but only
+research text bytes are connected to this durable draft path. Structured records must be
+assembled within read/tool bounds before parsing; incomplete fragments are not evidence,
+and their page collection is not yet resumable through this contract.
 
 Saving/promoting evidence retains authorized narrower-lived source bytes at chat/project
 scope with lineage and byte ceilings. Publication does not give readers access to an

@@ -1,7 +1,7 @@
 # FlyDelta concepts and synthesis
 
 A FlyDelta concept is a host-approved semantic behaviour represented by
-verified contrast material. It is neither a user prompt sent straight to a
+verified contrast material, or explicit positive-only experimental material. It is neither a user prompt sent straight to a
 vector builder nor a new model-training pipeline.
 
 ~~~mermaid
@@ -16,12 +16,12 @@ flowchart LR
 
 Relations are grouped by teaching key, behaviour key and the full execution
 compatibility identity: model, tokenizer, template, capture layout, context,
-scope and verifier. Relation-ready material is not enough for synthesis: the
+scope and verifier. For the ordinary contrast/prototype path, relation-ready material is not enough for synthesis: the
 host must first obtain matched baseline, conditioned and control trajectories.
 
 The ConceptSpec identifies the concept and immutable extraction run, then
 binds procedure/verifier references, model/tokenizer/template/layout
-fingerprints, scope and redaction attestation. Every conditioned trajectory
+fingerprints, scope and redaction attestation. In the ordinary contrast/prototype path every conditioned trajectory
 must have host verification. Multi-layer regions require a persisted local
 anchor; otherwise capture fails closed.
 
@@ -36,7 +36,7 @@ The builder emits raw, trimmed or diagonal-whitened rank-one candidates marked
 | `positive_prototype` | Independently host-verified conditioned captures compared with verified neutral/control captures | Task anchors may differ, but execution identity must match |
 | `negative_repulsion` | `control - negative` from a separately verified, host-labelled undesired capture | Basis support only; never a standalone rank-one frontier candidate |
 
-The persisted synthesis frontier contains at most the first raw
+The ordinary contrast synthesis frontier contains at most the first raw
 `control_residualized` and first raw `positive_prototype` candidate. Each
 receives a separate ordinary FlyDelta search job so the strategies are
 compared serially rather than mixed into one untraceable experiment.
@@ -45,6 +45,34 @@ The graft changes WHAT while preserving the local WHERE anchor and
 BootstrapZoom HOW-MUCH state. It still needs ordinary model controls, verifier
 evidence and lifecycle review, and grants no evidence rank, learning credit or
 promotion by itself.
+
+## Positive-only experimental proposal
+
+A schema-v2 user-concept relation can explicitly set `positive_only: true`, with real
+conditioned input, task, grounding/evidence and future verifier references. Extraction
+baseline/control/contrast fields must be absent. This is a separate material group, not
+a way to ignore missing controls in the ordinary contrast builder.
+
+At least three distinct relations/captures are required. Capture records teacher-forced,
+unsteered generation-boundary representations, without an invented negative arm or sampled
+behavioral success. Duplicate source-message fingerprints, task identities and captures
+are rejected even when their resource IDs differ. Execution/scope/layer identities must match.
+
+For normalized samples `u_i`, trim by alignment and normalize the retained mean:
+
+$$u_i=x_i/\lVert x_i\rVert_2,\qquad d=\frac{\sum_{i\in R}u_i}{\lVert\sum_{i\in R}u_i\rVert_2}.$$
+
+Diagnostics retain counts, untrimmed resultant norm, alignment median/MAD and minimum cosine
+over full leave-one-out reconstructions. Defaults require norm at least 0.25, median alignment
+0.5 and stability 0.8. These are configurable geometry thresholds, not correctness probabilities.
+
+Candidates remain `experimental_only` and `learning_eligible: false`. Geometry may reflect
+shared background activity. Capture/synthesis create no intervention outcome or posterior
+update. Later experiments still require real baseline, Oracle and ordinary search/rank gates.
+Automatic selection is contrast-first: absent/incomplete contrast may permit positive-only,
+but explicit rejection blocks fallback. Rejections persist by material revision/verifier;
+changed material requires host reassessment. Explicit selection remains available. See
+[Configuration](FlyDelta-Configuration) for reference-bound `flydelta.admit_concept` admission.
 
 ## Explicit localization across layers
 

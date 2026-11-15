@@ -331,6 +331,19 @@ automatically proof that it accomplished the task. The selected-candidate
 descriptor and traces retain strategy, estimator, source material, selection
 evidence and verifier provenance through worker persistence.
 
+## New experimental admission and proposal paths
+
+Host-approved positive-only concepts now use separate material/geometry admission, with
+no behavioral credit at capture/synthesis. They still require normal intervention baseline
+and Oracle checks; see [Concepts and synthesis](FlyDelta-Concepts-and-Synthesis).
+Optional TFO sensitivity proposals reuse bounded coordinate measurements through a C++
+host seam, default off; see [Algorithms](FlyDelta-Algorithms).
+
+Execution identity now derives from the actual resident model shards/templates and
+conservative tokenizer/runtime fingerprints. Mismatched historical captures are rejected,
+never relabelled. Reference-based host concept admission uses the same queue and stores.
+Authored integration contracts do not establish GPU execution or learned improvement.
+
 ## Current status
 
 The daemon connects the bounded phase chain through existing queue, model host,

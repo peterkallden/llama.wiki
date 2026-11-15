@@ -5,6 +5,10 @@ core estimates how often an outcome is known and, conditional on that, which out
 occurs. Domain adapters retain ownership of meaning, compatibility, grouping and truth.
 FlyDelta intervention history and SemiOracle search history never become one mixed corpus.
 
+Positive-only concept capture/synthesis creates no intervention observation, including
+UNKNOWN, and does not update these posteriors. Its persisted geometry diagnostics remain
+descriptive; a later actually executed/verified intervention uses the ordinary outcome path.
+
 ## Posterior and utility
 
 For weighted known/unknown counts, the core uses a Beta posterior for verifiability and

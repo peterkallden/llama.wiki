@@ -73,6 +73,20 @@ bounded, lean review contract; host-required fields, tool authority and repair
 semantics remain shared with JSON. This is a model-output codec, separate
 from the daemon's JSONL request/event transport.
 
+## Deferred values and host bindings
+
+`$alias.field` can defer scalar or structured values from an earlier step. The parser
+records the producer dependency; execution validates the actual observed value's type
+and bounds. Model-owned fields are checked before host materialization. For example,
+model `resource.read.id` becomes execution `uri`; that canonical call is checked against
+the execution schema rather than incorrectly checked again as model output.
+
+Continuation planning can use `phase pN` and failed-step `repair=r1` handles issued by
+the host. They do not grant authority or become persistent model-selected identifiers.
+Native and DSL paths retain the same semantics. HTTP can use an explicitly logged text
+fallback for supported DSL operations, with local validation and bounded regeneration;
+see [HTTP inference](HTTP-Inference).
+
 ## Source anchors
 
 - [Output dialect and repair contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-repair-contract.md)

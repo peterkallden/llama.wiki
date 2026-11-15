@@ -165,6 +165,32 @@ The provider recognizes declared response cursor shapes, or an explicit
 cursor parameter. Offset/page/link schemes do not acquire automatic collection support.
 The full bounded collection is stored as a resource and can use the ordinary chunk reader.
 
+## Operation result views and source lifetime
+
+Operation policy can declare `result_view` to project/rename JSON-pointer fields and
+bound an object or collection view. The full bounded source response remains the retained
+resource; pagination and validated candidate IDs remain host metadata. Declared transforms
+can reconstruct inverted-index text or select the first available URL; selecting a URL
+does not fetch it or establish that full text was read.
+
+`resource_scope` is `turn` by default or explicitly `session` for later turns/browser reuse.
+That does not grant project access. `materialize: resource` retains raw source; optional
+`dataset_if_tabular` still classifies the original rows. A flattened preview cannot make
+nested source data a valid dataset. Malformed pointers/transforms/limits fail at config
+load; incompatible fields and view truncation remain explicit.
+
+Other host operation controls include `parameter_prefixes` for declared path parameters
+(for example formatting a DOI as a DOI URL before encoding) and `required_any_parameters`
+for at least one scoping input, alongside any all-required inputs. Original arguments
+remain provenance; these rules do not choose a provider or infer user intent. The bootstrap
+helper accepts `--result-views-file` and `--parameter-prefixes-file`.
+
+`x-agent-pagination.initial_cursor` can declare a first-page marker only for opted-in bounded
+collection; it never replaces an explicit cursor/page position. Bundled anonymous OpenAlex
+methods now request one page. The source guide records authentication requirements beyond
+the first cursor page; an authenticated host can import a bounded multi-page method.
+The OpenAlex result views retain abstract/full-text-location metadata at session scope.
+
 ## Metadata before data: Eurostat example
 
 The starter method first imports the English TOC TSV, then resolves returned dataset

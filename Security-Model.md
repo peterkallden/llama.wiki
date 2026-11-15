@@ -134,6 +134,18 @@ authentication and provider-specific policy. Provider output is data to be
 validated; it cannot grant the provider access to local credentials or widen
 the originating caller's authority.
 
+## Generation endpoint and app-display boundaries
+
+An explicit [HTTP inference profile](HTTP-Inference) can send prompts, projected schemas
+and later tool results to a trusted remote model endpoint. Tools/resources remain local
+and host-authorized, but disclosure to that endpoint is a separate operator decision.
+Endpoint credentials use environment references; transport capability flags do not relax
+local schema or action validation.
+
+Unapproved drafts and review metadata are display state, not automatically accepted model
+history. Positive-only concept captures and graph descriptions also remain experimental
+or proposed material; neither can self-certify behavioral truth or grant authority.
+
 ## A practical reading order
 
 Use this page for the overall promise. Then follow the boundary that matches
@@ -158,8 +170,8 @@ the change or risk under review:
 
 ## Source home
 
-- [Host configuration and policy assembly](https://github.com/peterkallden/llama/tree/master/tools/agent/host)
-- [Caller policy and MCP authentication](https://github.com/peterkallden/llama/blob/master/tools/agent/mcp/agent-mcp-auth.h)
-- [Daemon scope binding](https://github.com/peterkallden/llama/blob/master/tools/agent/daemon/agent-daemon-scope.h)
-- [Tool contracts, catalog and authority boundary](https://github.com/peterkallden/llama/tree/master/common/agent/tooling)
-- [Sandbox contracts and fail-closed unavailable backend](https://github.com/peterkallden/llama/blob/master/common/agent/sandbox/sandbox-runtime.h)
+- [Host configuration and policy assembly](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/host)
+- [Caller policy and MCP authentication](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/mcp/agent-mcp-auth.h)
+- [Daemon scope binding](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/daemon/agent-daemon-scope.h)
+- [Tool contracts, catalog and authority boundary](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/common/agent/tooling)
+- [Sandbox contracts and fail-closed unavailable backend](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/sandbox/sandbox-runtime.h)

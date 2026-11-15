@@ -15,6 +15,7 @@
 - [Architecture](Architecture)
 - [Model Roles and Topology](Model-Roles-and-Topology)
 - [Model Profiles and Catalog](Model-Profiles-and-Catalog)
+  - [HTTP Inference](HTTP-Inference)
 - [Runtime State and Model Lifetimes](Runtime-State-and-Model-Lifetimes)
 - [Principles](Principles)
 
@@ -31,6 +32,7 @@
 - [Continuation and Checkpoints](Continuation-and-Checkpoints)
 - [Structured Generation and Repair](Structured-Generation-and-Repair)
 - [Host Verification and Repair](Host-Verification-and-Repair)
+- [Synthesis and Review](Synthesis-and-Review)
 - [Failure Model and Recovery](Failure-Model-and-Recovery)
 
 #### Tools and state
@@ -99,6 +101,7 @@
 #### Developer workflow
 
 - [Development Environment](Development-Environment)
+- [Development Methods](Development-Methods)
 - [Source Code Analysis](Source-Code-Analysis)
 - [Adding a Tool](Adding-a-Tool)
 - [Extending the Agent](Extending)

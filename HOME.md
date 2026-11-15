@@ -51,7 +51,7 @@ current evidence and qualifications.
 
 ## What it provides
 
-- Local inference through llama.cpp.
+- Local inference through llama.cpp, with optional explicitly configured [HTTP inference](HTTP-Inference).
 - Reflective, deliberate and research-oriented turns.
 - Host-controlled tools, capabilities and policy.
 - Persistent memory, plans, resources and generated artifacts.

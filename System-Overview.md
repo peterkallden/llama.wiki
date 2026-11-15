@@ -69,6 +69,9 @@ flowchart TD
 - [Thinking Modes](Thinking-Modes) — reflective, deliberate and research flows.
 - [Planning](Planning) — workflows, blueprints, procedures, plans and observations.
 - [Workflow Orchestration](Workflow-Orchestration) — capability envelopes, bounded graphs and continuations.
+- [Development Methods](Development-Methods) — dependency-ordered phases and bounded planner/review slices.
+- [HTTP Inference](HTTP-Inference) — explicit remote generation with local agent authority and services.
+- [Synthesis and Review](Synthesis-and-Review) — completion, partial evidence, blockers and unverified draft delivery.
 - [Host Verification and Repair](Host-Verification-and-Repair) — result requirements, evidence handles and bounded review.
 - [Project Context Graph](Project-Context-Graph) — scoped proposals and source follow-up.
 - [Source Code Analysis](Source-Code-Analysis) — semantic navigation and source-bound development receipts.

@@ -28,6 +28,14 @@ the same selected profile for a turn. The optional embedding model remains a
 retrieval provider outside the generation gate. See [Model Profiles and
 Catalog](Model-Profiles-and-Catalog).
 
+## HTTP generation is a separate execution backend
+
+An explicit HTTP profile uses the same turn-level selection/authorization model but sends
+generation to a server. It currently waits synchronously for a complete response, uses
+scalar batch fallback and cannot interrupt an in-flight call; the configured HTTP timeout
+bounds waiting. This does not add remote GPU scheduling, local KV sharing, FlyDelta model
+hooks or per-phase routing. See [HTTP inference](HTTP-Inference).
+
 ## Current async boundary
 
 The standard agent loop remains synchronous once it has entered a tool call:
@@ -97,9 +105,9 @@ session's state is owned by its lane.
 
 ## Source home
 
-- [Portable inference contract](https://github.com/peterkallden/llama/blob/master/common/agent/agent-inference.h)
-- [Inference and execution seams](https://github.com/peterkallden/llama/tree/master/tools/agent/runtime)
-- [Server-context inference host](https://github.com/peterkallden/llama/tree/master/tools/agent/runtime)
-- [Tool runtime async contract](https://github.com/peterkallden/llama/blob/master/common/agent/runtime/agent-tool-runtime.h)
-- [Tool provider async implementation](https://github.com/peterkallden/llama/blob/master/tools/agent/tooling/agent-tool-provider.cpp)
-- [Session lanes and pending operations](https://github.com/peterkallden/llama/blob/master/tools/agent/runtime/agent-runtime-session-manager.cpp)
+- [Portable inference contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/agent-inference.h)
+- [Inference and execution seams](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/runtime)
+- [Server-context inference host](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/runtime)
+- [Tool runtime async contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/runtime/agent-tool-runtime.h)
+- [Tool provider async implementation](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/tooling/agent-tool-provider.cpp)
+- [Session lanes and pending operations](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/runtime/agent-runtime-session-manager.cpp)

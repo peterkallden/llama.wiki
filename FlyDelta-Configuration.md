@@ -187,6 +187,38 @@ policy canary with bounded expansion/promotion permission. Use
 stricter generated policy. These permissions do not bypass independent evidence and
 activation gates; ordinary turns still resolve active-only.
 
+## Concept administration and experiment-only settings
+
+`flydelta.admit_concept` is host JSONL administration, not a model-callable tool. It needs
+authorized scope and actual baseline, verifier and existing WHERE resources:
+
+```json
+{
+  "command": "flydelta.admit_concept",
+  "namespace_id": "default",
+  "project_id": "example-project",
+  "session_id": "experiment-session",
+  "teaching_key": "concept-key",
+  "behavior_key": "behavior-key",
+  "task_fingerprint": "task-revision",
+  "baseline_ref": "<host-issued baseline resource URI>",
+  "verifier_ref": "<host-issued verifier resource URI>",
+  "where_origin_ref": "<host-issued WHERE resource URI>",
+  "synthesis_mode": "auto"
+}
+```
+
+Replace placeholders with authorized references. `synthesis_mode` accepts `auto`, `contrast`
+or `positive_only`. It persists admission and submits existing bounded jobs without
+fabricating behavioral evidence/transactions or granting activation. Positive-only extraction
+lacks control/negative arms; later intervention still uses its actual baseline and Oracle.
+
+Canonical model identity hashes all GGUF shards and actual default/tool templates, context
+and capture layout. Conservative tokenizer identity can reject equivalent tokenizers in
+different artifacts; hashing adds startup IO. Old captures retain their original identities.
+Coefficient sensitivity is an explicit C++ `common_flydelta_coefficient_search_config::sensitivity`
+setting, not a daemon JSON option. See [source admission contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-flydelta.md#positive-only-admission-execution-identity-and-recovery).
+
 ## Canary settings
 
 The `canary` object governs bounded deployment evaluation, not ordinary

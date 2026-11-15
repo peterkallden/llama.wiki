@@ -19,8 +19,9 @@ flowchart LR
 ```
 
 The diagram distinguishes components by responsibility, not necessarily by
-machine. In the current implementation the primary and embedding models are
-local model paths owned by one daemon host. An MCP-connected agent may run on a
+machine. The primary profile can now select a local backend or explicit HTTP text
+generation on another host. Embeddings remain a local host capability; configure that
+provider separately when retrieval needs it. An MCP-connected agent may run on a
 different host, but it is an independent agent runtime rather than another
 internal phase of the caller's runtime.
 
@@ -28,8 +29,8 @@ internal phase of the caller's runtime.
 
 | Role | Current configuration and implementation | Used for | Not used for |
 | --- | --- | --- | --- |
-| **Primary generative profile** | Legacy `model.path`, or a host-selected catalog profile pinned by the residency manager. | Chat, planning, reflection, research synthesis, structured regeneration and final responses for that turn. | Per-phase model selection or distributed generation routing. |
-| **Embedding model** | Optional `model.embedding_model`; when absent, the primary model is reused for embeddings. | Semantic memory and resource retrieval/indexing. | Producing plans, tool calls or user-facing answers. |
+| **Primary generative profile** | Legacy `model.path`, or a host-selected local/HTTP profile pinned for the turn. | Chat, planning, reflection, research synthesis, structured regeneration and final responses. | Automatic per-phase specialist routing. |
+| **Embedding model** | Local embedding provider, normally `model.embedding_model`; legacy local setups can reuse the primary model. HTTP has no remote embedding support. | Semantic memory and resource retrieval/indexing. | Producing plans, tool calls or user-facing answers. |
 | **Multimodal encoder/projector** | Optional model-side media component used by the server-context path. | Converting supported image/audio input into a form the primary model can consume. | A separate planner, second agent or general model router. |
 | **External agent** | Explicit inbound/outbound MCP configuration and bounded agent-to-agent tools. | Delegated `delegate_task`, `summarize` or `review_plan` work under the remote agent's own host policy. | Sharing a caller's credentials, stores, session lane, KV cache or unrestricted authority. |
 
@@ -73,6 +74,15 @@ until it has an equivalent hook. The system still does **not** route
 planning/research/final phases to different profiles. See [Model profiles and
 catalog](Model-Profiles-and-Catalog).
 
+## Remote inference and remote agents
+
+An [HTTP inference profile](HTTP-Inference) sends model-facing messages and schemas to a
+chat-completions server while local tools, resources, memory, graph and turn policy stay
+with the caller. A single remote profile serves the turn's planning/review/generation;
+there is no implicit per-phase specialist router. Sensitive projected tool results may
+cross that transport. Local capture, residual interventions and FlyDelta require an
+appropriate resident backend and are unavailable over HTTP.
+
 ## What agent-to-agent MCP is — and is not
 
 An MCP-connected `llama-agent` can be a useful specialist on another host. A
@@ -97,8 +107,7 @@ and profile contracts:
 
 - a mapping from runtime phase (`planning`, `research`, `reflection`, final
   response) to distinct model IDs;
-- applying a resolved profile or adapter overlay in the live loader;
-- remote inference endpoints or model hosts as direct phase backends;
+- automatic routing to a different remote/local profile for each internal phase;
 - a router that selects a model by task, capability, cost, latency or privacy;
 - shared distributed session state, KV cache or inference scheduling across
   hosts;
@@ -140,8 +149,8 @@ not be described as transparent multi-model inference.
 
 ## Source home
 
-- [Primary inference assembly: planner, executor and reflector share one inference instance](https://github.com/peterkallden/llama/blob/master/tools/agent/runtime/agent-runtime-assembly.cpp)
-- [Resident model/session ownership](https://github.com/peterkallden/llama/blob/master/tools/agent/runtime/agent-runtime-session.cpp)
-- [Daemon embedding-model provider](https://github.com/peterkallden/llama/blob/master/tools/agent/daemon/agent-daemon-runtime.cpp)
-- [Daemon model and embedding configuration](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md#container-persistence-and-model-mounts)
-- [Remote MCP and global inference scheduler plan](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-remote-mcp-scheduler-plan.md)
+- [Primary inference assembly: planner, executor and reflector share one inference instance](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/runtime/agent-runtime-assembly.cpp)
+- [Resident model/session ownership](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/runtime/agent-runtime-session.cpp)
+- [Daemon embedding-model provider](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/daemon/agent-daemon-runtime.cpp)
+- [Daemon model and embedding configuration](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md#container-persistence-and-model-mounts)
+- [Remote MCP and global inference scheduler plan](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-remote-mcp-scheduler-plan.md)

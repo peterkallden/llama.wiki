@@ -59,19 +59,54 @@ later case changes do not alter their evidence. See [Documents, reports and visu
 3. Create/open a case, attach authorized sources, then select a declared analysis method.
 4. Inspect coverage and source anchors before recording hypotheses or freezing a report.
 
-Document-only cases need no search connector/time window. Adding the first search
-connector establishes a case window. The nine method families cover identity,
+Document-only cases need no search connector/time window. Search connectors can also
+be used without a saved time filter. The nine method families cover identity,
 communication, event chains, integration traces, hypotheses, reports, actor relationships,
-narrative comparison and document provenance. Package revision v5 supplies executable
+narrative comparison and document provenance. The current package revision v11 supplies executable
 phase graphs with source inspection, optional preparation/acquisition and evidence-bound
 follow-up. Its stable filename still ends in `v1.json`; package revision controls semantics.
-Pinned v4 remains separate. The v5 source note records implementation awaiting verification.
+Pinned v4 remains separate. Older v5/v10 notes describe historical changes; current v11
+and report-workflow v12 behavior require their own verification.
 
 The implementation reuses ordinary workflows, data access, resource retention and MCP
 Apps. It is not a separate agent engine. Full document/mixed-source model quality remains
 an open verification area: the recorded 2026-10-25 model identity-analysis scenario did
 not complete successfully, despite passing deterministic checks and a separate retained
 Elasticsearch case/report restart/browser scenario.
+
+## Acquisition pages, source identity and saved scope
+
+Connector IDs are distinct from dataset handles such as `d1`. Source-kind schema metadata
+projects only authorized connectors, and execution checks live configuration. Unknown
+IDs produce validation failure; known unauthorized sources produce policy denial. With
+no connector, resource-backed investigation remains possible.
+
+`investigate.collect` stores events, immutable evidence and a `search_collection` receipt
+atomically per case revision. Repeating a page reuses its receipt without another query,
+write or revision. Issued cursors bind query, source version and scope; retries retain
+query parameters/key. A new `idempotency_key` explicitly starts fresh acquisition. Responses
+separate published revision from informational current revision and expose more-data,
+coverage, next-cursor and reuse state.
+
+Elasticsearch/OpenSearch paging uses live offsets ordered by the configured time field.
+It does not pin a point-in-time snapshot; equal timestamps and source changes can affect
+boundaries. Exhausted query rows do not imply exhaustive or stable source coverage.
+
+Saved zero/zero time bounds mean no filter. Per-query bounds can temporarily override
+that filter. `investigate.case.update_scope` saves a requested window against the expected
+revision, preserves earlier evidence/reports and resets search completeness. Changed
+filters cannot reuse incompatible page cursors. Acquisition can begin from a machine,
+another identifier, time-only or a bounded unfiltered page; a person is not required.
+
+Selected-case context refreshes along the same plan's successful publication chain;
+external writes cause conflict rather than automatic rebase. UTC formatting retains
+original epoch evidence and unknown-time limits. A selected graph neighborhood and
+case-wide relation count remain different coverage measures.
+
+Report workflow v12 can compare/update requested scope and compose a new revision, with
+declared review mutations for unfinished work. No-change updates/repeated reads remain
+bounded. Saved, coverage-limited and review-approved are independent report states; see
+[Synthesis and review](Synthesis-and-Review).
 
 ## Source anchors
 

@@ -28,7 +28,7 @@ status and coverage. Selectors bind a transition or registered tool, preserving 
 identity across retries. Package schema 2 prevents older importers silently dropping
 these obligations.
 
-Dataset analysis/quality revision v4 in starter package v37 adds
+Dataset analysis/quality revision v4, introduced in starter package v37, adds
 `result_contracts: {"statistics.describe": "statistics.describe.v1"}`. For that operation,
 the existing selection inference independently interprets the original request into
 `analysis-result.v1`: dataset, columns, measures, grouping and requested coverage.
@@ -58,11 +58,28 @@ Cancellation, invalid format, denied policy, exhausted budget and absent continu
 retain separate failure meanings. Unaccepted outputs do not become successful learning
 examples.
 
+Terminal workflows can now declare a separate `review_only` choice for evidence repair
+while the task is active. Its reachable path uses authorized reads unless an exact
+transition opts into `review_mutation_allowed`. This permits declared repair of unfinished
+scope/report work, with normal policy/CAS/budget checks; it does not reopen accepted plans.
+An answer-review round is refunded only after executable repair is admitted, followed by
+a fresh verdict. Descriptive `next_action` alone is not executable repair.
+
+`continuation-context.v1` exposes remaining execution/tool/step/revision capacity and typed
+failures to ordinary and phased planning. Unchanged retries need explicit eligibility;
+non-retryable failures cannot be reset by assigning a new step ID. Declared no-progress
+metadata and bounded repeated-read checks can trigger one reconsideration of the existing
+choice. A limit preserves mandatory work and returns unfinished status.
+
 The compact evidence projection prioritizes successful observations and preserves whole
 facts, explicit empty/null values, reference identity and omission markers. Host checks
 use canonical structured results, not that rendered prose. Consistent requirements,
 arguments and results still do not prove the model understood the user's intended source
 or every sentence of free prose.
+
+See [Synthesis and review](Synthesis-and-Review) for the shared completion contract,
+persistent issue checklist, excerpt assessments and separate unapproved draft delivery.
+See [Development methods](Development-Methods) for dependency-ordered phase repair.
 
 ## Verification boundary
 

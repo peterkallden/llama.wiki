@@ -19,7 +19,7 @@ for dates, commits, test counts and exit decisions.
 
 ## Recent branch evidence and gaps
 
-The 2026-11-01 wiki review reads source through `2a1fa2098`; it runs no build, model,
+The 2026-11-15 wiki review reads source through `152654552`; it runs no build, model,
 browser or functional smoke. Current documentation includes both historical results
 and authored checks, so dates and revisions matter:
 
@@ -34,6 +34,13 @@ Later code has layer-local concept capture, restored continuation, calibrated TF
 adaptive context allocation beyond the FlyDelta snapshot. Historical passes cannot certify
 those additions. A test's source presence, trace-enabled process exit or successful
 tool execution must not be reported as semantic task success or learned model improvement.
+
+The current span additionally adds HTTP generation, phase methods, prior-work evidence
+reuse, text progress, file watching, synthesis/review delivery, positive-only concepts and
+coefficient sensitivity. Their source notes distinguish prepared fixtures and model-free
+integration from live results. No compilation, CTest, browser or model run is performed
+for this wiki update. Documentation links, examples and patch consistency are checked
+separately; those checks cannot certify runtime behavior or remote provider availability.
 
 ## How to interpret the status
 

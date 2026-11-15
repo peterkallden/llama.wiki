@@ -95,6 +95,16 @@ Source: [Template library setup and lifecycle](https://github.com/peterkallden/l
 Related pages: [Configuration and Capabilities](Configuration-and-Capabilities),
 [Persistence](Persistence), [Compact Contracts and Model Projections](Compact-Contracts-and-Model-Projections), and [Security Model](Security-Model).
 
+## Current starter revisions
+
+The current shared starter package is v49. Its development methods use phased ordinary
+planning; older current one-action development definitions have been removed, while
+authorized historical library receipts/tasks remain retained. Built-in fallback omits
+development methods, so load the JSON library explicitly. Investigation's stable `v1.json`
+filename currently contains package v11; its report method can have its own v12 workflow
+revision. Package filenames, package versions and individual definition revisions are
+separate identities. See [Development methods](Development-Methods).
+
 ## Source home
 
 - [Bootstrap package contract](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/agent-bootstrap.h)

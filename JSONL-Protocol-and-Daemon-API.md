@@ -234,16 +234,26 @@ terminal service condition.
   every transport.
 
 The copyable request sequence is
-[`agent-daemon-requests.jsonl`](https://github.com/peterkallden/llama/blob/master/docs/examples/agent-daemon-requests.jsonl).
+[`agent-daemon-requests.jsonl`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/examples/agent-daemon-requests.jsonl).
 The implementation source is
-[`agent-daemon-jsonl-protocol`](https://github.com/peterkallden/llama/tree/master/tools/agent/daemon)
+[`agent-daemon-jsonl-protocol`](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/daemon)
 and the detailed operational guide is
-[`agent-daemon-usage.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md).
+[`agent-daemon-usage.md`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md).
+
+## Additive review and experiment results
+
+Turn responses can retain `unverified_draft` and `review_progress` for unfinished work;
+these do not make `ok: false` successful. Blocked, budget-paused and accepted partial
+answers have distinct lifecycle meaning. See [Synthesis and review](Synthesis-and-Review).
+
+Authorized administration now also includes `flydelta.admit_concept`, which binds
+existing scoped baseline/verifier/WHERE references to experimental capture/synthesis jobs.
+It is not a public model tool or an activation command; see [FlyDelta configuration](FlyDelta-Configuration).
 
 ## Source home
 
-- [Transport-neutral JSONL envelope](https://github.com/peterkallden/llama/blob/master/common/agent/protocol/agent-jsonl.h)
-- [Daemon JSONL command protocol](https://github.com/peterkallden/llama/blob/master/tools/agent/daemon/agent-daemon-jsonl-protocol.h)
-- [TCP JSONL adapter](https://github.com/peterkallden/llama/blob/master/tools/agent/daemon/agent-daemon-tcp.cpp)
-- [Unix-socket JSONL adapter](https://github.com/peterkallden/llama/blob/master/tools/agent/daemon/agent-daemon-unix.cpp)
-- [Daemon dispatcher and service](https://github.com/peterkallden/llama/tree/master/tools/agent/daemon)
+- [Transport-neutral JSONL envelope](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/common/agent/protocol/agent-jsonl.h)
+- [Daemon JSONL command protocol](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/daemon/agent-daemon-jsonl-protocol.h)
+- [TCP JSONL adapter](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/daemon/agent-daemon-tcp.cpp)
+- [Unix-socket JSONL adapter](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/tools/agent/daemon/agent-daemon-unix.cpp)
+- [Daemon dispatcher and service](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/tools/agent/daemon)
