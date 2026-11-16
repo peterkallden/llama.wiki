@@ -38,6 +38,7 @@
 #### Tools and state
 
 - [Tools and Capabilities](Tools-and-Capabilities)
+  - [Tool Reference](Tool-Reference)
 - [Configuration and Capabilities](Configuration-and-Capabilities)
 - [Resources and Artifacts](Resources-and-Artifacts)
 - [Chunking and Resource Processing](Chunking-and-Resource-Processing)

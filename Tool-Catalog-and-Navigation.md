@@ -1,5 +1,8 @@
 # Tool Catalog and Navigation
 
+For which tools exist and what they do, see [Tool reference](Tool-Reference).
+This page explains how an authorized catalog becomes the model's navigation view.
+
 The tooling path has several distinct concepts:
 
 ```mermaid

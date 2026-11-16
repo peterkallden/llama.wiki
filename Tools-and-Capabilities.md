@@ -12,6 +12,10 @@ happen before dispatch, including on provider paths.
 The host can intentionally expose no tool, a restricted profile or a broader
 configured profile; absence is safer than an implicit fallback.
 
+For the complete built-in inventory, see [Tool reference](Tool-Reference): 104 definitions
+in 23 name families at the reviewed source revision, with purpose, principal arguments,
+results and family-level requirements. Configured MCP/OpenAPI tools extend that list.
+
 ## Tool providers
 
 The provider is the boundary that supplies tool definitions and knows how to

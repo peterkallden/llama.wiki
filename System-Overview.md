@@ -85,6 +85,7 @@ flowchart TD
 - [Structured Generation and Repair](Structured-Generation-and-Repair)
 - [Failure Model and Recovery](Failure-Model-and-Recovery)
 - [Tools and Capabilities](Tools-and-Capabilities)
+- [Tool Reference](Tool-Reference) — complete built-in inventory, inputs, results and availability requirements.
 - [Compact Contracts and Model Projections](Compact-Contracts-and-Model-Projections)
 - [Tool Catalog and Navigation](Tool-Catalog-and-Navigation)
 - [Typed Bindings and Observations](Typed-Bindings-and-Observations)
