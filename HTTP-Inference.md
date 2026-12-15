@@ -93,6 +93,13 @@ Images/audio, remote embeddings, local overlays, FlyDelta capture/interventions,
 teacher-forced scoring, residual patching and device diagnostics are unsupported. The
 batch API uses scalar fallback; it does not establish physical server batching.
 
+## Android integration
+
+The Android embedded host now offers saved HTTPS generation profiles through its platform
+transport and Keystore-backed credentials, separately from its Server web view. Its tools,
+resource catalog and research checkpoints remain app-owned. This does not imply remote
+embeddings or automatic installation of the desktop starter library. See [Android integration](Android-Integration).
+
 ## Source anchors
 
 - [Setup, generation options and limitations](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-http-inference.md)

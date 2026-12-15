@@ -4,7 +4,7 @@
 | --- | --- |
 | Linux daemon/CLI | Primary CI-compatible host and packaging path. |
 | Windows daemon/CLI | Debug, package and service-oriented development path. |
-| Android example | Embedded native `Service` host: one local GGUF model, CPU/optional Vulkan, SQLite state, events, cancellation and HTTPS MCP. |
+| Android example | Embedded `Service`: local GGUF or HTTPS generation, persistent SQLite/resource/research state, events and MCP; separate remote server web view. |
 | [Web example](Web-Client) | Vue/TypeScript workspace plus HTTP/SSE adapter: projects/chats, resources, data/workflow inspection, documents, graphs and MCP Apps. |
 
 Inference backends are selected by the normal llama.cpp build configuration;
@@ -12,7 +12,7 @@ agent packaging includes CPU and optional CUDA/Vulkan variants where the
 workflow supports them.
 
 The Android example intentionally keeps an embedded, local profile: it does
-not enable Cozo, standalone daemon transports, the resident multi-model loader,
+not enable Cozo, standalone daemon transports, a multi-model residency pool,
 external processors or external sandbox backends. Its Activity is a client of
 `AgentRuntimeService`, which owns the single native worker queue and JNI bridge
 to the common runtime. See [Android Integration](Android-Integration) for the

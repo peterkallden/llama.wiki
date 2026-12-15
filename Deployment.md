@@ -15,7 +15,7 @@ different stability, configuration and support expectations.
 | Versioned service on Linux | Release tarball, Debian package or release container | A reproducible agent build with recorded backend and build metadata |
 | Versioned service on Windows | Release ZIP or MSI | Native Windows binaries for CPU, CUDA or Vulkan |
 | Local development and integration testing | Source build or development package | Debugging, CTest, model-free smokes and package validation |
-| Embedded local Android application | Android example and its development CI artifact | One app-owned embedded daemon runtime, SQLite state and optional Vulkan; not a standalone daemon deployment or release APK |
+| Embedded Android application | Android example and its development CI artifact | One app-owned runtime with local GGUF or HTTPS generation, persistent SQLite/resource/research state; not a standalone daemon or release APK |
 | Isolated tool execution | A configured Docker/Podman, Kubernetes or LXC backend | A tool-operation boundary, separate from where the daemon runs |
 
 The agent can run embedded in another host or as a foreground daemon. For a
@@ -52,7 +52,7 @@ Available release forms are:
   image.
 
 The CUDA Debian package declares the matching CUDA runtime dependency
-(`cuda-cudart-13-3` in the current release line), but it cannot provide an
+(`cuda-cudart-13-4` in the reviewed source release configuration), but it cannot provide an
 NVIDIA driver or GPU. Select the CUDA artifact only for hosts with a compatible
 driver and device; CI's CUDA stub is a package/test accommodation, not evidence
 of usable GPU inference.
@@ -60,9 +60,9 @@ of usable GPU inference.
 Start from [Agent releases](https://github.com/peterkallden/llama/releases).
 The authoritative agent distribution overview, artifact naming and backend
 labels are maintained in
-[`docs/agent/README.md`](https://github.com/peterkallden/llama/blob/master/docs/agent/README.md).
+[`docs/agent/README.md`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/README.md).
 The package-generation details are in the
-[agent release workflow](https://github.com/peterkallden/llama/blob/master/.github/workflows/agent-release.yml).
+[agent release workflow](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/.github/workflows/agent-release.yml).
 
 ### Linux release installation
 
@@ -78,9 +78,9 @@ filesystem layout is managed by the operator. In either case:
    the daemon.
 
 The source package layout, package variants and service unit are visible in
-[`debian`](https://github.com/peterkallden/llama/tree/master/debian), while
+[`debian`](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/debian), while
 the operational configuration is described in
-[Agent daemon usage](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md).
+[Agent daemon usage](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md).
 
 ## Configuration bootstrap
 
@@ -92,11 +92,11 @@ reviewable starting point and keep tokens, keys and provider secrets outside
 the file when the deployment allows it.
 
 The complete instructions and option behavior are in
-[Agent daemon usage: Bootstrap a first configuration](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md#bootstrap-a-first-configuration).
+[Agent daemon usage: Bootstrap a first configuration](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md#bootstrap-a-first-configuration).
 The source helpers are:
 
-- [Linux/macOS Bash helper](https://github.com/peterkallden/llama/blob/master/scripts/agent-config-bootstrap.sh)
-- [Windows PowerShell helper](https://github.com/peterkallden/llama/blob/master/scripts/agent-config-bootstrap.ps1)
+- [Linux/macOS Bash helper](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/scripts/agent-config-bootstrap.sh)
+- [Windows PowerShell helper](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/scripts/agent-config-bootstrap.ps1)
 
 For external integrations, keep provider entries in a reviewed `tools.include_dir`
 and use the provider bootstrap helper to create a single MCP or OpenAPI fragment
@@ -105,14 +105,14 @@ from a local specification or discover one from a small fixed set of common
 paths; discovery never follows redirects. Family descriptions belong in the
 main configuration because one family can span providers. See [OpenAPI
 Providers](OpenAPI-Providers) and the
-[configuration-fragment guide](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-config-fragments.md).
+[configuration-fragment guide](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-config-fragments.md).
 
 Release packages install the helper with the agent binaries. On Debian/Ubuntu
 it is installed under `/usr/sbin`; on Windows the package contains the
 PowerShell helper under its `bin` directory. The Docker entrypoint uses the
 same bootstrap concept to create `/etc/llama-agent/config.json` only when that
 file is absent; an existing configuration is left unchanged. See
-[Agent daemon usage: container persistence and model mounts](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md#container-persistence-and-model-mounts)
+[Agent daemon usage: container persistence and model mounts](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md#container-persistence-and-model-mounts)
 for the container-specific behavior.
 
 ### Windows release installation
@@ -127,9 +127,9 @@ Windows is currently a native package and development path, not a systemd
 deployment path. Start the daemon under the chosen Windows service/process
 supervisor and keep its configuration, model paths, logs and persistent stores
 outside the package directory. The Windows build and package prerequisites are
-documented in [Agent Build](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-build.md),
+documented in [Agent Build](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-build.md),
 and the packaging implementation is in the
-[Windows release job](https://github.com/peterkallden/llama/blob/master/.github/workflows/agent-release.yml#L500).
+[Windows release job](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/.github/workflows/agent-release.yml#L500).
 
 ## Development deployment
 
@@ -140,17 +140,17 @@ image is published separately. These artifacts may be useful for integration
 testing, but a release deployment should use a tagged release artifact or a
 versioned release image.
 
-The corresponding workflows are [development archive](https://github.com/peterkallden/llama/blob/master/.github/workflows/agent-package-archive.yml),
-[Debian package](https://github.com/peterkallden/llama/blob/master/.github/workflows/agent-package-debian.yml),
-[Windows package](https://github.com/peterkallden/llama/blob/master/.github/workflows/agent-package-windows.yml)
-and [development container image](https://github.com/peterkallden/llama/blob/master/.github/workflows/agent-container-images.yml).
+The corresponding workflows are [development archive](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/.github/workflows/agent-package-archive.yml),
+[Debian package](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/.github/workflows/agent-package-debian.yml),
+[Windows package](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/.github/workflows/agent-package-windows.yml)
+and [development container image](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/.github/workflows/agent-container-images.yml).
 
 For a reproducible local development setup:
 
-- configure and build with [Agent Build and Development Guide](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-build.md);
+- configure and build with [Agent Build and Development Guide](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-build.md);
 - use the Debug or RelWithDebInfo profile for diagnostics and contract tests;
 - use `llama-agent-build-pack` to validate the install tree;
-- use [Agent daemon: configuration and startup](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md)
+- use [Agent daemon: configuration and startup](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md)
   for bootstrap, foreground daemon, JSONL, MCP and readiness checks;
 - use the [CI and Packaging](CI-and-Packaging) page to understand which
   workflow signal a development artifact represents.
@@ -169,17 +169,17 @@ generic llama.cpp Docker guide. The agent image is assembled from a verified
 agent package and provides the daemon, optional web adapter and persistent
 mount points:
 
-- [`docker/agent/Dockerfile`](https://github.com/peterkallden/llama/blob/master/docker/agent/Dockerfile)
+- [`docker/agent/Dockerfile`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docker/agent/Dockerfile)
   — release/development image construction;
-- [`agent-config.docker.example.json`](https://github.com/peterkallden/llama/blob/master/docker/agent/agent-config.docker.example.json)
+- [`agent-config.docker.example.json`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docker/agent/agent-config.docker.example.json)
   — release-oriented container configuration;
-- [`agent-config.docker.dev.json`](https://github.com/peterkallden/llama/blob/master/docker/agent/agent-config.docker.dev.json)
+- [`agent-config.docker.dev.json`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docker/agent/agent-config.docker.dev.json)
   — development configuration;
-- [`entrypoint.sh`](https://github.com/peterkallden/llama/blob/master/docker/agent/entrypoint.sh)
+- [`entrypoint.sh`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docker/agent/entrypoint.sh)
   — configuration bootstrap and process startup;
-- [Agent container image workflow](https://github.com/peterkallden/llama/blob/master/.github/workflows/agent-container-images.yml)
+- [Agent container image workflow](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/.github/workflows/agent-container-images.yml)
   — how verified development and release packages become published images;
-- [Agent daemon usage: container persistence and model mounts](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md#container-persistence-and-model-mounts)
+- [Agent daemon usage: container persistence and model mounts](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md#container-persistence-and-model-mounts)
   — image tags, run examples, ports, volumes and environment overrides.
 
 The important persistent paths are:
@@ -195,6 +195,40 @@ Running the daemon in a container does not automatically sandbox a child tool
 operation. Select and authorize the tool sandbox backend separately. See
 [Sandbox and Execution](Sandbox-and-Execution) and
 [Sandbox and Deployment](Sandbox-and-Deployment).
+
+## GPU access in agent containers
+
+Choose the matching CPU/CUDA/Vulkan image, expose the intended device and configure
+generation offload. Device access and `runtime.n_gpu_layers` are independent requirements.
+Examples from the checked-in release setup, with models mounted read-only:
+
+```sh
+docker run --rm --gpus all \
+  -e LLAMA_AGENT_MODE=daemon -e LLAMA_AGENT_GPU_LAYERS=99 \
+  -v "$PWD/models:/models:ro" \
+  ghcr.io/peterkallden/llama/llama-agent:cuda13-amd64-latest
+```
+
+```sh
+podman run --rm --device nvidia.com/gpu=all \
+  -e LLAMA_AGENT_MODE=daemon -e LLAMA_AGENT_GPU_LAYERS=99 \
+  -v "$PWD/models:/models:ro" \
+  ghcr.io/peterkallden/llama/llama-agent:cuda13-amd64-latest
+```
+
+CUDA needs a compatible host driver and configured NVIDIA container runtime/toolkit;
+Podman's example uses CDI. Add deployment-specific config, data mounts and networking.
+These are floating image tags; choose a versioned artifact for a reproducible installation.
+For Intel/AMD Vulkan, expose the intended `/dev/dri/renderD*` node and its numeric group
+so the container user can open it. Mesa Vulkan drivers in the image do not establish
+NVIDIA Vulkan support, which also needs the appropriate NVIDIA ICD/driver libraries.
+
+`LLAMA_AGENT_GPU_LAYERS` applies only when the release entrypoint creates a missing config.
+For existing/mounted configs set `runtime.n_gpu_layers` in the file; development images
+also have their own copied first-start config. Default is zero, and this project's bootstrap
+uses non-negative `99` as the full-offload request convention. Inspect actual startup and
+model execution on the intended device before claiming GPU use. See the [complete GPU
+container guide](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/README.md#gpu-access-in-release-containers).
 
 ## Optional adaptation worker deployment
 
@@ -259,9 +293,9 @@ resource metadata.
 
 ## Related documentation
 
-- [Agent documentation](https://github.com/peterkallden/llama/tree/master/docs/agent)
-- [Agent Build and Development Guide](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-build.md)
-- [Agent daemon: configuration and startup](https://github.com/peterkallden/llama/blob/master/docs/agent/agent-daemon-usage.md)
+- [Agent documentation](https://github.com/peterkallden/llama/tree/kallden/agent-model-adaptation/docs/agent)
+- [Agent Build and Development Guide](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-build.md)
+- [Agent daemon: configuration and startup](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-daemon-usage.md)
 - [CI and Packaging](CI-and-Packaging)
 - [Sandbox and Deployment](Sandbox-and-Deployment)
 - [Network Security](Network-Security)

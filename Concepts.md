@@ -28,6 +28,8 @@ This page defines the vocabulary used throughout the llama-agent wiki.
 | Review checklist | Persistent blocking issues, advisory notes and scoped excerpt assessments. |
 | Unverified draft | Separately labelled display artifact from unsuccessful review, excluded from accepted conversation history. |
 | Prior-work checkpoint | Version/fingerprint-bound predecessor context for a new authorized turn and successor plan. |
+| Source currentness | Bounded comparison of a submitted source revision with the authorized host's current source; distinct from claim truth and complete coverage. |
+| Recirculation pass | Experimental same-token A/rewind/B sequence that reads out A logits and retains B's patched KV for later tokens. |
 
 The important distinction is authority: the model can propose a tool call, but
 only the host-resolved tool view can authorize and execute it.

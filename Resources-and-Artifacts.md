@@ -88,10 +88,11 @@ flowchart LR
 ```
 
 The metadata catalog stores the descriptor and its authority-relevant context;
-the blob store stores opaque bytes. Today the catalog is either in-memory or
+the blob store stores opaque bytes. In the generic daemon the catalog is either in-memory or
 Cozo-backed. Persistent blobs are normally stored on the filesystem. SQLite is
-not currently a resource metadata backend, and S3 blob storage is declared as
-a future option rather than an implemented one.
+not currently a generic daemon metadata selector. Android explicitly composes a dedicated
+SQLite descriptor catalog with filesystem blobs so scoped handles can survive restart.
+S3 remains a declared future blob option, not an implemented backend.
 
 This split makes it possible to choose a durable blob location without giving
 the model direct path access. It also means operators must back up and delete

@@ -102,9 +102,10 @@ is not selected. This permits an in-memory setup for development, a SQLite
 setup for a local installation, or another supported backend without changing
 the runtime's public responsibilities.
 
-Resource persistence has a separate composition: a metadata catalog is paired
-with an independent blob store. SQLite is not yet a metadata-catalog option;
-the durable profile is Cozo metadata plus filesystem blobs. See
+Resource persistence pairs a metadata catalog with an independent blob store. The
+generic daemon's durable profile remains Cozo metadata plus filesystem blobs. Android
+now composes a dedicated SQLite catalog and the shared research-host persistence seam;
+this does not add a generic desktop SQLite metadata selector. See
 [Storage Backends and Capabilities](Storage-Backends-and-Capabilities) for the
 capability matrix and the remaining parity work.
 

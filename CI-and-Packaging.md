@@ -39,6 +39,13 @@ See the [current build guide](https://github.com/peterkallden/llama/blob/kallden
 
 ## Runtime packaging and verification scope
 
+Current source release packaging uses CUDA 13.4 and `cuda-cudart-13-4` for its Debian
+CUDA variant; short artifact labels remain `cuda13`. Exact backend versions belong in
+each package's manifest. Debian and Windows manifests now have backend-qualified names
+so collecting CPU/CUDA/Vulkan artifacts cannot overwrite one variant's provenance.
+Build prerequisites include XML and cmark-gfm extensions; Windows provisioning and
+portable test/link corrections in this span are source changes, not a new CI pass record.
+
 The development archive now retains the exact Cozo runtime library name recorded by the
 linker as well as the stable alias; the library may lack a SONAME. The dev image includes
 the XML runtime dependency and a compatible installed documentation path for examples.

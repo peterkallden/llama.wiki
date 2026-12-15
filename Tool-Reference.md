@@ -1,7 +1,7 @@
 # Tool reference
 
 This reference inventories **104 built-in tool definitions in 23 name families**, checked
-against `kallden/agent-model-adaptation` at `851f817f2` (2026-11-16). It describes the
+against `kallden/agent-model-adaptation` at `8ff74d80ad` (2026-12-15). It describes the
 catalog, not a promise that all tools are executable in a particular installation.
 Configured MCP tools and OpenAPI operations extend this inventory dynamically.
 
@@ -34,7 +34,7 @@ incomplete coverage is explicit. Snapshots require resource storage for retained
 | Tool | Purpose | Principal inputs | Result |
 | --- | --- | --- | --- |
 | `repository.list` | Browse a directory tree. | Optional `path`, `depth`. | Bounded entries. |
-| `repository.search` | Find text in the worktree. | `query`; optional path/result limit. | Matches and coverage/stop reason; Git ignores apply when available. |
+| `repository.search` | Find text in the worktree. | `query`; optional path/result limit and `context_lines` 0-5. | Matches, optional numbered context and coverage/stop reason. |
 | `repository.read` | Inspect source lines. | `path`; optional line interval. | Whole-line page, exact-byte SHA-256 and next-line/coverage metadata. |
 | `repository.snapshot` | Retain a source baseline. | No model arguments. | Immutable manifest/file resources, revision and completeness. |
 | `repository.diff` | Inspect changes against HEAD. | Optional path, `include_untracked`, byte limit. | Bounded diff/previews and omissions. |
@@ -54,7 +54,7 @@ unknown even after watched-file delivery. See [Source code analysis](Source-Code
 | `code.inspect` | Check analysis readiness. | Optional repository-relative `path`. | Provider, compilation database, watcher and capability status. |
 | `code.refresh` | Reconcile inputs and refresh the semantic session. | No model arguments. | Refresh/sync status; does not compile or prove indexing finished. |
 | `code.symbols` | Find definitions. | `symbol`; optional `path_hint`, result limit. | Semantic locations or labelled text matches. |
-| `code.references` | Find uses of a symbol. | `symbol`, definition location or path/line hints. | Bounded references and provenance/coverage. |
+| `code.references` | Find uses of a symbol. | `symbol`, source location; optional `include_context`. | References, source observations and optional excerpts/enclosing-function metadata. |
 | `code.calls` | Inspect immediate callers/callees. | `symbol`, source location, optional direction/limit. | One-hop relationships and graph projection. |
 | `code.impact` | Explore a call neighborhood. | `symbol`, source location, direction/depth/node/edge limits. | Bounded multi-hop graph, limitations and continuations. |
 
@@ -84,7 +84,7 @@ snapshot checks; they are not arbitrary filesystem access.
 | --- | --- | --- | --- |
 | `workspace.list` | Browse workspace entries. | Optional `path`, `depth`. | Bounded tree. |
 | `workspace.read` | Read workspace text. | `path`, optional line interval. | Whole-line page and continuation/coverage. |
-| `workspace.search` | Search workspace text. | `query`, optional path/result limit. | Matches with partial-coverage status. |
+| `workspace.search` | Search workspace text. | `query`, optional path/result limit and `context_lines` 0-5. | Matches/context with partial-coverage status. |
 | `workspace.patch` | Apply bounded line edits. | `path`, `operations`; hash/snapshot binding when supplied. | Change result and retained before/after receipt when configured. |
 
 ### development: execute declared build/test targets
@@ -105,6 +105,10 @@ use a post-change snapshot to evaluate a patch. See [Development methods](Develo
 Requires a configured project and the current Cozo graph backend. Proposals remain
 unverified; write/proposal policy is separate from read availability. Revision/version
 checks protect updates. See [Project context graph](Project-Context-Graph).
+
+Proposal endpoints, assertions and descriptions can include bounded structured `sources`.
+Authorized graph reads can report per-source revision currentness, separately from claim
+truth. Code responses supply before/after source observations; neither freezes source bytes.
 
 | Tool | Purpose | Principal inputs | Result |
 | --- | --- | --- | --- |

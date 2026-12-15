@@ -40,6 +40,11 @@ established contrastive, low-rank and bounded-search ideas with a distinct
 host-verified lifecycle for evidence, reuse, canary evaluation and activation;
 it remains experimental and is never an implicit model change.
 
+[Tokenwise recirculation](Tokenwise-Recirculation) is a separate, opt-in CPU experiment:
+it replays a token with deep-to-shallow representation feedback and retains the replayed
+KV history for later tokens. Small-model correctness/proxy measurements are recorded;
+general quality benefit and production integration are not established.
+
 ## Current status
 
 **Conditional beta.** Core runtime, tools, daemon, MCP and storage contracts
@@ -93,7 +98,7 @@ phases, tool semantics, events and bounded continuation.
 | --- | --- | --- |
 | Linux | Supported development host | CI and package workflows exist. |
 | Windows | Supported development host | Debug and package workflows exist. |
-| Android | Development example | Embedded daemon Service with one local model, SQLite state, HTTPS MCP, arm64 CPU/optional Vulkan and emulator smoke; not a standalone daemon or release package. |
+| Android | Development example | Embedded Service with local GGUF or HTTPS generation, persistent SQLite resources/research, MCP and a separate server web view; not a standalone daemon or release package. |
 | [Web](Web-Client) | Example client/adapter | Projects/chats, resource/data views, documents, reports and MCP Apps over daemon HTTP/SSE. |
 
 ## Releases

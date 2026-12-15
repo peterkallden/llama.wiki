@@ -113,5 +113,6 @@ flowchart TD
 - [Sandbox and Execution](Sandbox-and-Execution)
 - [Hosts and Clients](Platforms-and-Clients)
 - [Web Client](Web-Client) — example application views, user flows and daemon integration.
+- [Tokenwise Recirculation](Tokenwise-Recirculation) — isolated experimental same-token replay, KV dependencies and measurement limits.
 
 The detailed architecture reference is [`docs/agent/agent-runtime.md`](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/docs/agent/agent-runtime.md).

@@ -97,6 +97,14 @@ Stdio and HTTP transports are supported in the current agent tooling. The
 remote MCP scheduler remains bounded and its future work includes broader
 capability parity and lane-aware inference scheduling.
 
+## Remote resource acquisition
+
+Android now uses the shared host materializer to acquire authorized resource links from
+remote results into local session storage. It validates complete resource identity/size
+and hashes for paged reads, with 16-link/10-MiB/64-page limits per result. Partial remote
+bytes cannot masquerade as a complete local resource, and larger acquisition is not yet
+resumable. This is separate from later research chunk processing; see [Android integration](Android-Integration).
+
 ## Canonical result envelope
 
 Canonical result schemas now drive MCP `outputSchema` and the actual success payload

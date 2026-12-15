@@ -147,6 +147,7 @@
 
 ### Experimental research
 
+- [Tokenwise Recirculation](Tokenwise-Recirculation)
 - [Vulkan research](Vulkan-Research)
   - [ASTC-backed Vulkan weights](ASTC-Vulkan)
     - [Current recommended research path](ASTC-Vulkan-Current-Path)

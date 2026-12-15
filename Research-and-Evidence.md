@@ -85,10 +85,15 @@ policy denial, cancellation and execution errors do not become partial success. 
 ## Persistent research and publication
 
 Research identity is project-owned when a project is active and session-owned otherwise.
-Each chat retains its own draft against a published revision. Cozo compare-and-swap
+Each chat retains its own draft against a published revision. Backend compare-and-swap
 publication rejects stale drafts without discarding them; `research.workspace.publish`
 is confirmation-gated. Resume retains cumulative history and grants only a new bounded
 increment for the current turn, rather than resetting consumed work to zero.
+
+The host preparation/checkpoint/persistence path is now shared by the daemon and Android.
+SQLite implements research draft/revision indexes, while immutable payloads remain in
+the resource store. Android's persistent catalog/blobs complete that composition; this
+does not grant Cozo-equivalent analytical tools. See [Storage capabilities](Storage-Backends-and-Capabilities).
 
 Routing and continuation preserve draft identity/base revision and the latest checkpoint,
 including after answer verification/reopening. Only daemon persistence advances the draft

@@ -36,6 +36,33 @@ plus safe provider-failure details when a later expansion fails. Continuations e
 arguments for another bounded call. These bounds and static calls do not establish
 complete impact, runtime reachability, data flow or external effects.
 
+## Source revision and optional reading context
+
+Canonical inspect/symbol/reference/call/impact responses now include `source` before the
+query and `source_after` afterwards. Available Git observations record canonical local
+repository ID, checkout root, full HEAD revision, branch, requested location, dirty state
+and observation time. `source_files` adds bounded returned-path observations. Git inspection
+failure is unknown metadata, not necessarily failure of the authorized analysis.
+
+`revision_unchanged_during_query` compares HEAD values, not an atomic byte snapshot.
+Dirty sources are identified rather than content-hashed. Use this evidence to populate
+[graph source references](Project-Context-Graph), and snapshots/hashes when exact bytes
+matter. Inspection reports `start_on: semantic_query`: a not-running clangd session before
+the first semantic query is expected, and inspection alone does not start it.
+
+`repository.search` and `workspace.search` accept `context_lines: 0..5` (default zero).
+Numbered context and previews are bounded to 256 UTF-8 bytes per line with truncation
+markers, sharing the existing output budget. `code.symbols` retains provider-reported
+container/declaration detail when available; text matches do not gain inferred semantics.
+
+Opt-in `code.references.include_context: true` adds at most two lines before/after each
+reference and provider-reported enclosing function/method/constructor metadata. Missing
+or flat symbol information is labelled, never guessed from braces. Enrichment is bounded
+to 16 files, 512 KiB reads per file and a 4 MiB excerpt cache. Optional context is omitted
+before reference locations under output pressure, with an explicit status. Hierarchical
+DocumentSymbol support is negotiated; flat range starts are labelled as such. None of
+these additions establishes project-wide index completeness.
+
 ## Watching files and compilation inputs
 
 The daemon now retains one host-owned clangd provider across turns. A reusable project

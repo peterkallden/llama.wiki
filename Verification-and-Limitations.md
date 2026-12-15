@@ -19,7 +19,7 @@ for dates, commits, test counts and exit decisions.
 
 ## Recent branch evidence and gaps
 
-The 2026-11-15 wiki review reads source through `152654552`; it runs no build, model,
+The 2026-12-15 wiki review reads source through `8ff74d80ad`; it runs no build, model,
 browser or functional smoke. Current documentation includes both historical results
 and authored checks, so dates and revisions matter:
 
@@ -41,6 +41,15 @@ coefficient sensitivity. Their source notes distinguish prepared fixtures and mo
 integration from live results. No compilation, CTest, browser or model run is performed
 for this wiki update. Documentation links, examples and patch consistency are checked
 separately; those checks cannot certify runtime behavior or remote provider availability.
+
+## Recirculation evidence and device follow-up
+
+The new [recirculation PoC record](https://github.com/peterkallden/llama/blob/kallden/agent-model-adaptation/pocs/agent/recirculation/README.md#findings-and-verification-2026-11-21)
+reports 3/3 contracts and 128-token CPU correctness runs for two named Qwen models;
+Phi3 hooks were not model-verified. Small authored-case margins/preference counts do not
+establish general quality, real agent reflection savings or serving suitability.
+Android profile/session/resource recovery and current source-currentness/context flows
+retain their own intended device, provider and caller-policy verification requirements.
 
 ## How to interpret the status
 
